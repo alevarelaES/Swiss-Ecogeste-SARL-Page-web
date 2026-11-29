@@ -33,6 +33,12 @@ jobs:
       - name: Vérifier les types
         run: npm run typecheck
 
+      - name: Analyser le code (ESLint)
+        run: npm run lint
+
+      - name: Vérifier la mise en forme (Prettier)
+        run: npm run format:check
+
       - name: Compiler et pré-rendre le site
         run: npm run build
 
