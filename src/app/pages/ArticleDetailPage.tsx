@@ -22,6 +22,7 @@ interface ArticleDetail {
     excerpt: string;
     category: string;
     date: string;
+    author?: string;
     readTime: string;
     imageUrl: string;
     slug: string;
@@ -162,6 +163,7 @@ const ArticleDetailPage = () => {
             date: sanityArticle.publishedAt
                 ? formatArticleDate(sanityArticle.publishedAt, lang)
                 : (fallbackArticle?.date || ''),
+            author: sanityArticle.author?.trim() || undefined,
             readTime: sanityArticle.readTime || fallbackArticle?.readTime || '',
             imageUrl: sanityArticle.imageUrl || fallbackArticle?.imageUrl || '',
             slug: sanityArticle.slug || sanitySlug || '',
@@ -245,7 +247,7 @@ const ArticleDetailPage = () => {
                                         <User size={18} className="text-[var(--primary)]" />
                                     </div>
                                     <div className="text-left text-sm">
-                                        <p className="font-bold text-gray-900">{t('blog.expert')}</p>
+                                        <p className="font-bold text-gray-900">{article.author || t('blog.expert')}</p>
                                         <p className="text-gray-700 font-medium">{article.date}</p>
                                     </div>
                                 </div>

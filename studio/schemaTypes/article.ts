@@ -72,6 +72,12 @@ export const article = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'author',
+      title: 'Auteur',
+      type: 'string',
+      description: 'Nom affiché sous le titre de l\'article. Laisser vide pour « Expert Swiss Ecogestes ».',
+    }),
+    defineField({
       name: 'readTime',
       title: 'Temps de lecture',
       type: 'string',

@@ -114,6 +114,10 @@ const Navbar = () => {
 
                 {/* Desktop Menu - Now lg:flex for better tablet support */}
                 <div className={`hidden lg:flex items-center gap-8 font-medium ${isScrolled || !isHome ? 'text-gray-700' : 'text-white/90 drop-shadow-md'}`}>
+                    <NavLink to={getLocalizedPath('/')}>
+                        {t('nav.home')}
+                    </NavLink>
+
                     {/* Services Dropdown Group */}
                     <div
                         ref={dropdownRef}
@@ -227,6 +231,14 @@ const Navbar = () => {
                         <div className="flex flex-col h-full max-w-lg mx-auto w-full">
                             {/* Navigation Links */}
                             <nav className="flex flex-col gap-4">
+                                <Link
+                                    to={getLocalizedPath('/')}
+                                    className="text-gray-900 text-3xl font-black tracking-tighter py-2 block hover:text-[var(--primary)] transition-colors"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                >
+                                    {t('nav.home')}
+                                </Link>
+
                                 {/* Services Accordion */}
                                 <div className="flex flex-col gap-2">
                                     <button
