@@ -2,23 +2,7 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { useTranslation } from 'react-i18next';
-import { getPartners } from '../../../sanity/client';
-import { useSanityContent } from '../../../sanity/useSanityContent';
-
-interface Partner {
-    name: string;
-    logoUrl: string;
-    url?: string;
-}
-
-const FALLBACK_PARTNERS: Partner[] = [
-    { name: "Canton de Vaud", logoUrl: "/partners/Logo_canton_de_Vaud.svg.png", url: "https://www.vd.ch" },
-    { name: "Canton de Genève", logoUrl: "/partners/Canton_Geneve_Logo.png", url: "https://www.ge.ch" },
-    { name: "SIG Éco21", logoUrl: "/partners/ECO21_SIG.png", url: "https://eco21.ch" },
-    { name: "Suisse Énergie", logoUrl: "/partners/Suisse_Energie.png", url: "https://www.suisseenergie.ch" },
-    { name: "Chauffez Renouvelable", logoUrl: "/partners/Chauffez RENOUVELABLE.png", url: "https://www.chauffez-renouvelable.ch" },
-    { name: "OCEN", logoUrl: "/partners/OCEN.png", url: "https://www.ge.ch/energie" },
-];
+import { usePartners, type Partner } from '../../hooks/usePartners';
 
 const PartnerLogo = ({ partner }: { partner: Partner }) => {
     const [imgError, setImgError] = useState(false);
@@ -59,16 +43,7 @@ const PartnerLogo = ({ partner }: { partner: Partner }) => {
 
 const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
     const { t } = useTranslation('common');
-    const partners = useSanityContent<Partner[], any[]>(
-        'partners',
-        () => getPartners(),
-        FALLBACK_PARTNERS,
-        (data) => data.length === 0 ? null : data.map((p: { name: string; logo?: { asset?: { url: string } }; url?: string }) => ({
-            name: p.name,
-            logoUrl: p.logo?.asset?.url ?? '',
-            url: p.url,
-        }))
-    );
+    const partners = usePartners();
 
     const [emblaRef] = useEmblaCarousel(
         { loop: true, dragFree: true },

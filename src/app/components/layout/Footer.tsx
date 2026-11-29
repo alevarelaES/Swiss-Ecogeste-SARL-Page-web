@@ -8,21 +8,14 @@ import { XLogo } from '../ui/XLogo'
 import { getSettings } from '../../../sanity/client'
 import { useSanityData } from '../../../sanity/useSanityContent'
 import type { Settings } from '../../../sanity/types'
-
-// Partenaires listés dans le pied de page (demande du client)
-const FOOTER_PARTNERS = [
-  { name: 'SIG éco21', title: 'Programme éco21 des Services Industriels de Genève', url: 'https://ww2.sig-ge.ch/a-propos-de-sig/nous-connaitre/le-programme-eco21' },
-  { name: 'Chauffez renouvelable', title: 'Programme Chauffez renouvelable de SuisseEnergie', url: 'https://www.suisseenergie.ch/renover/conseil-incitatif-chauffezrenouvelable/' },
-  { name: 'DGE-DIREN', title: "Direction de l'énergie du canton de Vaud", url: 'https://www.vd.ch/djes/dge/dge-diren' },
-  { name: 'OCEN', title: "Office cantonal de l'énergie, Genève", url: 'https://www.ge.ch/organisation/office-cantonal-energie-ocen' },
-  { name: 'SIL', title: 'Services industriels de Lausanne', url: 'https://www.lausanne.ch/vie-pratique/energies-et-eau/services-industriels' },
-  { name: 'Equiwatt', title: 'Programme Equiwatt de la Ville de Lausanne', url: 'https://www.equiwatt-lausanne.ch' },
-]
+import { usePartners } from '../../hooks/usePartners'
 
 const Footer = () => {
   const { t, i18n } = useTranslation('common')
   const { getLocalizedPath } = useLocalizedPath()
   const settings = useSanityData<Settings | null>('settings', () => getSettings())
+  // Mêmes partenaires que le carrousel de l'accueil (gérés dans Sanity)
+  const partners = usePartners()
 
   const currentLang = useMemo(() => {
     const lang = i18n.language.split('-')[0]
@@ -107,9 +100,9 @@ const Footer = () => {
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4">{t('footer.partners')}</h4>
               <ul className="space-y-2 text-[13px] font-bold text-gray-800">
-                {FOOTER_PARTNERS.map((partner) => (
+                {partners.filter((partner) => partner.url).map((partner) => (
                   <li key={partner.name}>
-                    <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.title} className="hover:text-[var(--primary)] transition-colors">
+                    <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.title || partner.name} className="hover:text-[var(--primary)] transition-colors">
                       {partner.name}
                     </a>
                   </li>

@@ -151,24 +151,24 @@ const TeamPage = () => {
                 </div>
 
                 {/* ── Processus qualité ── */}
-                <div className="relative py-14 bg-[#F4F7F5] border-t border-[#1b5e39]/10">
+                <div className="relative py-16 bg-[#1b5e39]">
                     <div className="max-w-7xl mx-auto px-6">
                         <Reveal>
                             <div className="max-w-3xl mx-auto text-center">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-amber-300 font-bold tracking-wider text-xs uppercase mb-4 bg-white/10 px-4 py-1.5 rounded-full">
                                     {content.qualityLabel}
                                 </span>
-                                <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 leading-tight">
+                                <h2 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
                                     {content.qualityTitle}
                                 </h2>
                                 <div className="w-16 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
-                                <p className="text-gray-700 text-lg leading-relaxed mb-8">
+                                <p className="text-white/85 text-lg leading-relaxed mb-8">
                                     {content.qualityText}
                                 </p>
-                                <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-[#1b5e39]">
+                                <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-white">
                                     {content.qualitySteps.map((step) => (
-                                        <div key={step} className="flex items-center gap-2 bg-white border border-[#1b5e39]/20 rounded-full px-4 py-2 shadow-sm">
-                                            <CheckCircle2 size={14} className="shrink-0" />
+                                        <div key={step} className="flex items-center gap-2 bg-white/10 border border-white/25 rounded-full px-4 py-2">
+                                            <CheckCircle2 size={14} className="shrink-0 text-amber-300" />
                                             {step}
                                         </div>
                                     ))}
@@ -179,11 +179,11 @@ const TeamPage = () => {
                 </div>
 
 {/* ── Notre équipe ── */}
-                <div className="relative py-16 pb-20 bg-gradient-to-b from-[#F0F4F2] to-slate-50 border-t border-gray-200">
+                <div className="relative py-16 pb-20 bg-[#E8F2EB]">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
                             <div className="text-center mb-12">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-3 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-3 bg-white px-4 py-1.5 rounded-full">
                                     {content.teamTitle}
                                 </span>
                                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mt-4 mb-4">
@@ -199,8 +199,8 @@ const TeamPage = () => {
                 </div>
 
                 {/* ── Valeurs ── */}
-                <div className="relative py-10 md:py-12 bg-cover bg-center overflow-hidden -mb-1" style={{ backgroundImage: `url('/images/fond_values_section.webp')` }}>
-                    <div className="absolute inset-0 bg-white/85"></div>
+                <div className="relative py-16 md:py-20 bg-cover bg-center overflow-hidden -mb-1" style={{ backgroundImage: `url('/images/fond_values_section.webp')` }}>
+                    <div className="absolute inset-0 bg-[#FBF6EA]/90"></div>
                     <div className="absolute top-10 right-10 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl"></div>
                     <div className="absolute bottom-10 left-10 w-24 h-24 bg-amber-500/8 rounded-full blur-xl"></div>
 
@@ -223,7 +223,7 @@ const TeamPage = () => {
                                             const item = content.valeursItems[idx];
                                             if (!item) return null;
                                             return (
-                                                <div key={idx} className="group p-6 bg-white border border-[#1b5e39]/20 rounded-xl hover:shadow-md transition-all duration-300">
+                                                <div key={idx} className="group p-6 bg-white border border-amber-200/70 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300">
                                                     <div className="flex items-start gap-4">
                                                         <div className="w-10 h-10 bg-[#1b5e39]/5 rounded-lg flex items-center justify-center text-[#1b5e39] group-hover:bg-[#1b5e39] group-hover:text-white transition-colors duration-300 shrink-0">
                                                             <Icon size={20} strokeWidth={2} />

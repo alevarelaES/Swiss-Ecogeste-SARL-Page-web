@@ -56,7 +56,7 @@ const aProposPageContentFr: AProposPageContent = {
     companyStats: [
         { value: '5',    label: 'Experts dédiés' },
         { value: '2',    label: 'Cantons couverts' },
-        { value: '6',    label: 'Partenaires institutionnels' },
+        { value: '8',    label: 'Partenaires institutionnels' },
         { value: '100%', label: 'Neutre & indépendant' },
     ],
     qualityLabel: 'Processus qualité',
@@ -99,7 +99,7 @@ const aProposPageContentEn: AProposPageContent = {
     companyStats: [
         { value: '5',    label: 'Dedicated experts' },
         { value: '2',    label: 'Cantons covered' },
-        { value: '6',    label: 'Institutional partners' },
+        { value: '8',    label: 'Institutional partners' },
         { value: '100%', label: 'Neutral & independent' },
     ],
     qualityLabel: 'Quality process',
@@ -142,7 +142,7 @@ const aProposPageContentDe: AProposPageContent = {
     companyStats: [
         { value: '5',    label: 'Dedizierte Experten' },
         { value: '2',    label: 'Abgedeckte Kantone' },
-        { value: '6',    label: 'Institutionelle Partner' },
+        { value: '8',    label: 'Institutionelle Partner' },
         { value: '100%', label: 'Neutral & unabhängig' },
     ],
     qualityLabel: 'Qualitätsprozess',
