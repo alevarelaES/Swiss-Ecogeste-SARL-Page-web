@@ -3,8 +3,11 @@ import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { useTranslation } from 'react-i18next';
 import { usePartners, type Partner } from '../../hooks/usePartners';
+import { PauseButton } from '../ui/PauseButton';
+import { useCarouselPause } from '../ui/useCarouselPause';
 
-const PartnerLogo = ({ partner }: { partner: Partner }) => {
+// Les copies servent seulement à la boucle visuelle : masquées aux lecteurs d'écran et hors tabulation
+const PartnerLogo = ({ partner, isCopy }: { partner: Partner; isCopy: boolean }) => {
     const [imgError, setImgError] = useState(false);
 
     useEffect(() => {
@@ -14,11 +17,16 @@ const PartnerLogo = ({ partner }: { partner: Partner }) => {
     const showImage = !!partner.logoUrl && !imgError;
 
     const img = (
-        <div className="mx-3 md:mx-5 h-24 md:h-28 w-48 md:w-60 px-6 flex items-center justify-center select-none group bg-white rounded-xl border border-gray-200/70 shadow-sm transition-shadow duration-300 hover:shadow-md">
+        <div
+            aria-hidden={isCopy && !partner.url ? true : undefined}
+            className="mx-3 md:mx-5 h-24 md:h-28 w-48 md:w-60 px-6 flex items-center justify-center select-none group bg-white rounded-xl border border-gray-200/70 shadow-sm transition-shadow duration-300 hover:shadow-md"
+        >
             {showImage ? (
                 <img
                     src={partner.logoUrl}
-                    alt={partner.name}
+                    alt={partner.url ? '' : partner.name}
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-14 md:max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={() => setImgError(true)}
                 />
@@ -32,7 +40,15 @@ const PartnerLogo = ({ partner }: { partner: Partner }) => {
 
     if (partner.url) {
         return (
-            <a href={partner.url} target="_blank" rel="noopener noreferrer" aria-label={partner.name}>
+            <a
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={partner.name}
+                aria-hidden={isCopy ? true : undefined}
+                tabIndex={isCopy ? -1 : undefined}
+                className="block rounded-xl"
+            >
                 {img}
             </a>
         );
@@ -45,17 +61,18 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
     const { t } = useTranslation('common');
     const partners = usePartners();
 
-    const [emblaRef] = useEmblaCarousel(
+    const [emblaRef, emblaApi] = useEmblaCarousel(
         { loop: true, dragFree: true },
         [
             AutoScroll({
-                playOnInit: true,
+                playOnInit: false,
                 stopOnInteraction: false,
                 speed: 1,
                 startDelay: 0
             })
         ]
     );
+    const { paused, toggle } = useCarouselPause(emblaApi, 'autoScroll');
 
 
     return (
@@ -77,16 +94,29 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
                 <div className="absolute left-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-r from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
                 <div className="absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-l from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
 
-                <div className="overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
+                <div
+                    className="overflow-hidden cursor-grab active:cursor-grabbing"
+                    ref={emblaRef}
+                    role="region"
+                    aria-label={t('a11y.partners_carousel')}
+                >
                     {/* Chaque logo sur une carte blanche : les logos à fond blanc s'intègrent comme les autres */}
                     <div className="flex touch-pan-y py-2">
                         {[...partners, ...partners, ...partners, ...partners].map((partner, index) => (
                             <div className="flex-[0_0_auto]" key={index}>
-                                <PartnerLogo partner={partner} />
+                                <PartnerLogo partner={partner} isCopy={index >= partners.length} />
                             </div>
                         ))}
                     </div>
                 </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-6 mt-4 flex justify-end relative z-10">
+                <PauseButton
+                    paused={paused}
+                    onToggle={toggle}
+                    className="bg-white text-[#1b5e39] border border-gray-200 shadow-sm hover:bg-gray-50"
+                />
             </div>
         </section>
     );
