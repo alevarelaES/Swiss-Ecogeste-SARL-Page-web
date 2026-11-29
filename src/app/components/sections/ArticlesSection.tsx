@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { getArticles as getSanityArticles } from '../../../sanity/client';
 import { useSanityContent } from '../../../sanity/useSanityContent';
+import { CARD_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage';
 
 interface Article {
     id: string;
@@ -73,7 +74,7 @@ const ArticlesSection = () => {
                     <div className="max-w-2xl">
                         <div className="flex items-center gap-4 mb-4">
                             <span className="h-[2px] w-12 bg-amber-500"></span>
-                            <span className="text-amber-600 font-bold tracking-widest uppercase text-xs">
+                            <span className="text-amber-700 font-bold tracking-widest uppercase text-xs">
                                 {t('blog.label')}
                             </span>
                         </div>
@@ -81,8 +82,8 @@ const ArticlesSection = () => {
                             {t('blog.title')}
                         </h2>
                     </div>
-                    <Link to={getLocalizedPath('/actualites')} className="hidden md:flex items-center text-[var(--primary)] font-medium hover:text-amber-500 transition-colors">
-                        {t('blog.view_all')} <ArrowRight size={20} className="ml-2" />
+                    <Link to={getLocalizedPath('/actualites')} className="hidden md:flex items-center text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
+                        {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
                     </Link>
                 </div>
 
@@ -92,20 +93,27 @@ const ArticlesSection = () => {
                             <Link
                                 to={getLocalizedPath(`/actualites/${article.slug}`)}
                                 state={{ from: getLocalizedPath('/#articles') }}
-                                className="bg-white rounded-none overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group flex flex-col h-full border border-gray-100"
+                                className="bg-white rounded-none overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-500 group flex flex-col h-full border border-gray-100"
                             >
                                 <div className="relative h-56 overflow-hidden rounded-none">
-                                    <div
-                                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                                        style={{ backgroundImage: `url(${article.imageUrl})` }}
-                                    />
+                                    {article.imageUrl && (
+                                        <img
+                                            src={withWidth(article.imageUrl, 800)}
+                                            srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
+                                            sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        />
+                                    )}
                                     <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-none text-[10px] font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm border border-gray-100">
-                                        <Tag size={12} /> {article.category}
+                                        <Tag size={12} aria-hidden="true" /> {article.category}
                                     </div>
                                 </div>
                                 <div className="p-8 flex flex-col flex-grow">
                                     <div className="flex items-center gap-4 text-xs text-gray-800 mb-4 font-bold uppercase tracking-tighter">
-                                        <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[var(--primary)] opacity-50" /> {article.date}</span>
+                                        <span className="flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" className="text-[var(--primary)] opacity-50" /> {article.date}</span>
                                         {article.readTime ? <span>{article.readTime}</span> : null}
                                     </div>
                                     <h3 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
@@ -114,8 +122,8 @@ const ArticlesSection = () => {
                                     <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-6 flex-grow">
                                         {article.excerpt}
                                     </p>
-                                    <div className="text-[var(--primary)] font-black text-xs uppercase tracking-[0.2em] flex items-center mt-auto opacity-70 group-hover:opacity-100 transition-all">
-                                        {t('blog.read_more')} <ArrowRight size={16} className="ml-2 transition-transform group-hover:translate-x-1" />
+                                    <div className="text-[var(--primary)] font-black text-xs uppercase tracking-[0.2em] flex items-center mt-auto">
+                                        {t('blog.read_more')} <ArrowRight size={16} aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1" />
                                     </div>
                                 </div>
                             </Link>
@@ -124,8 +132,8 @@ const ArticlesSection = () => {
                 </div>
 
                 <div className="mt-12 md:hidden text-center">
-                    <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center text-[var(--primary)] font-medium hover:text-amber-500 transition-colors">
-                        {t('blog.view_all')} <ArrowRight size={20} className="ml-2" />
+                    <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
+                        {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
                     </Link>
                 </div>
             </div>
