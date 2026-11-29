@@ -4,9 +4,10 @@ dist/
 build/
 
 # Fichiers de configuration sensibles
-.env
-.env.local
+.env*
+!.env.example
 env
+*.pem
 
 # Fichiers système
 .DS_Store
@@ -33,3 +34,10 @@ dist-ssr/
 # Tests e2e
 test-results/
 playwright-report/
+
+# Kit de bonnes pratiques (local, non versionné)
+CLAUDE.md
+LISEZMOI.md
+docs/guides/
+docs/audits/
+.claude/agents/
