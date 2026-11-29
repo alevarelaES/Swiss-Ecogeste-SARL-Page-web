@@ -344,5 +344,17 @@
     "text": "This page does not exist or has been moved.",
     "home": "Back to home",
     "contact": "Contact us"
+  },
+  "a11y": {
+    "skip_to_content": "Skip to main content",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "mobile_menu": "Navigation menu",
+    "scroll_to_top": "Back to top",
+    "carousel_pause": "Pause scrolling",
+    "carousel_play": "Resume scrolling",
+    "hero_carousel": "Our solutions by client type",
+    "slide": "{{current}} of {{total}}",
+    "partners_carousel": "Our partners' logos"
   }
 }

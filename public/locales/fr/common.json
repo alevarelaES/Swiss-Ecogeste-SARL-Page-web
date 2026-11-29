@@ -344,5 +344,17 @@
     "text": "Cette page n'existe pas ou a été déplacée.",
     "home": "Retour à l'accueil",
     "contact": "Nous contacter"
+  },
+  "a11y": {
+    "skip_to_content": "Aller au contenu principal",
+    "menu_open": "Ouvrir le menu",
+    "menu_close": "Fermer le menu",
+    "mobile_menu": "Menu de navigation",
+    "scroll_to_top": "Remonter en haut de la page",
+    "carousel_pause": "Mettre en pause le défilement",
+    "carousel_play": "Reprendre le défilement",
+    "hero_carousel": "Nos solutions par type de client",
+    "slide": "{{current}} sur {{total}}",
+    "partners_carousel": "Logos de nos partenaires"
   }
 }

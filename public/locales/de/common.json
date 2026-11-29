@@ -344,5 +344,17 @@
     "text": "Diese Seite existiert nicht oder wurde verschoben.",
     "home": "Zur Startseite",
     "contact": "Kontakt aufnehmen"
+  },
+  "a11y": {
+    "skip_to_content": "Zum Hauptinhalt springen",
+    "menu_open": "Menü öffnen",
+    "menu_close": "Menü schließen",
+    "mobile_menu": "Navigationsmenü",
+    "scroll_to_top": "Nach oben",
+    "carousel_pause": "Laufband anhalten",
+    "carousel_play": "Laufband fortsetzen",
+    "hero_carousel": "Unsere Lösungen nach Kundentyp",
+    "slide": "{{current}} von {{total}}",
+    "partners_carousel": "Logos unserer Partner"
   }
 }
