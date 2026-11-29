@@ -14,10 +14,34 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 type Req = IncomingMessage & { body?: unknown };
 type Res = ServerResponse;
 
-const REQUEST_TYPES = ['Villa', 'Entreprise', 'Gérance/Régie', 'Propriétaire', 'Collectivité', 'Autre'];
+const REQUEST_TYPES = ['Villa', 'Entreprise', 'Gérance/Régie', 'Propriétaire', 'Collectivité', 'Autre'] as const;
+const LANGUAGES = ['fr', 'en', 'de'] as const;
 const MIN_FILL_TIME_MS = 3000;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
+const MAX_BODY_BYTES = 16 * 1024;
+
+const EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+const PHONE_RE = /^\+?[0-9]{7,15}$/;
+
+// Schéma des champs attendus. « singleLine » : le champ peut finir dans un
+// en-tête d'email (nom, sujet, reply-to), donc tout retour à la ligne et tout
+// caractère de contrôle en est retiré avant validation.
+type FieldRule = {
+    min: number;
+    max: number;
+    singleLine: boolean;
+    pattern?: RegExp;
+};
+
+const SCHEMA = {
+    fullName: { min: 2, max: 100, singleLine: true },
+    email: { min: 3, max: 254, singleLine: true, pattern: EMAIL_RE },
+    phone: { min: 0, max: 30, singleLine: true },
+    message: { min: 10, max: 2000, singleLine: false },
+} satisfies Record<string, FieldRule>;
+
+type ContactFields = { [K in keyof typeof SCHEMA]: string };
 
 // Limite simple par IP. Elle vit dans l'instance de la fonction, donc elle
 // freine les rafales sans être une garantie absolue.
@@ -25,6 +49,9 @@ const hits = new Map<string, number[]>();
 
 function rateLimited(ip: string): boolean {
     const now = Date.now();
+    for (const [key, times] of hits) {
+        if (times.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) hits.delete(key);
+    }
     const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
     recent.push(now);
     hits.set(ip, recent);
@@ -34,6 +61,7 @@ function rateLimited(ip: string): boolean {
 function send(res: Res, status: number, body: Record<string, unknown>) {
     res.statusCode = status;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
     res.end(JSON.stringify(body));
 }
 
@@ -46,17 +74,51 @@ function escapeHtml(value: string): string {
         .replace(/'/g, '&#39;');
 }
 
-function str(value: unknown, max: number): string {
-    return typeof value === 'string' ? value.trim().slice(0, max) : '';
+function toSingleLine(value: string): string {
+    return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s{2,}/g, ' ');
+}
+
+function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+    return allowed.find((item) => item === value) ?? fallback;
+}
+
+// Valide le corps contre SCHEMA. Renvoie null au premier champ invalide :
+// la réponse reste générique, sans dire lequel.
+function validate(body: Record<string, unknown>): ContactFields | null {
+    const result: Partial<ContactFields> = {};
+    for (const [name, rule] of Object.entries(SCHEMA) as [keyof ContactFields, FieldRule][]) {
+        const raw = body[name] ?? '';
+        if (typeof raw !== 'string') return null;
+        const value = (rule.singleLine ? toSingleLine(raw) : raw).trim();
+        if (value.length > rule.max) return null;
+        if (value.length < rule.min) return null;
+        if (value && rule.pattern && !rule.pattern.test(value)) return null;
+        result[name] = value;
+    }
+    const fields = result as ContactFields;
+    fields.phone = fields.phone.replace(/\s/g, '');
+    if (fields.phone && !PHONE_RE.test(fields.phone)) return null;
+    return fields;
 }
 
 async function readBody(req: Req): Promise<Record<string, unknown>> {
-    if (req.body && typeof req.body === 'object') return req.body as Record<string, unknown>;
-    if (typeof req.body === 'string') return JSON.parse(req.body);
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) chunks.push(chunk as Buffer);
-    const raw = Buffer.concat(chunks).toString('utf8');
-    return raw ? JSON.parse(raw) : {};
+    let parsed: unknown = req.body;
+    if (parsed === undefined) {
+        const chunks: Buffer[] = [];
+        let size = 0;
+        for await (const chunk of req) {
+            size += (chunk as Buffer).length;
+            if (size > MAX_BODY_BYTES) throw new Error('body_too_large');
+            chunks.push(chunk as Buffer);
+        }
+        const raw = Buffer.concat(chunks).toString('utf8');
+        parsed = raw ? JSON.parse(raw) : {};
+    } else if (typeof parsed === 'string') {
+        if (parsed.length > MAX_BODY_BYTES) throw new Error('body_too_large');
+        parsed = JSON.parse(parsed);
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid_body');
+    return parsed as Record<string, unknown>;
 }
 
 export default async function handler(req: Req, res: Res) {
@@ -69,37 +131,36 @@ export default async function handler(req: Req, res: Res) {
     try {
         body = await readBody(req);
     } catch {
-        return send(res, 400, { ok: false, error: 'invalid_body' });
+        return send(res, 400, { ok: false, error: 'invalid_request' });
     }
 
     // Pièges à robots : champ caché rempli, ou formulaire envoyé trop vite.
     // On répond « ok » pour ne pas leur indiquer qu'ils sont détectés.
     const startedAt = Number(body.startedAt);
-    if (str(body.website, 200) || !startedAt || Date.now() - startedAt < MIN_FILL_TIME_MS) {
+    const honeypot = typeof body.website === 'string' ? body.website.trim() : '';
+    if (honeypot || !startedAt || Date.now() - startedAt < MIN_FILL_TIME_MS) {
         return send(res, 200, { ok: true });
     }
 
     const forwarded = String(req.headers['x-forwarded-for'] || '');
     const ip = forwarded.split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
     if (rateLimited(ip)) {
+        res.setHeader('Retry-After', String(RATE_LIMIT_WINDOW_MS / 1000));
         return send(res, 429, { ok: false, error: 'too_many_requests' });
     }
 
-    const fullName = str(body.fullName, 100);
-    const email = str(body.email, 200);
-    const phone = str(body.phone, 30);
-    const message = str(body.message, 2000);
-    const requestType = REQUEST_TYPES.includes(str(body.requestType, 50)) ? str(body.requestType, 50) : 'Autre';
-    const language = str(body.language, 5) || 'fr';
-
-    if (fullName.length < 2 || message.length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return send(res, 400, { ok: false, error: 'invalid_fields' });
+    const fields = validate(body);
+    if (!fields) {
+        return send(res, 400, { ok: false, error: 'invalid_request' });
     }
+    const { fullName, email, phone, message } = fields;
+    const requestType = pick(body.requestType, REQUEST_TYPES, 'Autre');
+    const language = pick(body.language, LANGUAGES, 'fr');
 
     const { SMTP_USER, SMTP_PASS } = process.env;
     if (!SMTP_USER || !SMTP_PASS) {
-        console.error('[contact] SMTP_USER / SMTP_PASS manquants');
-        return send(res, 500, { ok: false, error: 'not_configured' });
+        console.error('[contact] configuration SMTP incomplète');
+        return send(res, 500, { ok: false, error: 'server_error' });
     }
 
     const port = Number(process.env.SMTP_PORT || 465);
@@ -145,7 +206,10 @@ export default async function handler(req: Req, res: Res) {
         });
         return send(res, 200, { ok: true });
     } catch (error) {
-        console.error('[contact] échec envoi SMTP', error);
-        return send(res, 502, { ok: false, error: 'send_failed' });
+        // Seul le code d'erreur est journalisé : l'objet complet peut contenir
+        // les adresses, la réponse du serveur SMTP ou des identifiants.
+        const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : 'unknown';
+        console.error(`[contact] échec de l'envoi SMTP (code ${code})`);
+        return send(res, 502, { ok: false, error: 'server_error' });
     }
 }
