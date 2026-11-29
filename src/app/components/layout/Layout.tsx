@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { MotionConfig } from 'motion/react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
@@ -23,6 +25,7 @@ const getPathWithoutLang = (path: string) => {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
     const { pathname, hash } = useLocation();
+    const { t } = useTranslation('common');
     const prevPathRef = useRef<string>(getPathWithoutLang(pathname));
 
     // Scroll to top on route change, but respect hash navigation and language switches
@@ -42,16 +45,31 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     const hideCTABanner = currentPathWithoutLang === '/contact' || currentPathWithoutLang === '/';
 
     return (
-        <div className="min-h-screen font-sans text-gray-900 bg-white selection:bg-green-100 selection:text-green-900 flex flex-col">
-            <Navbar />
-            <main className="flex-grow">
-                {children}
-            </main>
-            {!hideCTABanner && <CTABanner />}
-            <Footer />
-            <CookieBanner />
-            <ScrollToTop />
-        </div>
+        // Les animations motion suivent le réglage « réduire les animations » du système
+        <MotionConfig reducedMotion="user">
+            <div className="min-h-svh font-sans text-gray-900 bg-white selection:bg-green-100 selection:text-green-900 flex flex-col">
+                <a
+                    href="#contenu"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        const main = document.getElementById('contenu');
+                        main?.focus();
+                        main?.scrollIntoView();
+                    }}
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
+                >
+                    {t('a11y.skip_to_content')}
+                </a>
+                <Navbar />
+                <main id="contenu" tabIndex={-1} className="flex-grow outline-none">
+                    {children}
+                </main>
+                {!hideCTABanner && <CTABanner />}
+                <Footer />
+                <CookieBanner />
+                <ScrollToTop />
+            </div>
+        </MotionConfig>
     );
 };
 
