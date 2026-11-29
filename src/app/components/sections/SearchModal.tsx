@@ -5,6 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { searchAllContent, getSearchSuggestions, SearchResult } from '../../utils/searchUtils';
 import { Button } from '../ui/button';
+import { useModalDialog } from '../ui/useModalDialog';
+
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 interface SearchModalProps {
     isOpen: boolean;
@@ -16,6 +19,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
     const [results, setResults] = useState<SearchResult[]>([]);
     const [isSearching, setIsSearching] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
     const { i18n, t } = useTranslation('common');
 
@@ -25,7 +29,8 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
             return text;
         }
         
-        const regex = new RegExp(`(${highlight})`, 'gi');
+        // Échappé : une saisie comme « ( » ne doit pas casser l'expression
+        const regex = new RegExp(`(${escapeRegExp(highlight)})`, 'gi');
         const parts = text.split(regex);
         
         return parts.map((part, index) => 
@@ -39,12 +44,8 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
         );
     };
 
-    // Autofocus quand le modal s'ouvre
-    useEffect(() => {
-        if (isOpen && inputRef.current) {
-            setTimeout(() => inputRef.current?.focus(), 100);
-        }
-    }, [isOpen]);
+    // Focus sur le champ à l'ouverture (premier élément du dialogue), Échap, focus piégé et rendu
+    useModalDialog(dialogRef, isOpen, onClose);
 
     // Recherche avec debounce
     useEffect(() => {
@@ -62,17 +63,6 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
         return () => clearTimeout(timeoutId);
     }, [query, i18n.language]);
-
-    // Fermeture avec Escape
-    useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && isOpen) {
-                onClose();
-            }
-        };
-        document.addEventListener('keydown', handleEscape);
-        return () => document.removeEventListener('keydown', handleEscape);
-    }, [isOpen, onClose]);
 
     // Body scroll lock
     useEffect(() => {
@@ -141,35 +131,41 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
                     {/* Modal */}
                     <motion.div
+                        ref={dialogRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={t('a11y.search_label')}
                         initial={{ opacity: 0, scale: 0.95, y: -20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: -20 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="fixed inset-x-4 top-[10vh] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-3xl z-[101] max-h-[80vh] overflow-hidden"
+                        className="fixed inset-x-4 top-[10dvh] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-3xl z-[101] max-h-[80dvh] overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="bg-white rounded-none shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+                        <div className="bg-white rounded-none shadow-2xl overflow-hidden flex flex-col max-h-[80dvh]">
                             {/* Header avec barre de recherche */}
                             <div className="p-6 pb-4 border-b border-gray-100">
                                 <div className="flex items-center gap-4">
                                     <div className="flex-1 relative">
-                                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-800" size={22} />
+                                        <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-800" size={22} />
                                         <input
                                             ref={inputRef}
-                                            type="text"
+                                            type="search"
+                                            aria-label={t('a11y.search_label')}
                                             value={query}
                                             onChange={(e) => setQuery(e.target.value)}
                                             placeholder={t('search.placeholder') || 'Rechercher des articles, services, pages...'}
-                                            className="w-full pl-14 pr-4 py-4 text-lg bg-gray-50 border-2 border-transparent rounded-xl focus:outline-none focus:border-[var(--primary)] focus:bg-white transition-all"
+                                            className="w-full pl-14 pr-4 py-4 text-lg bg-gray-50 border-2 border-transparent rounded-xl focus:outline-none focus:border-[var(--primary)] focus:bg-white transition"
                                         />
                                     </div>
                                     <Button
                                         onClick={onClose}
                                         variant="ghost"
                                         size="icon"
+                                        aria-label={t('search.close')}
                                         className="rounded-full hover:bg-gray-100"
                                     >
-                                        <X size={24} />
+                                        <X size={24} aria-hidden="true" />
                                     </Button>
                                 </div>
 
@@ -183,8 +179,9 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                             {suggestions.map((suggestion) => (
                                                 <button
                                                     key={suggestion}
+                                                    type="button"
                                                     onClick={() => handleSuggestionClick(suggestion)}
-                                                    className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-full transition-colors"
+                                                    className="min-h-11 px-4 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-full transition-colors"
                                                 >
                                                     {suggestion}
                                                 </button>
@@ -229,7 +226,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
                                 {!isSearching && results.length > 0 && (
                                     <div className="p-4">
-                                        <p className="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-3 px-2">
+                                        <p role="status" className="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-3 px-2">
                                             {results.length} {results.length === 1 ? (t('search.result') || 'résultat') : (t('search.results') || 'résultats')}
                                         </p>
                                         <div className="space-y-2">
@@ -242,14 +239,15 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                                         animate={{ opacity: 1, y: 0 }}
                                                         transition={{ delay: index * 0.05 }}
                                                         onClick={() => handleResultClick(result.url)}
-                                                        className="w-full p-4 rounded-xl hover:bg-gray-50 transition-all group text-left flex items-start gap-4"
+                                                        className="w-full p-4 rounded-xl hover:bg-gray-50 transition-colors group text-left flex items-start gap-4"
                                                     >
                                                         {/* Icon et image */}
                                                         <div className="flex-shrink-0">
                                                             {result.imageUrl ? (
                                                                 <img
                                                                     src={result.imageUrl}
-                                                                    alt={result.title}
+                                                                    alt=""
+                                                                    loading="lazy"
                                                                     className="w-16 h-16 rounded-lg object-cover"
                                                                 />
                                                             ) : (
@@ -265,7 +263,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                                                 <h3 className="font-bold text-gray-900 group-hover:text-[var(--primary)] transition-colors line-clamp-1">
                                                                     {highlightText(result.title, query)}
                                                                 </h3>
-                                                                <ArrowRight size={18} className="flex-shrink-0 text-gray-300 group-hover:text-[var(--primary)] group-hover:translate-x-1 transition-all" />
+                                                                <ArrowRight size={18} aria-hidden="true" className="flex-shrink-0 text-gray-300 group-hover:text-[var(--primary)] group-hover:translate-x-1 transition" />
                                                             </div>
                                                             <p className="text-sm text-gray-800 line-clamp-2 mb-2">
                                                                 {highlightText(result.description, query)}

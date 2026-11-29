@@ -355,6 +355,7 @@
     "carousel_play": "Resume scrolling",
     "hero_carousel": "Our solutions by client type",
     "slide": "{{current}} of {{total}}",
-    "partners_carousel": "Our partners' logos"
+    "partners_carousel": "Our partners' logos",
+    "search_label": "Search the site"
   }
 }

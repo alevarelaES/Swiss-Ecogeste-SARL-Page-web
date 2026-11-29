@@ -355,6 +355,7 @@
     "carousel_play": "Reprendre le défilement",
     "hero_carousel": "Nos solutions par type de client",
     "slide": "{{current}} sur {{total}}",
-    "partners_carousel": "Logos de nos partenaires"
+    "partners_carousel": "Logos de nos partenaires",
+    "search_label": "Rechercher dans le site"
   }
 }
