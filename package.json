@@ -7,7 +7,10 @@
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
     "dev": "vite",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
+    "lint": "eslint .",
+    "format:check": "prettier --check api e2e playwright.config.ts eslint.config.js",
+    "test:e2e": "playwright test",
     "studio": "cd studio && npm run dev",
     "migrate": "npx tsx scripts/migrate-to-sanity.ts",
     "migrate:pages": "npx tsx scripts/migrate-pages-to-sanity.ts",
@@ -41,14 +44,21 @@
     "tw-animate-css": "1.3.8"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "4.1.12",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "tailwindcss": "4.1.12",
     "tsx": "^4.21.0",
     "typescript": "^5.4.0",
+    "typescript-eslint": "^8.74.0",
     "vite": "^6.4.1"
   }
 }
