@@ -8,6 +8,10 @@ import ClientTypeServiceCard from '../services/ClientTypeServiceCard';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { useSearchHighlight } from '../../hooks/useSearchHighlight';
 import type { ServiceItem } from '../../hooks/useServicePageContent';
+import { srcSetFor, withWidth } from '../ui/responsiveImage';
+
+// Pixel transparent : sur mobile, où la photo est masquée, le navigateur ne la télécharge pas
+const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 interface ClientTypePageTemplateProps {
     content: {
@@ -39,8 +43,8 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
 
             <div className="max-w-7xl mx-auto px-6">
                 {/* Back Link */}
-                <Link to={getLocalizedPath(backLinkPath)} className="inline-flex items-center text-gray-800 hover:text-[var(--primary)] transition-colors mb-8 font-medium">
-                    <ArrowLeft size={16} className="mr-2" /> {content.backLink}
+                <Link to={getLocalizedPath(backLinkPath)} className="inline-flex items-center min-h-11 text-gray-800 hover:text-[var(--primary)] transition-colors mb-8 font-medium">
+                    <ArrowLeft size={16} aria-hidden="true" className="mr-2" /> {content.backLink}
                 </Link>
 
                 {/* Hero Section */}
@@ -52,19 +56,25 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                             <p className="text-gray-800 text-lg leading-relaxed mb-8">
                                 {content.description}
                             </p>
-                            <Link to={getLocalizedPath(content.buttonLink)}>
-                                <Button size="lg" className="bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-md">
-                                    {content.buttonText} <ArrowRight className="ml-2 w-4 h-4" />
-                                </Button>
-                            </Link>
+                            <Button asChild size="lg" className="bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-md">
+                                <Link to={getLocalizedPath(content.buttonLink)}>
+                                    {content.buttonText} <ArrowRight aria-hidden="true" className="ml-2 w-4 h-4" />
+                                </Link>
+                            </Button>
                         </div>
                         <div className="md:w-1/2 hidden md:block">
                             <div className="rounded-lg overflow-hidden shadow-2xl border border-gray-100 h-64 md:h-96 relative">
-                                <img
-                                    src={content.heroImage}
-                                    alt={content.title}
-                                    className="absolute inset-0 w-full h-full object-cover"
-                                />
+                                <picture>
+                                    <source media="(max-width: 767px)" srcSet={EMPTY_IMAGE} />
+                                    <img
+                                        src={withWidth(content.heroImage, 1200)}
+                                        srcSet={srcSetFor(content.heroImage, [640, 960, 1280])}
+                                        sizes="(min-width: 1280px) 600px, 50vw"
+                                        alt=""
+                                        fetchPriority="high"
+                                        className="absolute inset-0 w-full h-full object-cover"
+                                    />
+                                </picture>
                             </div>
                         </div>
                     </div>

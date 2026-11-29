@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
 import { Button } from '../ui/button'
 import ServiceModal from '../ui/ServiceModal'
 import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import type { ServiceItem } from '../../hooks/useServicePageContent'
 import { SmartLink, resolveServiceLink } from '../ui/SmartLink'
 import { ExternalLink } from 'lucide-react'
+import { CARD_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage'
 
 export interface ClientTypeServiceCardProps {
   service: ServiceItem
@@ -14,22 +14,30 @@ export interface ClientTypeServiceCardProps {
 }
 
 const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
-  const { i18n } = useTranslation('common')
   const { getLocalizedPath } = useLocalizedPath()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const { link, note } = resolveServiceLink(service)
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-xl transition-all overflow-hidden group h-full flex flex-col">
+      <div className="bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-xl transition-shadow overflow-hidden group h-full flex flex-col">
+        {/* Raccourci souris : le bouton « En savoir plus » ouvre le même détail au clavier */}
         <div
+          aria-hidden="true"
           className="h-40 sm:h-48 overflow-hidden relative cursor-pointer"
           onClick={() => setIsModalOpen(true)}
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-            style={{ backgroundImage: `url(${service.image})` }}
-          />
+          {service.image && (
+            <img
+              src={withWidth(service.image, 800)}
+              srcSet={srcSetFor(service.image, CARD_WIDTHS)}
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent" />
         </div>
 
@@ -40,7 +48,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
           <div className="mt-auto flex gap-2">
             <Button
               onClick={() => setIsModalOpen(true)}
-              className="flex-1 bg-[var(--primary)] hover:bg-[#1a4d3e] text-white shadow-md transition-all hover:-translate-y-0.5 text-[13px] md:text-sm px-2 h-10"
+              className="flex-1 bg-[var(--primary)] hover:bg-[#1a4d3e] text-white shadow-md transition hover:-translate-y-0.5 text-sm px-2 h-11"
             >
               {t('buttons.learn_more') || 'En savoir plus'}
             </Button>
@@ -48,7 +56,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
             <Button
               asChild
               variant="outline"
-              className="flex-1 border-[var(--primary)] text-[var(--primary)] hover:bg-gray-50 transition-all text-[13px] md:text-sm px-2 h-10"
+              className="flex-1 border-[var(--primary)] text-[var(--primary)] hover:bg-gray-50 transition text-sm px-2 h-11"
             >
               <Link to={getLocalizedPath('/contact')}>{t('buttons.contact_us') || 'Contact'}</Link>
             </Button>
@@ -76,7 +84,6 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
         onClose={() => setIsModalOpen(false)}
         service={service}
         t={t}
-        i18n={i18n}
       />
     </>
   )
