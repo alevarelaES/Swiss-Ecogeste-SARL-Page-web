@@ -12,6 +12,8 @@
 | `npm ci` | Installer les dépendances |
 | `npm run dev` | Lancer le site en local |
 | `npm run typecheck` | Vérifier les types (site, API et tests) |
+| `npm run lint` | Analyser le code avec ESLint |
+| `npm run format:check` | Vérifier la mise en forme Prettier des fichiers suivis (API, tests) |
 | `npm run build` | Compiler et pré-rendre les pages dans `dist/` |
 | `npm run test:e2e` | Lancer les tests Playwright sur `dist/` (faire `npm run build` avant) |
 | `npm run studio` | Lancer le Sanity Studio |

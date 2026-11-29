@@ -41,7 +41,9 @@ async function isFile(path: string): Promise<boolean> {
 async function resolveFile(pathname: string): Promise<string | null> {
     const base = normalize(join(root, decodeURIComponent(pathname)));
     if (!base.startsWith(root)) return null;
-    const candidates = pathname.endsWith('/') ? [join(base, 'index.html')] : [base, `${base}.html`, join(base, 'index.html')];
+    const candidates = pathname.endsWith('/')
+        ? [join(base, 'index.html')]
+        : [base, `${base}.html`, join(base, 'index.html')];
     for (const candidate of candidates) {
         if (await isFile(candidate)) return candidate;
     }

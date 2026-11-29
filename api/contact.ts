@@ -21,7 +21,8 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 const MAX_BODY_BYTES = 16 * 1024;
 
-const EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+const EMAIL_RE =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 const PHONE_RE = /^\+?[0-9]{7,15}$/;
 
 // Schéma des champs attendus. « singleLine » : le champ peut finir dans un
@@ -75,6 +76,8 @@ function escapeHtml(value: string): string {
 }
 
 function toSingleLine(value: string): string {
+    // Les caractères de contrôle sont précisément ce qu'on veut retirer.
+    // eslint-disable-next-line no-control-regex
     return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s{2,}/g, ' ');
 }
 
@@ -179,12 +182,7 @@ export default async function handler(req: Req, res: Res) {
         ['Langue du site', language.toUpperCase()],
     ];
 
-    const text = [
-        ...rows.map(([k, v]) => `${k} : ${v}`),
-        '',
-        'Message :',
-        message,
-    ].join('\n');
+    const text = [...rows.map(([k, v]) => `${k} : ${v}`), '', 'Message :', message].join('\n');
 
     const html = `
         <h2 style="font-family:sans-serif;color:#1b5e39">Nouvelle demande depuis le site</h2>

@@ -25,7 +25,10 @@ for (const path of PAGES) {
                     const viewport = document.documentElement.clientWidth;
                     const describe = (el: Element) => {
                         const id = el.id ? `#${el.id}` : '';
-                        const label = el.getAttribute('aria-label') || el.textContent?.trim().replace(/\s+/g, ' ').slice(0, 50) || '';
+                        const label =
+                            el.getAttribute('aria-label') ||
+                            el.textContent?.trim().replace(/\s+/g, ' ').slice(0, 50) ||
+                            '';
                         const { left, right } = el.getBoundingClientRect();
                         return `<${el.tagName.toLowerCase()}${id}> « ${label} » (de ${Math.round(left)} à ${Math.round(right)} px)`;
                     };
