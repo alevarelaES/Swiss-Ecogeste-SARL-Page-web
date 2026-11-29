@@ -14,16 +14,16 @@ const PartnerLogo = ({ partner }: { partner: Partner }) => {
     const showImage = !!partner.logoUrl && !imgError;
 
     const img = (
-        <div className="mx-8 md:mx-16 flex items-center justify-center select-none group">
+        <div className="mx-3 md:mx-5 h-24 md:h-28 w-48 md:w-60 px-6 flex items-center justify-center select-none group bg-white rounded-xl border border-gray-200/70 shadow-sm transition-shadow duration-300 hover:shadow-md">
             {showImage ? (
                 <img
                     src={partner.logoUrl}
                     alt={partner.name}
-                    className="h-16 md:h-20 w-auto object-contain max-w-[180px] md:max-w-[220px] filter transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-md"
+                    className="max-h-14 md:max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={() => setImgError(true)}
                 />
             ) : (
-                <span className="font-bold text-gray-800 text-lg border border-dashed border-gray-300 p-4 rounded-lg pointer-events-none whitespace-nowrap">
+                <span className="font-bold text-gray-800 text-lg pointer-events-none whitespace-nowrap">
                     {partner.name}
                 </span>
             )}
@@ -78,7 +78,8 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
                 <div className="absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-l from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
 
                 <div className="overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
-                    <div className="flex touch-pan-y">
+                    {/* Chaque logo sur une carte blanche : les logos à fond blanc s'intègrent comme les autres */}
+                    <div className="flex touch-pan-y py-2">
                         {[...partners, ...partners, ...partners, ...partners].map((partner, index) => (
                             <div className="flex-[0_0_auto]" key={index}>
                                 <PartnerLogo partner={partner} />
