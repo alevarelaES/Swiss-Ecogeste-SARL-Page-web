@@ -203,6 +203,7 @@ export async function getArticleBySlug(slug: string, lang: string = 'fr') {
       "excerpt": excerpt.${lang},
       "category": category.${lang},
       publishedAt,
+      _updatedAt,
       author,
       readTime,
       "imageUrl": image.asset->url + "?w=900&q=75&auto=format",

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BRAND_NAME, DEFAULT_OG_IMAGE, SITE_URL, SUPPORTED_LANGUAGES, type Language, splitLanguage } from '../seo/site';
+import { BRAND_NAME, SITE_URL, SUPPORTED_LANGUAGES, type Language, shareImage, splitLanguage } from '../seo/site';
 
 interface SEOProps {
     title: string;
@@ -26,22 +26,6 @@ const TITLE_SUFFIX = ` | ${BRAND_NAME}`;
 const MAX_TITLE_FOR_SUFFIX = 60 - TITLE_SUFFIX.length;
 
 const OG_LOCALES: Record<Language, string> = { fr: 'fr_CH', en: 'en_GB', de: 'de_CH' };
-
-const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
-
-/**
- * Image de partage au format 1200 × 630 : les images Sanity et Unsplash sont recadrées par leur CDN ;
- * les autres sont reprises telles quelles, sans dimensions déclarées.
- */
-function shareImage(url: string | undefined): { url: string; width?: number; height?: number } {
-    if (!url) return { ...DEFAULT_OG_IMAGE, url: absolute(DEFAULT_OG_IMAGE.url) };
-    const { width, height } = DEFAULT_OG_IMAGE;
-    if (/^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com)\//.test(url)) {
-        const base = url.split('?')[0];
-        return { url: `${base}?w=${width}&h=${height}&fit=crop&q=80&fm=jpg`, width, height };
-    }
-    return { url: absolute(url) };
-}
 
 const SEO: React.FC<SEOProps> = ({
     title,

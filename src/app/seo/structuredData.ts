@@ -7,6 +7,7 @@ import {
     SITE_URL,
     SOCIAL_PROFILES,
     WEBSITE_ID,
+    shareImage,
     type Language,
 } from './site';
 
@@ -112,7 +113,7 @@ export function articleJsonLd(article: {
         description: article.description,
         mainEntityOfPage: { '@type': 'WebPage', '@id': article.url },
         url: article.url,
-        image: [article.image],
+        image: [shareImage(article.image).url],
         inLanguage: article.lang,
         ...(article.datePublished ? { datePublished: article.datePublished } : {}),
         ...((article.dateModified ?? article.datePublished) ? { dateModified: article.dateModified ?? article.datePublished } : {}),

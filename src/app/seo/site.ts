@@ -35,6 +35,21 @@ export const STATIC_PAGES: { path: string; priority: number; changefreq: string 
 /** Image de partage par défaut (Open Graph, X), au format 1200 × 630 recommandé. */
 export const DEFAULT_OG_IMAGE = { url: '/og/swiss-ecogestes.png', width: 1200, height: 630 };
 
+const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
+
+/**
+ * Image de partage au format 1200 × 630 : les images Sanity et Unsplash sont recadrées par leur CDN ;
+ * les autres sont reprises telles quelles, sans dimensions déclarées.
+ */
+export function shareImage(url: string | undefined): { url: string; width?: number; height?: number } {
+    if (!url) return { ...DEFAULT_OG_IMAGE, url: absolute(DEFAULT_OG_IMAGE.url) };
+    const { width, height } = DEFAULT_OG_IMAGE;
+    if (/^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com)\//.test(url)) {
+        return { url: `${url.split('?')[0]}?w=${width}&h=${height}&fit=crop&q=80&fm=jpg`, width, height };
+    }
+    return { url: absolute(url) };
+}
+
 export const BRAND_NAME = 'Swiss Ecogestes';
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
