@@ -68,7 +68,7 @@ function loadResources() {
     return Object.fromEntries(
         SUPPORTED_LANGUAGES.map((lang) => {
             const file = path.join(root, 'public', 'locales', lang, 'common.json');
-            const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
+            const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
             return [lang, { common: json }];
         })
     );
