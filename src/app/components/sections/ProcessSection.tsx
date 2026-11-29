@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { getProcessSteps } from '../../../sanity/client';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { useSanityContent } from '../../../sanity/useSanityContent';
@@ -37,6 +37,7 @@ const ProcessSection = () => {
     const lang = i18n.language?.slice(0, 2) || 'fr';
     const navigate = useNavigate();
     const { getLocalizedPath } = useLocalizedPath();
+    const reduceMotion = useReducedMotion();
     const steps = useSanityContent<ProcessStep[], ProcessStep[]>(
         `processSteps:${lang}`,
         () => getProcessSteps(lang),
@@ -67,7 +68,7 @@ const ProcessSection = () => {
                                 initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.1 }}
+                                transition={reduceMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.1 }}
                                 className="flex flex-col items-center text-center gap-4"
                             >
                                 {/* Step number circle */}
@@ -94,6 +95,7 @@ const ProcessSection = () => {
                 {/* CTA */}
                 <div className="flex justify-center mt-14">
                     <button
+                        type="button"
                         onClick={() => navigate(getLocalizedPath('/contact'))}
                         className="inline-flex items-center gap-2 bg-[#1b5e39] hover:bg-[#154d2e] text-white font-bold px-8 py-4 rounded-full transition-colors duration-200 shadow-md shadow-emerald-900/20"
                     >
