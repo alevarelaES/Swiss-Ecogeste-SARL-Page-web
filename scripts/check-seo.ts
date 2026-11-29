@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(root, process.argv[2] ?? 'dist');
 
-const TITLE_RANGE = [30, 65] as const;
-const DESCRIPTION_RANGE = [110, 165] as const;
+const TITLE_RANGE = [50, 60] as const;
+const DESCRIPTION_RANGE = [120, 160] as const;
 const LANGUAGES = ['fr', 'en', 'de'] as const;
 
 const errors: string[] = [];
@@ -89,6 +89,10 @@ function checkPage(file: string): Page {
 
     const h1Count = (body.match(/<h1\b/gi) ?? []).length;
     if (h1Count !== 1) errors.push(`${where} : ${h1Count} balise(s) <h1> (une seule attendue)`);
+
+    const levels = [...body.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+    const skip = levels.findIndex((level, i) => i > 0 && level > levels[i - 1] + 1);
+    if (skip > 0) warnings.push(`${where} : saut de niveau de titre (h${levels[skip - 1]} → h${levels[skip]})`);
 
     for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
         try {
