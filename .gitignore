@@ -29,3 +29,7 @@ public/images/Docker Desktop Installer.exe
 .claude/worktrees/
 .vercel
 dist-ssr/
+
+# Tests e2e
+test-results/
+playwright-report/
