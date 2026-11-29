@@ -182,7 +182,7 @@ Swiss-Ecogeste-SARL-Page-web/
 
 **API Token (Editor)** - Stocké dans `.env`
 ```
-SANITY_WRITE_TOKEN=skQa942pGRCkAzGnPQTqXAskUly7GWsUKGmARChPbbiv30ziG1g3Qo1q8qbTk63SLHZ89fRFnSYSTeg3X763WhTMkgjfIvYAvYdc4xFHQqt3e3zS6AUCDqyuk1lsF4inix2wXS0cezrlp99whNAnNtV7p7VDJ99zu5frPhky3RAZkoLNNOYA
+SANITY_WRITE_TOKEN=<jeton, uniquement dans .env, jamais dans le dépôt>
 ```
 
 **⚠️ Ne jamais commiter le fichier `.env` !**
