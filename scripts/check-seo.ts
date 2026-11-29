@@ -184,7 +184,7 @@ function checkSitemap(pages: Page[]) {
     const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
     if (entries.length === 0) errors.push('sitemap.xml : aucune URL');
 
-    const canonicals = new Set(pages.filter((p) => !p.noindex).map((p) => p.canonical));
+    const canonicals = new Set(pages.filter((p) => !p.noindex && p.canonical).map((p) => p.canonical));
     const listed = new Set<string>();
     for (const entry of entries) {
         const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? '';
