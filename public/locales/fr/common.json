@@ -375,6 +375,8 @@
     "search_label": "Rechercher dans le site",
     "cookie_settings": "Paramètres des cookies",
     "about_image": "Bureau lumineux et moderne, lieu de travail de l’équipe de conseil",
+    "main_nav": "Navigation principale",
+    "blog_filters": "Filtrer les articles par catégorie",
     "breadcrumb": "Fil d'Ariane",
     "share_on": "Partager sur {{network}}"
   }

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +21,8 @@ const CTABanner = ({
 }: CTABannerProps) => {
     const { t } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
+    // Section nommée par son titre : un repère (region) entre le contenu principal et le pied de page
+    const titleId = useId();
 
     const displayTitle = title || t('cta_banner.title');
     const displaySubtitle = subtitle || t('cta_banner.subtitle');
@@ -27,11 +30,11 @@ const CTABanner = ({
     const displayNote = note !== undefined ? note : t('cta_banner.note');
 
     return (
-        <section className="bg-[#1b5e39] py-16 md:py-20">
+        <section aria-labelledby={titleId} className="bg-[#1b5e39] py-16 md:py-20">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                     <div className="text-center md:text-left">
-                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
+                        <h2 id={titleId} className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
                             {displayTitle}
                         </h2>
                         <p className="text-white/70 text-base md:text-lg">

@@ -375,6 +375,8 @@
     "search_label": "Search the site",
     "cookie_settings": "Cookie settings",
     "about_image": "Bright, modern office where the advisory team works",
+    "main_nav": "Main navigation",
+    "blog_filters": "Filter articles by category",
     "breadcrumb": "Breadcrumb",
     "share_on": "Share on {{network}}"
   }

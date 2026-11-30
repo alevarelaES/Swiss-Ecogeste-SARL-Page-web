@@ -88,7 +88,7 @@ const ConseilsPage = () => {
             {/* FILTERS TABS - STICKY, MINIMALIST & CLEAN */}
             <div className="sticky top-[72px] z-(--z-sticky) bg-white/90 backdrop-blur-xl border-b border-gray-200 px-6">
                 <div className="max-w-7xl mx-auto flex py-1 overflow-x-auto no-scrollbar relative z-10">
-                    <nav className="flex gap-8 whitespace-nowrap px-2">
+                    <nav aria-label={t('a11y.blog_filters')} className="flex gap-8 whitespace-nowrap px-2">
                         {categories.map((cat) => (
                             <Button
                                 key={cat.id}

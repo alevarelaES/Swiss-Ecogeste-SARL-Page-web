@@ -93,7 +93,7 @@ const Navbar = () => {
 
     return (
         <header>
-            <nav className={`fixed top-0 left-0 right-0 z-(--z-header) transition-[background-color,box-shadow] duration-300 ${isScrolled || !isHome ? 'bg-white/80 backdrop-blur-md shadow-md py-3' : 'py-5'}`}>
+            <nav aria-label={t('a11y.main_nav')} className={`fixed top-0 left-0 right-0 z-(--z-header) transition-[background-color,box-shadow] duration-300 ${isScrolled || !isHome ? 'bg-white/80 backdrop-blur-md shadow-md py-3' : 'py-5'}`}>
                 {/* Dark gradient overlay for better readability on transparent background */}
                 {!isScrolled && isHome && (
                     <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
