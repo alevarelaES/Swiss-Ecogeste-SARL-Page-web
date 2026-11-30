@@ -77,6 +77,8 @@ export const TEAM_IMAGES = {
 export const BRAND_IMAGES = {
     // WebP pour l'affichage ; le PNG sert d'icône d'onglet (index.html)
     logo: "/Logo/Logo_EcoGeste_Sans_Fond.webp",
+    // Variantes du logo pour srcset : 112 px suffit jusqu'à 56 px affichés en double densité
+    logoSrcSet: "/Logo/Logo_EcoGeste_Sans_Fond-112.webp 112w, /Logo/Logo_EcoGeste_Sans_Fond.webp 240w",
     // Ajouter d'autres logos partenaires ici
 };
 

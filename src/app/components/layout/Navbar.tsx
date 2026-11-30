@@ -107,6 +107,8 @@ const Navbar = () => {
                     >
                         <img
                             src={BRAND_IMAGES.logo}
+                            srcSet={BRAND_IMAGES.logoSrcSet}
+                            sizes="(min-width: 1024px) 80px, (min-width: 768px) 64px, 56px"
                             alt=""
                             width={240}
                             height={240}

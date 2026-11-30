@@ -293,7 +293,7 @@ const ArticleDetailPage = () => {
                                     <img
                                         src={withWidth(article.imageUrl, 1280)}
                                         srcSet={srcSetFor(article.imageUrl, FULL_WIDTHS)}
-                                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, calc(100vw - 3rem)"
                                         alt=""
                                         width={1280}
                                         height={720}

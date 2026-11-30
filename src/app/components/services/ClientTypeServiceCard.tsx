@@ -11,9 +11,11 @@ import { CARD_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage'
 export interface ClientTypeServiceCardProps {
   service: ServiceItem
   t: (key: string) => string
+  /** Première carte, visible dès l'arrivée : image chargée en priorité. */
+  priority?: boolean
 }
 
-const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
+const ClientTypeServiceCard = ({ service, t, priority = false }: ClientTypeServiceCardProps) => {
   const { getLocalizedPath } = useLocalizedPath()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const { link, note } = resolveServiceLink(service)
@@ -31,9 +33,10 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
             <img
               src={withWidth(service.image, 800)}
               srcSet={srcSetFor(service.image, CARD_WIDTHS)}
-              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 3rem)"
               alt=""
-              loading="lazy"
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : undefined}
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />

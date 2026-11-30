@@ -86,7 +86,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
                     {content.services.map((service, index) => (
                         <Reveal key={index} delay={0.1 * (index + 1)}>
-                            <ClientTypeServiceCard service={service} t={t} />
+                            <ClientTypeServiceCard service={service} t={t} priority={index === 0} />
                         </Reveal>
                     ))}
                 </div>

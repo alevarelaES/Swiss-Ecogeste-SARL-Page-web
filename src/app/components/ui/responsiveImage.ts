@@ -65,4 +65,4 @@ export function croppedSrcSetFor(src: string, widths: readonly number[], ratio: 
 
 /** Largeurs usuelles : photo pleine largeur et vignette de carte. */
 export const FULL_WIDTHS = [640, 960, 1280, 1920] as const;
-export const CARD_WIDTHS = [400, 600, 800] as const;
+export const CARD_WIDTHS = [400, 480, 600, 800] as const;
