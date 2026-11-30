@@ -35,6 +35,16 @@ export function browserSanityCache(): SanityCache {
     }
 }
 
+/** Lance `task` quand le navigateur est inactif (au plus tard après 3 s) ; renvoie de quoi l'annuler. */
+function whenIdle(task: () => void): () => void {
+    if (typeof window.requestIdleCallback === 'function') {
+        const id = window.requestIdleCallback(task, { timeout: 3000 });
+        return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(task, 1);
+    return () => window.clearTimeout(id);
+}
+
 /** Réponse brute d'une requête Sanity identifiée par `key` (undefined tant qu'elle n'est pas connue). */
 export function useSanityData<D>(key: string, fetcher: () => Promise<D>): D | undefined {
     const cache = useContext(SanityCacheContext);
@@ -50,15 +60,19 @@ export function useSanityData<D>(key: string, fetcher: () => Promise<D>): D | un
 
     useEffect(() => {
         let cancelled = false;
-        fetcher()
-            .then((result) => {
-                if (cancelled) return;
-                if (cache) cache.data[key] = result;
-                setState({ key, value: result });
-            })
-            .catch(() => {});
+        // Mise à jour quand le navigateur est inactif : elle ne retarde pas l'affichage ni l'interactivité
+        const cancelIdle = whenIdle(() => {
+            fetcher()
+                .then((result) => {
+                    if (cancelled) return;
+                    if (cache) cache.data[key] = result;
+                    setState({ key, value: result });
+                })
+                .catch(() => {});
+        });
         return () => {
             cancelled = true;
+            cancelIdle();
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [key]);
