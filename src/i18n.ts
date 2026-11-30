@@ -12,6 +12,8 @@ i18n
         fallbackLng: 'fr',
         load: 'languageOnly', // Transform fr-FR to fr
         debug: import.meta.env.DEV,
+        // Un seul fichier de traductions (common.json) : sans `ns`, i18next demande aussi translation.json (404)
+        ns: ['common'],
         defaultNS: 'common', // Default namespace to use
 
         interpolation: {
