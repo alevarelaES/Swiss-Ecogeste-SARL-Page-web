@@ -16,6 +16,7 @@ import { useSanityData } from '../../sanity/useSanityContent';
 import { getImageUrl } from '../../sanity/image';
 import { SITE_URL } from '../seo/site';
 import { articleJsonLd } from '../seo/structuredData';
+import { FULL_WIDTHS, srcSetFor, withWidth } from '../components/ui/responsiveImage';
 
 interface ArticleDetail {
     id: string;
@@ -212,7 +213,7 @@ const ArticleDetailPage = () => {
     );
 
     return (
-        <div className="min-h-screen bg-white font-sans">
+        <article className="min-h-screen bg-white font-sans">
             <SEO
                 title={article.seoTitle || article.title}
                 description={article.seoDescription || article.excerpt}
@@ -223,7 +224,7 @@ const ArticleDetailPage = () => {
                 breadcrumbName={article.title}
                 jsonLd={articleJsonLd({
                     headline: article.title,
-                    description: article.excerpt,
+                    description: article.seoDescription || article.excerpt,
                     url: currentUrl,
                     image: article.imageUrl,
                     lang,
@@ -236,8 +237,8 @@ const ArticleDetailPage = () => {
             {/* HEADER AVEC TOUCHE DE COULEUR SUBTILE */}
             <header className="pt-32 pb-12 lg:pb-16 bg-gray-100 border-b border-gray-200 shadow-sm">
                 <div className="max-w-7xl mx-auto px-6">
-                    {/* Navigation Row: Back Button + Breadcrumb */}
-                    <div className="flex items-center justify-between mb-8">
+                    {/* Navigation Row: Back Button + Breadcrumb (l'un sous l'autre sur mobile) */}
+                    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 mb-8">
                         {/* Back Button */}
                         <button
                             onClick={() => {
@@ -248,9 +249,9 @@ const ArticleDetailPage = () => {
                                     navigate(-1);
                                 }
                             }}
-                            className="inline-flex items-center gap-2 text-sm font-bold text-gray-800 hover:text-[var(--primary)] transition-colors group"
+                            className="inline-flex items-center gap-2 min-h-11 shrink-0 text-sm font-bold text-gray-800 hover:text-[var(--primary)] transition-colors group"
                         >
-                            <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+                            <ArrowLeft size={18} aria-hidden="true" className="group-hover:-translate-x-1 transition-transform" />
                             <span>{t('buttons.back')}</span>
                         </button>
 
@@ -288,9 +289,17 @@ const ArticleDetailPage = () => {
                         <div>
                             <Reveal delay={0.2}>
                                 <div className="rounded-none overflow-hidden shadow-xl aspect-video relative group border border-gray-100">
-                                    <div
-                                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                        style={{ backgroundImage: `url(${article.imageUrl})` }}
+                                    {/* Élément le plus visible de la page : chargé en priorité, à la taille affichée */}
+                                    <img
+                                        src={withWidth(article.imageUrl, 1280)}
+                                        srcSet={srcSetFor(article.imageUrl, FULL_WIDTHS)}
+                                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                                        alt=""
+                                        width={1280}
+                                        height={720}
+                                        fetchPriority="high"
+                                        loading="eager"
+                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                     <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-none"></div>
                                 </div>
@@ -300,10 +309,10 @@ const ArticleDetailPage = () => {
                 </div>
             </header>
 
-            <main className="bg-white py-12 lg:py-16">
+            <div className="bg-white py-12 lg:py-16">
                 <div className="max-w-3xl mx-auto px-6">
                     <Reveal delay={0.3}>
-                        <article
+                        <div
                             className="prose prose-lg prose-slate max-w-none 
                             [&_p]:text-gray-800 [&_p]:leading-[1.9] [&_p]:mb-8 [&_p]:mt-0 [&_p]:text-lg [&_p]:font-normal
                             [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:tracking-tight [&_h3]:text-3xl [&_h3]:mt-14 [&_h3]:mb-6 [&_h3]:leading-tight
@@ -323,7 +332,7 @@ const ArticleDetailPage = () => {
                             ) : (
                                 <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.contentHtml || '') }} />
                             )}
-                        </article>
+                        </div>
 
                         {/* SHARE SECTION CENTERED BOTTOM */}
                         <div className="mt-16 pt-12 border-t border-gray-100">
@@ -346,8 +355,8 @@ const ArticleDetailPage = () => {
                         </div>
                     </Reveal>
                 </div>
-            </main>
-        </div>
+            </div>
+        </article>
     );
 };
 
