@@ -226,3 +226,11 @@
 .hero-rise {
   animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Notifications (sonner, couleurs « riches ») : textes assombris pour atteindre 4,5:1 sur leur fond pâle */
+:root [data-sonner-toaster][data-sonner-theme='light'] {
+  --error-text: hsl(360, 100%, 38%);
+  --success-text: hsl(140, 100%, 22%);
+  --warning-text: hsl(31, 92%, 30%);
+  --info-text: hsl(210, 92%, 38%);
+}
