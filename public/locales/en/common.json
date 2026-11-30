@@ -69,7 +69,8 @@
     "share": "Share article",
     "copy": "Copy",
     "copied": "Copied!",
-    "expert": "Swiss Ecogestes Expert"
+    "expert": "Swiss Ecogestes Expert",
+    "no_articles": "No articles found in this category."
   },
   "service_detail": {
     "not_found": "Service not found",
@@ -121,7 +122,10 @@
       "message_required": "Message required",
       "message_short": "Message too short (min. 10 characters)",
       "message_long": "Message too long (max. 2000 characters)"
-    }
+    },
+    "placeholder_name": "John Smith",
+    "placeholder_email": "john.smith@email.com",
+    "placeholder_phone": "+41 79 000 00 00"
   },
   "contact_page": {
     "seo_title": "Contact: request an energy audit",
@@ -320,7 +324,18 @@
   "search": {
     "open": "Open search",
     "close": "Close search",
-    "placeholder": "Search..."
+    "placeholder": "Search...",
+    "article": "Article",
+    "service": "Service",
+    "page": "Page",
+    "suggestions": "Suggestions",
+    "searching": "Searching…",
+    "no_results": "No results found",
+    "try_different": "Try different keywords",
+    "result": "result",
+    "results": "results",
+    "powered_by": "Local search",
+    "search_home": "Search for “{{query}}” on the home page"
   },
   "process": {
     "title": "A simple and effective method",
@@ -358,6 +373,8 @@
     "partners_carousel": "Our partners' logos",
     "search_label": "Search the site",
     "cookie_settings": "Cookie settings",
-    "about_image": "Bright, modern office where the advisory team works"
+    "about_image": "Bright, modern office where the advisory team works",
+    "breadcrumb": "Breadcrumb",
+    "share_on": "Share on {{network}}"
   }
 }

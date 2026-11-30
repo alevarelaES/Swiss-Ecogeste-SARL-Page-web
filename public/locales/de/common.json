@@ -69,7 +69,8 @@
     "share": "Artikel teilen",
     "copy": "Kopieren",
     "copied": "Kopiert!",
-    "expert": "Swiss Ecogestes Experte"
+    "expert": "Swiss Ecogestes Experte",
+    "no_articles": "Keine Artikel in dieser Kategorie gefunden."
   },
   "service_detail": {
     "not_found": "Dienstleistung nicht gefunden",
@@ -121,7 +122,10 @@
       "message_required": "Nachricht erforderlich",
       "message_short": "Nachricht zu kurz (mind. 10 Zeichen)",
       "message_long": "Nachricht zu lang (max. 2000 Zeichen)"
-    }
+    },
+    "placeholder_name": "Max Muster",
+    "placeholder_email": "max.muster@email.com",
+    "placeholder_phone": "+41 79 000 00 00"
   },
   "contact_page": {
     "seo_title": "Kontakt: Energieaudit und GEAK anfragen",
@@ -320,7 +324,18 @@
   "search": {
     "open": "Suche öffnen",
     "close": "Suche schließen",
-    "placeholder": "Suchen..."
+    "placeholder": "Suchen...",
+    "article": "Artikel",
+    "service": "Dienstleistung",
+    "page": "Seite",
+    "suggestions": "Vorschläge",
+    "searching": "Suche läuft…",
+    "no_results": "Keine Ergebnisse gefunden",
+    "try_different": "Versuchen Sie andere Suchbegriffe",
+    "result": "Ergebnis",
+    "results": "Ergebnisse",
+    "powered_by": "Lokale Suche",
+    "search_home": "„{{query}}“ auf der Startseite suchen"
   },
   "process": {
     "title": "Eine einfache und effektive Methode",
@@ -358,6 +373,8 @@
     "partners_carousel": "Logos unserer Partner",
     "search_label": "Website durchsuchen",
     "cookie_settings": "Cookie-Einstellungen",
-    "about_image": "Helles, modernes Büro des Beratungsteams"
+    "about_image": "Helles, modernes Büro des Beratungsteams",
+    "breadcrumb": "Brotkrümelnavigation",
+    "share_on": "Auf {{network}} teilen"
   }
 }

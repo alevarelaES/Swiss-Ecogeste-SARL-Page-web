@@ -106,9 +106,9 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
     const getTypeBadge = (type: string) => {
         const badges = {
-            article: { label: t('search.article') || 'Article', color: 'bg-blue-50 text-blue-700' },
-            service: { label: t('search.service') || 'Service', color: 'bg-green-50 text-green-700' },
-            page: { label: t('search.page') || 'Page', color: 'bg-purple-50 text-purple-700' }
+            article: { label: t('search.article'), color: 'bg-blue-50 text-blue-700' },
+            service: { label: t('search.service'), color: 'bg-green-50 text-green-700' },
+            page: { label: t('search.page'), color: 'bg-purple-50 text-purple-700' }
         };
         return badges[type as keyof typeof badges] || badges.article;
     };
@@ -154,7 +154,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                             aria-label={t('a11y.search_label')}
                                             value={query}
                                             onChange={(e) => setQuery(e.target.value)}
-                                            placeholder={t('search.placeholder') || 'Rechercher des articles, services, pages...'}
+                                            placeholder={t('search.placeholder')}
                                             className="w-full pl-14 pr-4 py-4 text-lg bg-gray-50 border-2 border-transparent rounded-xl focus:outline-none focus:border-[var(--primary)] focus:bg-white transition"
                                         />
                                     </div>
@@ -173,7 +173,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                 {!query && (
                                     <div className="mt-4">
                                         <p className="text-sm font-semibold text-gray-800 uppercase tracking-wider mb-3">
-                                            {t('search.suggestions') || 'Suggestions'}
+                                            {t('search.suggestions')}
                                         </p>
                                         <div className="flex flex-wrap gap-2">
                                             {suggestions.map((suggestion) => (
@@ -196,7 +196,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                 {isSearching && (
                                     <div className="p-8 text-center">
                                         <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--primary)]"></div>
-                                        <p className="mt-4 text-gray-700">{t('search.searching') || 'Recherche en cours...'}</p>
+                                        <p className="mt-4 text-gray-700">{t('search.searching')}</p>
                                     </div>
                                 )}
 
@@ -204,22 +204,23 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                     <div className="p-12 text-center">
                                         <FileSearch size={48} className="mx-auto text-gray-300 mb-4" />
                                         <p className="text-lg font-semibold text-gray-700 mb-2">
-                                            {t('search.no_results') || 'Aucun résultat trouvé'}
+                                            {t('search.no_results')}
                                         </p>
                                         <p className="text-gray-700 mb-6">
-                                            {t('search.try_different') || 'Essayez avec des mots-clés différents'}
+                                            {t('search.try_different')}
                                         </p>
                                         <button
+                                            type="button"
                                             onClick={() => {
                                                 sessionStorage.setItem('searchHighlight', query.trim());
                                                 navigate('/');
                                                 onClose();
                                                 setQuery('');
                                             }}
-                                            className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-[var(--primary)]/90 transition-colors text-sm font-medium"
+                                            className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--primary)] text-white rounded-lg hover:bg-[var(--primary)]/90 transition-colors text-sm font-medium min-h-11"
                                         >
-                                            <Search size={16} />
-                                            Rechercher "{query}" sur la page d'accueil
+                                            <Search size={16} aria-hidden="true" />
+                                            {t('search.search_home', { query })}
                                         </button>
                                     </div>
                                 )}
@@ -227,7 +228,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                 {!isSearching && results.length > 0 && (
                                     <div className="p-4">
                                         <p role="status" className="text-sm font-semibold text-gray-800 uppercase tracking-wider mb-3 px-2">
-                                            {results.length} {results.length === 1 ? (t('search.result') || 'résultat') : (t('search.results') || 'résultats')}
+                                            {results.length} {results.length === 1 ? (t('search.result')) : (t('search.results'))}
                                         </p>
                                         <div className="space-y-2">
                                             {results.map((result, index) => {
@@ -291,11 +292,11 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                     <div className="flex items-center gap-4">
                                         <span className="flex items-center gap-1">
                                             <kbd className="px-2 py-1 bg-white border border-gray-200 rounded text-sm font-mono">ESC</kbd>
-                                            {t('search.close') || 'Fermer'}
+                                            {t('search.close')}
                                         </span>
                                     </div>
                                     <span>
-                                        {t('search.powered_by') || 'Recherche locale'}
+                                        {t('search.powered_by')}
                                     </span>
                                 </div>
                             </div>

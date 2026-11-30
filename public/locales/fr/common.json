@@ -69,7 +69,8 @@
     "share": "Partager l'article",
     "copy": "Copier",
     "copied": "Copié !",
-    "expert": "Expert Swiss Ecogestes"
+    "expert": "Expert Swiss Ecogestes",
+    "no_articles": "Aucun article trouvé dans cette catégorie."
   },
   "service_detail": {
     "not_found": "Service non trouvé",
@@ -121,7 +122,10 @@
       "message_required": "Message requis",
       "message_short": "Message trop court (min. 10 caractères)",
       "message_long": "Message trop long (max. 2000 caractères)"
-    }
+    },
+    "placeholder_name": "Jean Dupont",
+    "placeholder_email": "jean.dupont@email.com",
+    "placeholder_phone": "+41 79 000 00 00"
   },
   "contact_page": {
     "seo_title": "Contact : demande d'audit énergétique",
@@ -320,7 +324,18 @@
   "search": {
     "open": "Ouvrir la recherche",
     "close": "Fermer la recherche",
-    "placeholder": "Rechercher..."
+    "placeholder": "Rechercher...",
+    "article": "Article",
+    "service": "Service",
+    "page": "Page",
+    "suggestions": "Suggestions",
+    "searching": "Recherche en cours…",
+    "no_results": "Aucun résultat trouvé",
+    "try_different": "Essayez avec des mots-clés différents",
+    "result": "résultat",
+    "results": "résultats",
+    "powered_by": "Recherche locale",
+    "search_home": "Rechercher « {{query}} » sur la page d’accueil"
   },
   "process": {
     "title": "Une méthode simple et efficace",
@@ -358,6 +373,8 @@
     "partners_carousel": "Logos de nos partenaires",
     "search_label": "Rechercher dans le site",
     "cookie_settings": "Paramètres des cookies",
-    "about_image": "Bureau lumineux et moderne, lieu de travail de l’équipe de conseil"
+    "about_image": "Bureau lumineux et moderne, lieu de travail de l’équipe de conseil",
+    "breadcrumb": "Fil d'Ariane",
+    "share_on": "Partager sur {{network}}"
   }
 }
