@@ -48,7 +48,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
           <div className="mt-auto flex gap-2">
             <Button
               onClick={() => setIsModalOpen(true)}
-              className="flex-1 bg-[var(--primary)] hover:bg-[#1a4d3e] text-white shadow-md transition hover:-translate-y-0.5 text-sm px-2 h-11"
+              className="flex-1 bg-[var(--primary)] hover:bg-[#1a4d3e] text-white shadow-md transition hover:-translate-y-0.5 text-sm px-2 h-auto min-h-11 py-2 whitespace-normal text-center"
             >
               {t('buttons.learn_more') || 'En savoir plus'}
             </Button>
@@ -56,7 +56,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
             <Button
               asChild
               variant="outline"
-              className="flex-1 border-[var(--primary)] text-[var(--primary)] hover:bg-gray-50 transition text-sm px-2 h-11"
+              className="flex-1 border-[var(--primary)] text-[var(--primary)] hover:bg-gray-50 transition text-sm px-2 h-auto min-h-11 py-2 whitespace-normal text-center"
             >
               <Link to={getLocalizedPath('/contact')}>{t('buttons.contact_us') || 'Contact'}</Link>
             </Button>

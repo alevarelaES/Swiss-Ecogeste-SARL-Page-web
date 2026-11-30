@@ -201,6 +201,17 @@
     }
   }
 
+  /* Mots plus longs que la ligne (fréquents en allemand) : coupés au lieu de déborder sur mobile */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  :lang(de) :is(h1, h2, h3) {
+    hyphens: auto;
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);
