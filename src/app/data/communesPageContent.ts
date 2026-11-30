@@ -24,7 +24,7 @@ export interface CommunesPageContent {
 
 const communesPageContentFr: CommunesPageContent = {
     seo: {
-        title: 'Services pour Communes & GRD | Stratégie Énergétique Territoriale',
+        title: 'Communes & GRD : stratégie énergétique',
         description: 'Accompagnement des communes et services industriels pour définir et mettre en œuvre leur stratégie énergétique territoriale.',
         canonical: '/services/communes'
     },
@@ -64,8 +64,8 @@ const communesPageContentFr: CommunesPageContent = {
 
 const communesPageContentEn: CommunesPageContent = {
     seo: {
-        title: 'Services for Municipalities & DSOs | Territorial Energy Strategy',
-        description: 'Support for municipalities and industrial services to define and implement their territorial energy strategy.',
+        title: 'Municipalities: local energy strategy',
+        description: 'Support for municipalities and industrial services (local utilities) to define and implement their territorial energy strategy in Vaud and Geneva.',
         canonical: '/services/communes'
     },
     backLink: 'Back',
@@ -104,7 +104,7 @@ const communesPageContentEn: CommunesPageContent = {
 
 const communesPageContentDe: CommunesPageContent = {
     seo: {
-        title: 'Dienstleistungen für Gemeinden & VNB | Territoriale Energiestrategie',
+        title: 'Gemeinden & VNB: Energiestrategie',
         description: 'Unterstützung für Gemeinden und industrielle Dienste bei der Definition und Umsetzung ihrer territorialen Energiestrategie.',
         canonical: '/services/communes'
     },

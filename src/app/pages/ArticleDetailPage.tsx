@@ -15,6 +15,7 @@ import { getArticleBySlug } from '../../sanity/client';
 import { useSanityData } from '../../sanity/useSanityContent';
 import { getImageUrl } from '../../sanity/image';
 import { SITE_URL } from '../seo/site';
+import { articleJsonLd } from '../seo/structuredData';
 
 interface ArticleDetail {
     id: string;
@@ -22,6 +23,9 @@ interface ArticleDetail {
     excerpt: string;
     category: string;
     date: string;
+    /** Dates ISO (AAAA-MM-JJ), pour les données structurées. */
+    publishedAt?: string;
+    updatedAt?: string;
     author?: string;
     readTime: string;
     imageUrl: string;
@@ -127,6 +131,7 @@ const getFallbackArticle = (slug: string | undefined, language: string): { artic
             excerpt: fallbackRaw.excerpt,
             category: fallbackRaw.category,
             date: fallbackRaw.date,
+            publishedAt: fallbackRaw.publishedAt,
             readTime: fallbackRaw.readTime,
             imageUrl: fallbackRaw.imageUrl,
             slug: fallbackRaw.slug,
@@ -163,6 +168,8 @@ const ArticleDetailPage = () => {
             date: sanityArticle.publishedAt
                 ? formatArticleDate(sanityArticle.publishedAt, lang)
                 : (fallbackArticle?.date || ''),
+            publishedAt: sanityArticle.publishedAt || fallbackArticle?.publishedAt,
+            updatedAt: sanityArticle._updatedAt?.slice(0, 10),
             author: sanityArticle.author?.trim() || undefined,
             readTime: sanityArticle.readTime || fallbackArticle?.readTime || '',
             imageUrl: sanityArticle.imageUrl || fallbackArticle?.imageUrl || '',
@@ -200,7 +207,25 @@ const ArticleDetailPage = () => {
 
     return (
         <div className="min-h-screen bg-white font-sans">
-            <SEO title={article.title} description={article.excerpt} ogImage={article.imageUrl} ogType="article" alternatePaths={articleAlternatePaths(article.id, article.slug)} />
+            <SEO
+                title={article.title}
+                description={article.excerpt}
+                ogImage={article.imageUrl}
+                ogType="article"
+                article={{ publishedTime: article.publishedAt, modifiedTime: article.updatedAt }}
+                alternatePaths={articleAlternatePaths(article.id, article.slug)}
+                breadcrumbName={article.title}
+                jsonLd={articleJsonLd({
+                    headline: article.title,
+                    description: article.excerpt,
+                    url: currentUrl,
+                    image: article.imageUrl,
+                    lang,
+                    datePublished: article.publishedAt,
+                    dateModified: article.updatedAt,
+                    author: article.author,
+                })}
+            />
 
             {/* HEADER AVEC TOUCHE DE COULEUR SUBTILE */}
             <header className="pt-32 pb-12 lg:pb-16 bg-gray-100 border-b border-gray-200 shadow-sm">

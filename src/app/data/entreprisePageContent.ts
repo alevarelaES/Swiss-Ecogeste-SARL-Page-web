@@ -24,8 +24,8 @@ export interface EntreprisePageContent {
 
 const entreprisePageContentFr: EntreprisePageContent = {
     seo: {
-        title: 'Services pour Entreprises | Visite SIG, PEIK & Audit',
-        description: 'Optimisation énergétique pour PME et entreprises. Visite Conseil SIG, Audit PEIK, audit chauffage et calcul IDC.',
+        title: 'Entreprises : visite SIG, PEIK, audits',
+        description: "Optimisation énergétique pour PME et entreprises : visite conseil SIG, audit PEIK, audit chauffage et calcul IDC pour réduire vos coûts d'énergie.",
         canonical: '/services/entreprise'
     },
     backLink: 'Retour',
@@ -111,8 +111,8 @@ const entreprisePageContentFr: EntreprisePageContent = {
 
 const entreprisePageContentEn: EntreprisePageContent = {
     seo: {
-        title: 'Services for Businesses | SIG Visit, PEIK & Audit',
-        description: 'Energy optimization for SMEs and businesses. Free SIG advisory visit, PEIK audit, heating audit, and IDC calculation.',
+        title: 'Businesses: SIG visit, PEIK, audits',
+        description: 'Energy optimisation for SMEs and businesses: free SIG advisory visit, PEIK audit, heating audit and IDC calculation to reduce your energy costs.',
         canonical: '/services/entreprise'
     },
     backLink: 'Back',
@@ -198,7 +198,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
 
 const entreprisePageContentDe: EntreprisePageContent = {
     seo: {
-        title: 'Dienstleistungen für Unternehmen | SIG-Besuch, PEIK & Audit',
+        title: 'Unternehmen: SIG-Besuch, PEIK, Audits',
         description: 'Energieoptimierung für KMU und Unternehmen. Kostenloser SIG-Beratungsbesuch, PEIK-Audit, Heizungsaudit und IDC-Berechnung.',
         canonical: '/services/entreprise'
     },

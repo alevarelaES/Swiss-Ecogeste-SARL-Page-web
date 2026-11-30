@@ -32,40 +32,32 @@ export const STATIC_PAGES: { path: string; priority: number; changefreq: string 
     { path: '/cookies', priority: 0.2, changefreq: 'yearly' },
 ];
 
-export const ORGANIZATION_JSON_LD = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_URL}/#organization`,
-    name: 'Swiss Ecogestes',
-    legalName: 'Swiss Ecogestes Sàrl',
-    url: SITE_URL,
-    logo: `${SITE_URL}/Logo/Logo_EcoGeste_Avec_Fond.png`,
-    image: `${SITE_URL}/Logo/Logo_EcoGeste_Avec_Fond.png`,
-    description:
-        "Audits énergétiques, calcul IDC, stratégie énergétique et accompagnement aux subventions pour régies, entreprises, propriétaires et collectivités en Suisse romande.",
-    email: 'info@swissecogestes.ch',
-    telephone: '+41786287738',
-    address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Route de Chavannes 207',
-        postalCode: '1007',
-        addressLocality: 'Lausanne',
-        addressRegion: 'VD',
-        addressCountry: 'CH',
-    },
-    areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Genève' },
-        { '@type': 'AdministrativeArea', name: 'Vaud' },
-        { '@type': 'AdministrativeArea', name: 'Suisse romande' },
-    ],
-};
+/** Image de partage par défaut (Open Graph, X), au format 1200 × 630 recommandé. */
+export const DEFAULT_OG_IMAGE = { url: '/og/swiss-ecogestes.png', width: 1200, height: 630 };
 
-export const WEBSITE_JSON_LD = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    name: 'Swiss Ecogestes',
-    url: SITE_URL,
-    inLanguage: ['fr', 'en', 'de'],
-    publisher: { '@id': `${SITE_URL}/#organization` },
-};
+const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
+
+/**
+ * Image de partage au format 1200 × 630 : les images Sanity et Unsplash sont recadrées par leur CDN ;
+ * les autres sont reprises telles quelles, sans dimensions déclarées.
+ */
+export function shareImage(url: string | undefined): { url: string; width?: number; height?: number } {
+    if (!url) return { ...DEFAULT_OG_IMAGE, url: absolute(DEFAULT_OG_IMAGE.url) };
+    const { width, height } = DEFAULT_OG_IMAGE;
+    if (/^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com)\//.test(url)) {
+        return { url: `${url.split('?')[0]}?w=${width}&h=${height}&fit=crop&q=80&fm=jpg`, width, height };
+    }
+    return { url: absolute(url) };
+}
+
+export const BRAND_NAME = 'Swiss Ecogestes';
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Profils sociaux affichés dans le pied de page. */
+export const SOCIAL_PROFILES = [
+    'https://www.linkedin.com/company/swissecogestes/',
+    'https://www.facebook.com/swissecogestes',
+    'https://www.instagram.com/swissecogestes/',
+    'https://x.com/swissecogestes',
+];

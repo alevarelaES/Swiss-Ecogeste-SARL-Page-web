@@ -124,8 +124,8 @@
     }
   },
   "contact_page": {
-    "seo_title": "Contactez-nous | Swiss Ecogestes",
-    "seo_description": "Besoin d'un conseil ou d'un devis ? Contactez Swiss Ecogestes pour votre projet de transition énergétique en Suisse.",
+    "seo_title": "Contact : demande d'audit énergétique",
+    "seo_description": "Estimez vos économies en 48h et identifiez les actions prioritaires. Contactez Swiss Ecogestes à Lausanne pour un audit énergétique, un CECB ou un calcul IDC.",
     "title": "Prêt à faire le premier pas ?",
     "description": "Que vous soyez au début de votre réflexion ou déjà prêt pour des travaux, nos experts vous répondent sous 48h."
   },
@@ -173,8 +173,8 @@
   },
   "legal": {
     "mentions": {
-      "seo_title": "Mentions Légales | Swiss Ecogestes",
-      "seo_desc": "Mentions légales, informations sur l'entreprise et conditions d'utilisation du site Swiss Ecogestes.",
+      "seo_title": "Mentions légales et éditeur du site",
+      "seo_desc": "Mentions légales du site Swiss Ecogestes : éditeur, directeur de la publication, hébergement, propriété intellectuelle, limitation de responsabilité et crédits.",
       "title": "Mentions Légales",
       "last_updated": "Dernière mise à jour",
       "sections": {
@@ -227,8 +227,8 @@
       "label": "Informations Légales"
     },
     "privacy": {
-      "seo_title": "Politique de Confidentialité | Swiss Ecogestes",
-      "seo_desc": "Notre politique de protection des données personnelles et de confidentialité.",
+      "seo_title": "Confidentialité et données personnelles",
+      "seo_desc": "Politique de confidentialité de Swiss Ecogestes : données personnelles collectées, utilisation, durée de conservation et exercice de vos droits.",
       "title": "Politique de Confidentialité",
       "sections": {
         "intro": {
@@ -278,8 +278,8 @@
       "label": "Données Personnelles"
     },
     "cookies": {
-      "seo_title": "Politique des Cookies | Swiss Ecogestes",
-      "seo_desc": "Informations sur l'utilisation des cookies sur notre site Swiss Ecogestes.",
+      "seo_title": "Politique des cookies et vos préférences",
+      "seo_desc": "Politique des cookies du site Swiss Ecogestes : définition, cookies essentiels, de préférences et analytiques, cookies tiers et gestion de vos préférences.",
       "label": "Gestion des Cookies",
       "title": "Politique des Cookies",
       "sections": {

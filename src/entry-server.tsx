@@ -68,7 +68,7 @@ export async function render(url: string, lang: string, resources: Resource, dat
     return { html, helmet, sanityData: pageData };
 }
 
-/** Slugs des articles publiés dans Sanity (un même slug pour toutes les langues). */
-export async function getSanityArticleSlugs(): Promise<string[]> {
-    return client.fetch(`*[_type == "article" && defined(slug.current)].slug.current`);
+/** Articles publiés dans Sanity (un même slug pour toutes les langues) et leur date de modification. */
+export async function getSanityArticles(): Promise<{ slug: string; updatedAt: string }[]> {
+    return client.fetch(`*[_type == "article" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }`);
 }

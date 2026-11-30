@@ -13,7 +13,7 @@ export interface ConseilsPageContent {
 
 const conseilsPageContentFr: ConseilsPageContent = {
     seo: {
-        title: 'Actualités & Ressources | Swiss Ecogestes',
+        title: 'Actualités : énergie et subventions',
         description: 'Retrouvez nos derniers articles, guides et actualités sur la transition énergétique, le solaire et les économies d\'énergie en Suisse.',
         canonical: '/actualites'
     },
@@ -26,7 +26,7 @@ const conseilsPageContentFr: ConseilsPageContent = {
 
 const conseilsPageContentEn: ConseilsPageContent = {
     seo: {
-        title: 'News & Resources | Swiss Ecogestes',
+        title: 'News: energy savings and subsidies',
         description: 'Find our latest articles, guides, and news on energy transition, solar, and energy savings in Switzerland.',
         canonical: '/actualites'
     },
@@ -39,7 +39,7 @@ const conseilsPageContentEn: ConseilsPageContent = {
 
 const conseilsPageContentDe: ConseilsPageContent = {
     seo: {
-        title: 'Aktuelles & Ressourcen | Swiss Ecogestes',
+        title: 'Aktuelles: Energie und Fördergelder',
         description: 'Finden Sie unsere neuesten Artikel, Ratgeber und Nachrichten zur Energiewende, Solar und Energieeinsparung in der Schweiz.',
         canonical: '/actualites'
     },

@@ -4,6 +4,8 @@ export interface Article {
     excerpt: string;
     category: string;
     date: string;
+    /** Date de publication ISO (AAAA-MM-JJ), pour les données structurées. */
+    publishedAt?: string;
     readTime: string;
     imageUrl: string;
     slug: string;
@@ -17,6 +19,7 @@ export const articlesFr: Article[] = [
         excerpt: "Découvrez 5 gestes simples et des solutions techniques pour optimiser votre consommation immédiatement.",
         category: "Conseils",
         date: "24 Jan 2026",
+        publishedAt: "2026-01-24",
         readTime: "5 min",
         imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
         slug: "reduire-facture-electricite",
@@ -42,6 +45,7 @@ export const articlesFr: Article[] = [
         excerpt: "Tout ce qu'il faut savoir sur le Programme Bâtiments, Équiwatt et les aides cantonales en Suisse Romande.",
         category: "Actualité",
         date: "15 Jan 2026",
+        publishedAt: "2026-01-15",
         readTime: "8 min",
         imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
         slug: "subventions-2026-guide",
@@ -64,6 +68,7 @@ export const articlesFr: Article[] = [
         excerpt: "Comparatif technique et financier sur 15 ans. Lequel est le plus rentable pour votre villa ?",
         category: "Technique",
         date: "10 Jan 2026",
+        publishedAt: "2026-01-10",
         readTime: "6 min",
         imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
         slug: "comparatif-pac-gaz",
@@ -92,6 +97,7 @@ export const articlesEn: Article[] = [
         excerpt: "Discover 5 simple tips and technical solutions to optimize your consumption immediately.",
         category: "Tips",
         date: "24 Jan 2026",
+        publishedAt: "2026-01-24",
         readTime: "5 min",
         imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
         slug: "reduce-electricity-bill",
@@ -117,6 +123,7 @@ export const articlesEn: Article[] = [
         excerpt: "Everything you need to know about the Buildings Program, Équiwatt, and cantonal aids in French-speaking Switzerland.",
         category: "News",
         date: "15 Jan 2026",
+        publishedAt: "2026-01-15",
         readTime: "8 min",
         imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
         slug: "subventions-2026-guide",
@@ -139,6 +146,7 @@ export const articlesEn: Article[] = [
         excerpt: "Technical and financial comparison over 15 years. Which one is more profitable for your villa?",
         category: "Technical",
         date: "10 Jan 2026",
+        publishedAt: "2026-01-10",
         readTime: "6 min",
         imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
         slug: "comparison-hp-gas",
@@ -167,6 +175,7 @@ export const articlesDe: Article[] = [
         excerpt: "Entdecken Sie 5 einfache Tipps und technische Lösungen, um Ihren Verbrauch sofort zu optimieren.",
         category: "Ratschläge",
         date: "24 Jan 2026",
+        publishedAt: "2026-01-24",
         readTime: "5 min",
         imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
         slug: "stromrechnung-senken",
@@ -192,6 +201,7 @@ export const articlesDe: Article[] = [
         excerpt: "Alles, was Sie über das Gebäudeprogramm, Équiwatt und kantonale Hilfen in der Westschweiz wissen müssen.",
         category: "Aktuelles",
         date: "15 Jan 2026",
+        publishedAt: "2026-01-15",
         readTime: "8 min",
         imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
         slug: "foerdergelder-2026-leitfaden",
@@ -214,6 +224,7 @@ export const articlesDe: Article[] = [
         excerpt: "Technischer und finanzieller Vergleich über 15 Jahre. Was ist rentabler für Ihre Villa?",
         category: "Technik",
         date: "10 Jan 2026",
+        publishedAt: "2026-01-10",
         readTime: "6 min",
         imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
         slug: "vergleich-wp-gas",
