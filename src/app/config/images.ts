@@ -53,9 +53,8 @@ export const SERVICES_PAGE_IMAGES = {
 // IMAGES DE FOND DES SECTIONS
 // ========================================
 export const BACKGROUND_IMAGES = {
-    // Section "À Propos" - Image de fond
-    about: "/images/fond_a_propos.webp",
-    
+    // Section "À Propos" : l'image de fond est dans About.tsx (classes CSS par largeur)
+
     // Image principale de la section À Propos (bureau/équipe)
     aboutMain: "/images/photos/photo-1497366811353-6870744d04b2-1280.webp",
 
