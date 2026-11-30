@@ -9,6 +9,7 @@ import { getSettings } from '../../../sanity/client'
 import { useSanityData } from '../../../sanity/useSanityContent'
 import type { Settings } from '../../../sanity/types'
 import { usePartners } from '../../hooks/usePartners'
+import { COOKIE_SETTINGS_EVENT } from '../ui/CookieBanner'
 
 const Footer = () => {
   const { t, i18n } = useTranslation('common')
@@ -124,6 +125,13 @@ const Footer = () => {
             <Link to={getLocalizedPath('/mentions-legales')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.mentions')}</Link>
             <Link to={getLocalizedPath('/confidentialite')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.privacy')}</Link>
             <Link to={getLocalizedPath('/cookies')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.cookies')}</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT))}
+              className="flex md:inline-flex items-center min-h-11 md:min-h-0 font-bold hover:text-[var(--primary)] transition-colors"
+            >
+              {t('a11y.cookie_settings')}
+            </button>
           </div>
 
           <div className="flex items-center gap-1 order-1 md:order-3">

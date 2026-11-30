@@ -356,6 +356,7 @@
     "hero_carousel": "Nos solutions par type de client",
     "slide": "{{current}} sur {{total}}",
     "partners_carousel": "Logos de nos partenaires",
-    "search_label": "Rechercher dans le site"
+    "search_label": "Rechercher dans le site",
+    "cookie_settings": "Paramètres des cookies"
   }
 }

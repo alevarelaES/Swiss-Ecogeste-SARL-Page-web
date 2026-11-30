@@ -37,10 +37,27 @@ export const GoogleAnalytics = () => {
     window.gtag('config', GA_MEASUREMENT_ID)
   }
 
+  // Refus après acceptation : Google Analytics est coupé et ses cookies supprimés, sans recharger la page
+  const disableGA = () => {
+    if (!GA_MEASUREMENT_ID) return
+    ;(window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = true
+    const domains = ['', `; domain=.${window.location.hostname}`]
+    document.cookie
+      .split(';')
+      .map((cookie) => cookie.split('=')[0].trim())
+      .filter((name) => name.startsWith('_ga'))
+      .forEach((name) => domains.forEach((domain) => {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain}`
+      }))
+  }
+
   const checkConsentAndInit = () => {
     const consent = localStorage.getItem('cookie-consent')
     if (consent === 'accepted') {
+      ;(window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = false
       initGA()
+    } else {
+      disableGA()
     }
   }
 

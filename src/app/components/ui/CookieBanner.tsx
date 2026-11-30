@@ -6,6 +6,9 @@ import { ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 
+/** Événement émis par le lien « Paramètres des cookies » du pied de page pour rouvrir la bannière. */
+export const COOKIE_SETTINGS_EVENT = 'cookie-settings-open';
+
 export const CookieBanner = () => {
     const { t } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
@@ -19,6 +22,12 @@ export const CookieBanner = () => {
             const timer = setTimeout(() => setIsVisible(true), 1500);
             return () => clearTimeout(timer);
         }
+    }, []);
+
+    useEffect(() => {
+        const open = () => setIsVisible(true);
+        window.addEventListener(COOKIE_SETTINGS_EVENT, open);
+        return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
     }, []);
 
     const handleAccept = () => {
@@ -61,7 +70,7 @@ export const CookieBanner = () => {
                             <button
                                 type="button"
                                 onClick={handleDecline}
-                                aria-label={t('cookie_banner.decline', 'Refuser')}
+                                aria-label={t('buttons.close')}
                                 className="inline-flex items-center justify-center w-11 h-11 -mt-2 -mr-2 rounded-lg text-gray-800 hover:bg-gray-100 transition-colors shrink-0"
                             >
                                 <X aria-hidden="true" className="w-5 h-5" />
