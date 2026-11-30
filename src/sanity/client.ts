@@ -1,10 +1,10 @@
-import { createClient } from '@sanity/client'
+import type { Any, QueryParams, SanityClient } from '@sanity/client'
 
 // Les images Sanity sont demandées redimensionnées et au format moderne (WebP/AVIF)
 // via les paramètres du CDN (?w=…&auto=format), au lieu des originaux de 2000 px.
 
 // Configuration du client Sanity
-const config = {
+export const config = {
   projectId: import.meta.env.VITE_SANITY_PROJECT_ID || 'btjdqrld',
   // 'dev' est le jeu de données modifié dans le Studio. Volontairement fixe : une variable
   // VITE_SANITY_DATASET=production dans Vercel affichait l'ancienne copie (février 2026).
@@ -13,7 +13,17 @@ const config = {
   useCdn: false,
 }
 
-export const client = createClient(config)
+// Même typage que client.fetch de @sanity/client (résultat non typé par défaut).
+// Le client Sanity (et ses dépendances) n'est chargé qu'à la première requête : le contenu
+// de la page est déjà dans le HTML pré-rendu, la requête de mise à jour suit l'hydratation.
+let sanityClient: Promise<SanityClient> | undefined
+
+export const client = {
+  async fetch<R = Any>(query: string, params?: QueryParams): Promise<R> {
+    sanityClient ??= import('@sanity/client').then(({ createClient }) => createClient(config))
+    return (await sanityClient).fetch<R>(query, params ?? {})
+  },
+}
 
 // ─────────────────────────────────────────────
 // Équipe

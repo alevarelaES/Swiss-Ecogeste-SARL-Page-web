@@ -108,12 +108,13 @@
     "submit": "Send my request",
     "sending": "Sending...",
     "success": "Message sent successfully! We will contact you soon.",
-    "error": "An error occurred. Please try again.",
     "quote": "\"The cheapest energy is the one we don't consume. Together, let's enhance your assets.\"",
     "rdv_cta": "Discover your real savings with a free audit",
     "rdv_button": "Book an appointment",
     "send_error": "Sending failed. Please try again or email us directly at {{email}}.",
     "errors": {
+      "summary_one": "One field needs correcting.",
+      "summary_other": "{{count}} fields need correcting.",
       "name_required": "Name required",
       "name_invalid": "Invalid name (2 to 100 characters)",
       "email_required": "Email required",
@@ -374,6 +375,8 @@
     "search_label": "Search the site",
     "cookie_settings": "Cookie settings",
     "about_image": "Bright, modern office where the advisory team works",
+    "main_nav": "Main navigation",
+    "blog_filters": "Filter articles by category",
     "breadcrumb": "Breadcrumb",
     "share_on": "Share on {{network}}"
   }

@@ -80,7 +80,7 @@ const About = () => {
                                 ))}
                             </div>
 
-                            <Link to={getLocalizedPath(aboutContent.ctaLink)} className="inline-flex items-center gap-2 text-[var(--primary)] font-bold uppercase tracking-wider text-sm hover:gap-4 transition-colors group">
+                            <Link to={getLocalizedPath(aboutContent.ctaLink)} className="inline-flex items-center gap-2 min-h-11 text-[var(--primary)] font-bold uppercase tracking-wider text-sm hover:gap-4 transition-colors group">
                                 {aboutContent.ctaText} <ArrowRight size={18} aria-hidden="true" />
                             </Link>
                         </Reveal>

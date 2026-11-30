@@ -2,7 +2,7 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Globe } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 
 interface LanguageSwitcherProps {
     isScrolled?: boolean;
@@ -139,7 +139,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ isScrolled = true, 
 
             <AnimatePresence>
                 {isOpen && (
-                    <motion.div
+                    <m.div
                         id="choix-langue"
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -162,7 +162,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ isScrolled = true, 
                                 {lang.name}
                             </button>
                         ))}
-                    </motion.div>
+                    </m.div>
                 )}
             </AnimatePresence>
         </div>

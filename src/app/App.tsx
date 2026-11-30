@@ -1,23 +1,11 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Layout } from './components/layout';
-import Home from './pages/Home';
-import TeamPage from './pages/TeamPage';
-import ContactPage from './pages/ContactPage';
-import ConseilsPage from './pages/ConseilsPage';
-import ArticleDetailPage from './pages/ArticleDetailPage';
-import VillaPage from './pages/VillaPage';
-import EntreprisePage from './pages/EntreprisePage';
-import GerancePage from './pages/GerancePage';
-import CommunesPage from './pages/CommunesPage';
-import MentionsLegalesPage from './pages/MentionsLegalesPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import CookiePolicyPage from './pages/CookiePolicyPage';
-import NotFoundPage from './pages/NotFoundPage';
-import { GoogleAnalytics } from './components';
+import { PAGE_ROUTES, NotFoundPage } from './pages/routes';
+import { GoogleAnalytics } from './components/analytics/GoogleAnalytics';
+import { Notifications } from './components/ui/Notifications';
 import { SanityCacheProvider, browserSanityCache } from '../sanity/useSanityContent';
 
 // Wrapper component to handle language detection and redirection
@@ -66,7 +54,7 @@ const RootRedirect = () => {
 export function AppShell() {
   return (
     <>
-      <Toaster position="bottom-right" richColors />
+      <Notifications />
       <GoogleAnalytics />
       <Routes>
         {/* Root redirect */}
@@ -76,29 +64,19 @@ export function AppShell() {
         <Route path="/:lng/*" element={
           <LanguageWrapper>
             <Layout>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/services" element={<Navigate to="villa" replace />} />
-                <Route path="/a-propos" element={<TeamPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/resultats" element={<LocalizedCatchAll />} />
-                <Route path="/actualites" element={<ConseilsPage />} />
-                <Route path="/actualites/:slug" element={<ArticleDetailPage />} />
+              {/* Repli des pages chargées à la demande (voir pages/routes.tsx) */}
+              <React.Suspense fallback={null}>
+                <Routes>
+                  {PAGE_ROUTES.map(({ path, Page }) => (
+                    <Route key={path} path={path} element={<Page />} />
+                  ))}
+                  <Route path="/services" element={<Navigate to="villa" replace />} />
+                  <Route path="/resultats" element={<LocalizedCatchAll />} />
 
-                {/* Service Specific Routes */}
-                <Route path="/services/villa" element={<VillaPage />} />
-                <Route path="/services/entreprise" element={<EntreprisePage />} />
-                <Route path="/services/gerance" element={<GerancePage />} />
-                <Route path="/services/communes" element={<CommunesPage />} />
-
-                {/* Legal Routes */}
-                <Route path="/mentions-legales" element={<MentionsLegalesPage />} />
-                <Route path="/confidentialite" element={<PrivacyPolicyPage />} />
-                <Route path="/cookies" element={<CookiePolicyPage />} />
-
-                {/* Catch-all within localized paths */}
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+                  {/* Catch-all within localized paths */}
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </React.Suspense>
             </Layout>
           </LanguageWrapper>
         } />

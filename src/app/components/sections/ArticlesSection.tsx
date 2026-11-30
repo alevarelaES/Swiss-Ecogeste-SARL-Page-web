@@ -82,7 +82,7 @@ const ArticlesSection = () => {
                             {t('blog.title')}
                         </h2>
                     </div>
-                    <Link to={getLocalizedPath('/actualites')} className="hidden md:flex items-center text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
+                    <Link to={getLocalizedPath('/actualites')} className="hidden md:flex items-center min-h-11 text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
                         {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
                     </Link>
                 </div>
@@ -132,7 +132,7 @@ const ArticlesSection = () => {
                 </div>
 
                 <div className="mt-12 md:hidden text-center">
-                    <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
+                    <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center min-h-11 text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
                         {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
                     </Link>
                 </div>

@@ -7,6 +7,7 @@ import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { AppShell } from './app/App';
 import { SanityCacheProvider, type SanityCache } from './sanity/useSanityContent';
 import { client } from './sanity/client';
+import { pageFor, preloadAllPages } from './app/pages/routes';
 
 export { SITE_URL } from './app/seo/site';
 
@@ -18,6 +19,9 @@ const MAX_PASSES = 4;
  * `data` est partagé entre les pages pour ne pas refaire les mêmes requêtes.
  */
 export async function render(url: string, lang: string, resources: Resource, data: Record<string, unknown>) {
+    // Les pages sont découpées en fichiers chargés à la demande : toutes sont chargées
+    // avant le rendu, pour que renderToString produise la page et non son repli.
+    await preloadAllPages();
     const i18n = createInstance();
     await i18n.use(initReactI18next).init({
         lng: lang,
@@ -65,7 +69,7 @@ export async function render(url: string, lang: string, resources: Resource, dat
 
     // Uniquement les réponses utilisées par cette page, pour l'hydratation dans le navigateur
     const pageData = Object.fromEntries([...used].filter((k) => data[k] != null).map((k) => [k, data[k]]));
-    return { html, helmet, sanityData: pageData };
+    return { html, helmet, sanityData: pageData, pageFile: pageFor(url).file };
 }
 
 /** Articles publiés dans Sanity (un même slug pour toutes les langues) et leur date de modification. */

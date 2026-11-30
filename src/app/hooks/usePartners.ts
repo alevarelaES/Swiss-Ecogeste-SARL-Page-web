@@ -9,16 +9,19 @@ export interface Partner {
     title?: string;
 }
 
-/** Partenaires affichés quand Sanity est injoignable (même ordre que dans le Studio). */
+/**
+ * Partenaires affichés quand Sanity est injoignable (même ordre que dans le Studio).
+ * Logos en WebP ; les PNG d'origine restent dans public/partners pour les scripts d'import vers Sanity.
+ */
 const DEFAULT_PARTNERS: Partner[] = [
-    { name: 'Suisse Énergie', logoUrl: '/partners/Suisse_Energie.png', url: 'https://www.suisseenergie.ch', title: 'Programme SuisseEnergie de la Confédération' },
-    { name: 'SIG Éco21', logoUrl: '/partners/ECO21_SIG.png', url: 'https://eco21.ch', title: 'Programme éco21 des Services Industriels de Genève' },
-    { name: 'PEIK', logoUrl: '/partners/PEIK.png', url: 'https://peik.ch/fr/page-daccueil/', title: 'Programme de conseil énergétique pour les PME' },
-    { name: 'DIREN', logoUrl: '/partners/Logo_canton_de_Vaud.svg.png', url: 'https://www.vd.ch/djes/dge/dge-diren', title: "Direction de l'énergie du canton de Vaud" },
-    { name: 'Chauffez Renouvelable', logoUrl: '/partners/Chauffez RENOUVELABLE.png', url: 'https://www.suisseenergie.ch/renover/conseil-incitatif-chauffezrenouvelable/', title: 'Programme Chauffez renouvelable de SuisseEnergie' },
-    { name: 'OCEN', logoUrl: '/partners/Canton_Geneve_Logo.png', url: 'https://www.ge.ch/organisation/office-cantonal-energie-ocen', title: "Office cantonal de l'énergie, Genève" },
-    { name: 'SIL', logoUrl: '/partners/SIL.png', url: 'https://www.lausanne.ch/vie-pratique/energies-et-eau/services-industriels', title: 'Services industriels de Lausanne' },
-    { name: 'Equiwatt', logoUrl: '/partners/Equiwatt.png', url: 'https://www.equiwatt-lausanne.ch', title: 'Programme Equiwatt de la Ville de Lausanne' },
+    { name: 'Suisse Énergie', logoUrl: '/partners/Suisse_Energie.webp', url: 'https://www.suisseenergie.ch', title: 'Programme SuisseEnergie de la Confédération' },
+    { name: 'SIG Éco21', logoUrl: '/partners/ECO21_SIG.webp', url: 'https://eco21.ch', title: 'Programme éco21 des Services Industriels de Genève' },
+    { name: 'PEIK', logoUrl: '/partners/PEIK.webp', url: 'https://peik.ch/fr/page-daccueil/', title: 'Programme de conseil énergétique pour les PME' },
+    { name: 'DIREN', logoUrl: '/partners/Logo_canton_de_Vaud.webp', url: 'https://www.vd.ch/djes/dge/dge-diren', title: "Direction de l'énergie du canton de Vaud" },
+    { name: 'Chauffez Renouvelable', logoUrl: '/partners/Chauffez_RENOUVELABLE.webp', url: 'https://www.suisseenergie.ch/renover/conseil-incitatif-chauffezrenouvelable/', title: 'Programme Chauffez renouvelable de SuisseEnergie' },
+    { name: 'OCEN', logoUrl: '/partners/Canton_Geneve_Logo.webp', url: 'https://www.ge.ch/organisation/office-cantonal-energie-ocen', title: "Office cantonal de l'énergie, Genève" },
+    { name: 'SIL', logoUrl: '/partners/SIL.webp', url: 'https://www.lausanne.ch/vie-pratique/energies-et-eau/services-industriels', title: 'Services industriels de Lausanne' },
+    { name: 'Equiwatt', logoUrl: '/partners/Equiwatt.webp', url: 'https://www.equiwatt-lausanne.ch', title: 'Programme Equiwatt de la Ville de Lausanne' },
 ];
 
 /**
@@ -46,7 +49,8 @@ export function usePartners(): Partner[] {
                 const local = DEFAULTS_BY_NAME.get(normalize(p.name));
                 return {
                     name: p.name,
-                    logoUrl: p.logo?.asset?.url ?? local?.logoUrl ?? '',
+                    // Logos Sanity demandés à la taille affichée (64 px, double densité) et au format moderne
+                    logoUrl: p.logo?.asset?.url ? `${p.logo.asset.url}?h=128&auto=format` : (local?.logoUrl ?? ''),
                     url: p.url || local?.url,
                     title: local?.title,
                 };

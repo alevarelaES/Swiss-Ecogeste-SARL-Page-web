@@ -108,12 +108,13 @@
     "submit": "Envoyer ma demande",
     "sending": "Envoi en cours...",
     "success": "Message envoyé avec succès ! Nous vous recontacterons bientôt.",
-    "error": "Une erreur est survenue. Veuillez réessayer.",
     "quote": "\"L'énergie la moins chère est celle que l'on ne consomme pas. Ensemble, valorisons votre patrimoine.\"",
     "rdv_cta": "Découvrez vos économies réelles avec un audit gratuit",
     "rdv_button": "Prendre RDV",
     "send_error": "L'envoi a échoué. Réessayez ou écrivez-nous directement à {{email}}.",
     "errors": {
+      "summary_one": "Un champ est à corriger.",
+      "summary_other": "{{count}} champs sont à corriger.",
       "name_required": "Nom requis",
       "name_invalid": "Nom invalide (2 à 100 caractères)",
       "email_required": "Email requis",
@@ -374,6 +375,8 @@
     "search_label": "Rechercher dans le site",
     "cookie_settings": "Paramètres des cookies",
     "about_image": "Bureau lumineux et moderne, lieu de travail de l’équipe de conseil",
+    "main_nav": "Navigation principale",
+    "blog_filters": "Filtrer les articles par catégorie",
     "breadcrumb": "Fil d'Ariane",
     "share_on": "Partager sur {{network}}"
   }

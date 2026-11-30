@@ -13,7 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { PauseButton } from '../ui/PauseButton';
 import { useCarouselPause } from '../ui/useCarouselPause';
-import { FULL_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage';
+import { FULL_WIDTHS, croppedSrcSetFor, srcSetFor, withWidth } from '../ui/responsiveImage';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { getHeroSlides as getHardcodedHeroSlides } from '../../data/homePageContent';
 import { getHeroSlides } from '../../../sanity/client';
@@ -26,20 +26,32 @@ const SlideHeading = ({ first, ...props }: { first: boolean } & HTMLAttributes<H
 // L'image couvre la section : en portrait, sa largeur affichée dépasse celle de l'écran (photos en 3:2)
 const HERO_SIZES = '(max-aspect-ratio: 3/2) 150vh, 100vw';
 
+// Téléphone en portrait : seule une bande centrale de la photo est visible. On sert ce recadrage
+// (9:16, même rendu en object-cover), à la même définition que la photo entière, pour bien moins d'octets.
+const PORTRAIT_MEDIA = '(max-aspect-ratio: 9/16)';
+const LANDSCAPE_MEDIA = 'not all and (max-aspect-ratio: 9/16)';
+const PORTRAIT_RATIO = 9 / 16;
+const PORTRAIT_WIDTHS = [480, 720] as const;
+const PORTRAIT_SIZES = '57vh';
+
 const rise = (delay: number, distance = 20): CSSProperties =>
     ({ animationDelay: `${delay}s`, '--hero-rise': `${distance}px` }) as CSSProperties;
 
-const Hero = () => {
-    const { t, i18n } = useTranslation('common');
-    const { getLocalizedPath } = useLocalizedPath();
+/** Diapos du Hero (Sanity, sinon contenu local). Lues par la page d'accueil, qui en tire aussi son image de partage. */
+export function useHeroSlides() {
+    const { i18n } = useTranslation('common');
     const lang = i18n.language.startsWith('de') ? 'de' : i18n.language.startsWith('en') ? 'en' : 'fr';
-
-    const heroSlides = useSanityContent(
+    return useSanityContent(
         `heroSlides:${lang}`,
         () => getHeroSlides(lang),
         getHardcodedHeroSlides(lang),
         (data: any[]) => (data.length > 0 ? data : null)
     );
+}
+
+const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides> }) => {
+    const { t } = useTranslation('common');
+    const { getLocalizedPath } = useLocalizedPath();
     const [api, setApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
     const { paused, toggle } = useCarouselPause(api, 'autoplay');
@@ -67,6 +79,7 @@ const Hero = () => {
     }, [api]);
 
     const firstImage = Array.isArray(heroSlides) ? heroSlides[0]?.img : undefined;
+    const firstPortraitSrcSet = firstImage ? croppedSrcSetFor(firstImage, PORTRAIT_WIDTHS, PORTRAIT_RATIO) : undefined;
 
     return (
         <section className="relative h-svh w-full overflow-hidden bg-gray-950 select-none">
@@ -79,8 +92,19 @@ const Hero = () => {
                         href={withWidth(firstImage, 1920)}
                         imageSrcSet={srcSetFor(firstImage, FULL_WIDTHS)}
                         imageSizes={HERO_SIZES}
+                        media={firstPortraitSrcSet ? LANDSCAPE_MEDIA : undefined}
                         fetchPriority="high"
                     />
+                    {firstPortraitSrcSet && (
+                        <link
+                            rel="preload"
+                            as="image"
+                            imageSrcSet={firstPortraitSrcSet}
+                            imageSizes={PORTRAIT_SIZES}
+                            media={PORTRAIT_MEDIA}
+                            fetchPriority="high"
+                        />
+                    )}
                 </Helmet>
             )}
             <Carousel
@@ -100,15 +124,23 @@ const Hero = () => {
                             {/* Background */}
                             <div className="absolute inset-0">
                                 {(index === 0 || loadAllSlides) && (
-                                    <img
-                                        src={withWidth(slide.img, 1920)}
-                                        srcSet={srcSetFor(slide.img, FULL_WIDTHS)}
-                                        sizes={HERO_SIZES}
-                                        alt=""
-                                        fetchPriority={index === 0 ? 'high' : 'low'}
-                                        decoding={index === 0 ? 'sync' : 'async'}
-                                        className="absolute inset-0 w-full h-full object-cover brightness-[0.75]"
-                                    />
+                                    <picture>
+                                        {/* Sans srcset (image non redimensionnable), le navigateur ignore cette source */}
+                                        <source
+                                            media={PORTRAIT_MEDIA}
+                                            srcSet={croppedSrcSetFor(slide.img, PORTRAIT_WIDTHS, PORTRAIT_RATIO)}
+                                            sizes={PORTRAIT_SIZES}
+                                        />
+                                        <img
+                                            src={withWidth(slide.img, 1920)}
+                                            srcSet={srcSetFor(slide.img, FULL_WIDTHS)}
+                                            sizes={HERO_SIZES}
+                                            alt=""
+                                            fetchPriority={index === 0 ? 'high' : 'low'}
+                                            decoding={index === 0 ? 'sync' : 'async'}
+                                            className="absolute inset-0 w-full h-full object-cover brightness-[0.75]"
+                                        />
+                                    </picture>
                                 )}
                                 <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/65 to-transparent" />
                             </div>

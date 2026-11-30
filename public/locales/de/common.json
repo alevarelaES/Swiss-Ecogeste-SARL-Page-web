@@ -108,12 +108,13 @@
     "submit": "Anfrage senden",
     "sending": "Wird gesendet...",
     "success": "Nachricht erfolgreich gesendet! Wir werden uns bald bei Ihnen melden.",
-    "error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
     "quote": "\"Die billigste Energie ist die, die wir nicht verbrauchen. Lassen Sie uns gemeinsam Ihr Vermögen aufwerten.\"",
     "rdv_cta": "Entdecken Sie Ihre realen Einsparungen mit einem kostenlosen Audit",
     "rdv_button": "Termin vereinbaren",
     "send_error": "Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an {{email}}.",
     "errors": {
+      "summary_one": "Ein Feld muss korrigiert werden.",
+      "summary_other": "{{count}} Felder müssen korrigiert werden.",
       "name_required": "Name erforderlich",
       "name_invalid": "Ungültiger Name (2 bis 100 Zeichen)",
       "email_required": "E-Mail erforderlich",
@@ -374,6 +375,8 @@
     "search_label": "Website durchsuchen",
     "cookie_settings": "Cookie-Einstellungen",
     "about_image": "Helles, modernes Büro des Beratungsteams",
+    "main_nav": "Hauptnavigation",
+    "blog_filters": "Beiträge nach Kategorie filtern",
     "breadcrumb": "Brotkrümelnavigation",
     "share_on": "Auf {{network}} teilen"
   }

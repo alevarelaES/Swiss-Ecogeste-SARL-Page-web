@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { Search, X, FileText, Wrench, FileSearch, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -120,7 +120,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
             {isOpen && (
                 <>
                     {/* Overlay */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -130,7 +130,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                     />
 
                     {/* Modal */}
-                    <motion.div
+                    <m.div
                         ref={dialogRef}
                         role="dialog"
                         aria-modal="true"
@@ -234,7 +234,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                             {results.map((result, index) => {
                                                 const badge = getTypeBadge(result.type);
                                                 return (
-                                                    <motion.button
+                                                    <m.button
                                                         key={result.id}
                                                         initial={{ opacity: 0, y: 10 }}
                                                         animate={{ opacity: 1, y: 0 }}
@@ -278,7 +278,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                                                 )}
                                                             </div>
                                                         </div>
-                                                    </motion.button>
+                                                    </m.button>
                                                 );
                                             })}
                                         </div>
@@ -301,7 +301,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </>
             )}
         </AnimatePresence>

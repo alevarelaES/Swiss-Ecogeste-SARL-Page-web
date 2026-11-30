@@ -4,7 +4,7 @@ import { XLogo } from '../ui/XLogo';
 import { Button } from "../ui/button";
 import { cn } from '../ui/utils';
 import Reveal from '../animations/Reveal';
-import { toast } from 'sonner';
+import { notify } from '../ui/notify';
 import { useTranslation } from 'react-i18next';
 import { getContactPage, getSettings } from '../../../sanity/client';
 import { useSanityData } from '../../../sanity/useSanityContent';
@@ -54,6 +54,8 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
         message: ''
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
+    // Nombre de champs à corriger, annoncé par les lecteurs d'écran après un envoi refusé
+    const [errorSummary, setErrorSummary] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
     const formId = useId();
@@ -104,7 +106,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
         }
 
         setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
+        return Object.keys(newErrors).length;
     };
 
     const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,7 +130,10 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (validateForm()) {
+        const errorCount = validateForm();
+        // Vidé puis rempli : le même nombre est annoncé à nouveau à chaque tentative
+        setErrorSummary('');
+        if (errorCount === 0) {
             setIsSubmitting(true);
             try {
                 const response = await fetch('/api/contact', {
@@ -143,7 +148,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                     }),
                 });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                toast.success(t('contact_section.success'));
+                notify('success', t('contact_section.success'));
                 setFormData({
                     fullName: '',
                     email: '',
@@ -152,14 +157,16 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                 });
                 setErrors({});
             } catch {
-                toast.error(t('contact_section.send_error', { email }));
+                notify('error', t('contact_section.send_error', { email }));
             } finally {
                 setIsSubmitting(false);
             }
         } else {
-            toast.error(t('contact_section.error'));
             // Le focus va au premier champ en erreur, une fois les messages affichés
-            requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+            requestAnimationFrame(() => {
+                setErrorSummary(t('contact_section.errors.summary', { count: errorCount }));
+                formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+            });
         }
     };
 
@@ -276,7 +283,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('fullName')}
                                             value={formData.fullName}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={t('contact_section.placeholder_name')}
                                         />
                                     </div>
@@ -295,7 +302,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                 {...fieldA11y('email')}
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
+                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
                                                 placeholder={t('contact_section.placeholder_email')}
                                             />
                                         </div>
@@ -315,7 +322,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                     {...fieldA11y('phone')}
                                                     value={formData.phone}
                                                     onChange={handlePhoneChange}
-                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
+                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
                                                     placeholder={t('contact_section.placeholder_phone')}
                                                 />
                                             </div>
@@ -334,22 +341,29 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('message')}
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={sanityData.messagePlaceholder || t('contact_section.placeholder_message')}
                                         ></textarea>
                                     </div>
 
-                                    <Button
-                                        type="submit"
-                                        variant="dark"
-                                        size="lg"
-                                        rounded="lg"
-                                        disabled={isSubmitting}
-                                        className="w-full h-14 bg-[#1b5e39] hover:bg-[#144a2d] text-white text-lg font-bold shadow-xl shadow-[#1b5e39]/20 transition hover:-translate-y-1 group disabled:opacity-70 disabled:hover:translate-y-0"
-                                    >
-                                        <span>{isSubmitting ? (sanityData.sendingButton || t('contact_section.sending')) : (sanityData.submitButton || t('contact_section.submit'))}</span>
-                                        {!isSubmitting && <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />}
-                                    </Button>
+                                    <div>
+                                        <div role="status" aria-live="polite">
+                                            {errorSummary && Object.keys(errors).length > 0 && (
+                                                <p className="mb-4 text-sm font-medium text-red-700">{errorSummary}</p>
+                                            )}
+                                        </div>
+                                        <Button
+                                            type="submit"
+                                            variant="dark"
+                                            size="lg"
+                                            rounded="lg"
+                                            disabled={isSubmitting}
+                                            className="w-full h-14 bg-[#1b5e39] hover:bg-[#144a2d] text-white text-lg font-bold shadow-xl shadow-[#1b5e39]/20 transition hover:-translate-y-1 group disabled:opacity-70 disabled:hover:translate-y-0"
+                                        >
+                                            <span>{isSubmitting ? (sanityData.sendingButton || t('contact_section.sending')) : (sanityData.submitButton || t('contact_section.submit'))}</span>
+                                            {!isSubmitting && <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />}
+                                        </Button>
+                                    </div>
                                 </form>
                             </div>
                         </div>
