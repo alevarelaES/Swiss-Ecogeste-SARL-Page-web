@@ -1,6 +1,5 @@
 ﻿import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import DOMPurify from 'dompurify';
 
 export const useSearchHighlight = () => {
     const location = useLocation();
@@ -15,14 +14,17 @@ export const useSearchHighlight = () => {
         sessionStorage.removeItem('searchHighlight');
 
         // Attendre que le DOM soit complètement chargé
+        // DOMPurify n'est chargé que lorsqu'il y a un terme à surligner
         setTimeout(() => {
-            highlightSearchTerm(searchTerm);
+            import('dompurify').then(({ default: DOMPurify }) => highlightSearchTerm(searchTerm, DOMPurify.sanitize));
         }, 300);
 
     }, [location.pathname]);
 };
 
-const highlightSearchTerm = (term: string) => {
+type Sanitize = (html: string) => string;
+
+const highlightSearchTerm = (term: string, sanitize: Sanitize) => {
     // Nettoyer le terme (enlever les espaces, mettre en minuscule)
     const cleanTerm = term.trim().toLowerCase();
     if (!cleanTerm || cleanTerm.length < 2) return;
@@ -42,7 +44,7 @@ const highlightSearchTerm = (term: string) => {
         // Vérifier si le terme existe dans ce texte
         if (lowerText.includes(cleanTerm)) {
             // Traiter les nœuds texte directement pour éviter de casser le HTML
-            highlightInElement(element, cleanTerm);
+            highlightInElement(element, cleanTerm, sanitize);
             highlightCount++;
             
             // Scroller vers le premier élément trouvé
@@ -69,7 +71,7 @@ const highlightSearchTerm = (term: string) => {
 };
 
 // Fonction pour surligner dans un élément en préservant le HTML
-const highlightInElement = (element: Element, term: string) => {
+const highlightInElement = (element: Element, term: string, sanitize: Sanitize) => {
     const walker = document.createTreeWalker(
         element,
         NodeFilter.SHOW_TEXT,
@@ -91,7 +93,7 @@ const highlightInElement = (element: Element, term: string) => {
         const newHTML = text.replace(regex, '<mark class="search-highlight-pulse">$1</mark>');
         
         const span = document.createElement('span');
-        span.innerHTML = DOMPurify.sanitize(newHTML);
+        span.innerHTML = sanitize(newHTML);
         node.parentNode?.replaceChild(span, node);
     });
 };

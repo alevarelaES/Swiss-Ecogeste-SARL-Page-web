@@ -1,8 +1,8 @@
 import { createImageUrlBuilder as imageUrlBuilder } from '@sanity/image-url'
-import { client } from './client'
+import { config } from './client'
 import type { SanityImage } from './types'
 
-const builder = imageUrlBuilder(client)
+const builder = imageUrlBuilder(config)
 
 export function urlFor(source: SanityImage) {
   return builder.image(source)
