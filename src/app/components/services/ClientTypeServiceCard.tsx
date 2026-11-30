@@ -42,7 +42,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
         </div>
 
         <div className="p-5 sm:p-8 flex-grow flex flex-col">
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h2>
           <div className="text-gray-800 leading-relaxed line-clamp-3 mb-4">{service.description}</div>
 
           <div className="mt-auto flex gap-2">

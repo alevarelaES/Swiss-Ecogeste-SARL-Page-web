@@ -57,9 +57,9 @@ const GalleryCard = ({ article, loading = 'lazy' }: GalleryCardProps) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
+                <h2 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
                     {article.title}
-                </h3>
+                </h2>
 
                 {/* Excerpt */}
                 <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-6 flex-grow">
