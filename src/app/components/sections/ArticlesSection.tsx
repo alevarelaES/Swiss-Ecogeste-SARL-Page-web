@@ -87,7 +87,7 @@ const ArticlesSection = () => {
                     </Link>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                     {articles.map((article) => (
                         <div key={article.id}>
                             <Link
@@ -100,7 +100,7 @@ const ArticlesSection = () => {
                                         <img
                                             src={withWidth(article.imageUrl, 800)}
                                             srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
-                                            sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                            sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 640px) calc((100vw - 5rem) / 2), calc(100vw - 3rem)"
                                             alt=""
                                             loading="lazy"
                                             decoding="async"
