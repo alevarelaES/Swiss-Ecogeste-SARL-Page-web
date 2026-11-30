@@ -86,7 +86,7 @@ const ConseilsPage = () => {
             </div>
 
             {/* FILTERS TABS - STICKY, MINIMALIST & CLEAN */}
-            <div className="sticky top-[72px] z-30 bg-white/90 backdrop-blur-xl border-b border-gray-200 px-6">
+            <div className="sticky top-[72px] z-(--z-sticky) bg-white/90 backdrop-blur-xl border-b border-gray-200 px-6">
                 <div className="max-w-7xl mx-auto flex py-1 overflow-x-auto no-scrollbar relative z-10">
                     <nav className="flex gap-8 whitespace-nowrap px-2">
                         {categories.map((cat) => (
@@ -116,7 +116,13 @@ const ConseilsPage = () => {
                 {filteredArticles.length > 0 ? (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
                         {filteredArticles.map((article, index) => (
-                            <GalleryCard key={article.id} article={article} variant="standard" loading={index < 3 ? 'eager' : 'lazy'} />
+                            <GalleryCard
+                                key={article.id}
+                                article={article}
+                                variant="standard"
+                                loading={index < 3 ? 'eager' : 'lazy'}
+                                fetchPriority={index === 0 ? 'high' : undefined}
+                            />
                         ))}
                     </div>
                 ) : (
