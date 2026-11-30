@@ -29,17 +29,21 @@ const HERO_SIZES = '(max-aspect-ratio: 3/2) 150vh, 100vw';
 const rise = (delay: number, distance = 20): CSSProperties =>
     ({ animationDelay: `${delay}s`, '--hero-rise': `${distance}px` }) as CSSProperties;
 
-const Hero = () => {
-    const { t, i18n } = useTranslation('common');
-    const { getLocalizedPath } = useLocalizedPath();
+/** Diapos du Hero (Sanity, sinon contenu local). Lues par la page d'accueil, qui en tire aussi son image de partage. */
+export function useHeroSlides() {
+    const { i18n } = useTranslation('common');
     const lang = i18n.language.startsWith('de') ? 'de' : i18n.language.startsWith('en') ? 'en' : 'fr';
-
-    const heroSlides = useSanityContent(
+    return useSanityContent(
         `heroSlides:${lang}`,
         () => getHeroSlides(lang),
         getHardcodedHeroSlides(lang),
         (data: any[]) => (data.length > 0 ? data : null)
     );
+}
+
+const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides> }) => {
+    const { t } = useTranslation('common');
+    const { getLocalizedPath } = useLocalizedPath();
     const [api, setApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
     const { paused, toggle } = useCarouselPause(api, 'autoplay');
