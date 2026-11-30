@@ -5,8 +5,8 @@ import { LazyMotion, MotionConfig } from 'motion/react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
-import { CookieBanner } from '../ui';
-import { CTABanner } from '../sections';
+import { CookieBanner } from '../ui/CookieBanner';
+import CTABanner from '../sections/CTABanner';
 
 interface LayoutProps {
     children: React.ReactNode;

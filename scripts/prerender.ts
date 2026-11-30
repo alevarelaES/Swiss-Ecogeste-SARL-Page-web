@@ -23,6 +23,29 @@ import { articlesFr, articlesEn, articlesDe } from '../src/app/data/articles';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
+const manifestFile = path.join(dist, '.vite', 'manifest.json');
+
+type ManifestChunk = { file: string; imports?: string[]; isEntry?: boolean };
+type Manifest = Record<string, ManifestChunk>;
+
+/**
+ * Balises <link rel="modulepreload"> des fichiers JS chargés avant l'hydratation (voir src/main.tsx) :
+ * la page et la traduction de la langue, avec leurs dépendances. Sans elles, le navigateur ne
+ * les découvrirait qu'après avoir exécuté le bundle principal.
+ */
+function modulePreloads(manifest: Manifest, sources: string[]): string {
+    const entry = Object.values(manifest).find((chunk) => chunk.isEntry);
+    const alreadyLoaded = new Set([entry?.file, ...(entry?.imports ?? []).map((key) => manifest[key]?.file)]);
+    const files = new Set<string>();
+    const visit = (key: string) => {
+        const chunk = manifest[key];
+        if (!chunk || alreadyLoaded.has(chunk.file) || files.has(chunk.file)) return;
+        files.add(chunk.file);
+        chunk.imports?.forEach(visit);
+    };
+    sources.forEach(visit);
+    return [...files].map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`).join('\n    ');
+}
 
 type Page = {
     path: string;
@@ -77,8 +100,9 @@ function loadResources() {
 // JSON sûr à placer dans une balise <script> (bloc de données, non exécuté : la CSP peut interdire les scripts en ligne)
 const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-function injectIntoTemplate(template: string, appHtml: string, helmet: HelmetServerState, sanityData: Record<string, unknown>): string {
+function injectIntoTemplate(template: string, appHtml: string, helmet: HelmetServerState, sanityData: Record<string, unknown>, preloads: string): string {
     const head = [
+        preloads,
         helmet.title.toString(),
         helmet.meta.toString(),
         helmet.link.toString(),
@@ -127,6 +151,7 @@ function buildSitemap(pagesFor: (lang: Language) => Page[]): string {
 async function main() {
     const { render, getSanityArticles } = await import(pathToFileURL(ssrEntry).href);
     const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as Manifest;
     const resources = loadResources();
 
     let sanityArticles: SanityArticle[] = [];
@@ -143,12 +168,13 @@ async function main() {
     for (const lang of SUPPORTED_LANGUAGES) {
         for (const page of pagesFor(lang)) {
             const url = urlOf(lang, page.path);
-            const { html, helmet, sanityData: pageData } = await render(url, lang, resources, sanityData);
+            const { html, helmet, sanityData: pageData, pageFile } = await render(url, lang, resources, sanityData);
             if (!helmet || !html) throw new Error(`Rendu vide pour ${url}`);
 
             const out = path.join(dist, `${url}.html`);
             fs.mkdirSync(path.dirname(out), { recursive: true });
-            fs.writeFileSync(out, injectIntoTemplate(template, html, helmet, pageData));
+            const preloads = modulePreloads(manifest, [pageFile, `public/locales/${lang}/common.json`]);
+            fs.writeFileSync(out, injectIntoTemplate(template, html, helmet, pageData, preloads));
             count++;
         }
     }
@@ -167,6 +193,7 @@ async function main() {
         `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
     );
     fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
+    fs.rmSync(path.dirname(manifestFile), { recursive: true, force: true });
 
     const fromSanity = Object.values(sanityData).filter((v) => v != null).length;
     console.log(`✓ Pré-rendu : ${count} pages (${fromSanity} contenus Sanity), sitemap.xml et robots.txt générés`);
