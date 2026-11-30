@@ -308,6 +308,8 @@ const ArticleDetailPage = () => {
                             [&_p]:text-gray-800 [&_p]:leading-[1.9] [&_p]:mb-8 [&_p]:mt-0 [&_p]:text-lg [&_p]:font-normal
                             [&_h3]:text-gray-900 [&_h3]:font-bold [&_h3]:tracking-tight [&_h3]:text-3xl [&_h3]:mt-14 [&_h3]:mb-6 [&_h3]:leading-tight
                             [&_h3]:border-l-4 [&_h3]:border-[var(--primary)] [&_h3]:pl-4
+                            [&_h2]:text-gray-900 [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-3xl [&_h2]:mt-14 [&_h2]:mb-6 [&_h2]:leading-tight
+                            [&_h2]:border-l-4 [&_h2]:border-[var(--primary)] [&_h2]:pl-4
                             [&_strong]:text-gray-900 [&_strong]:font-bold
                             [&_li]:text-lg [&_li]:mb-3 [&_li]:text-gray-800
                             [&_ul]:list-none [&_ul]:pl-0
