@@ -1,7 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Layout } from './components/layout';
 import Home from './pages/Home';
@@ -18,6 +17,7 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import CookiePolicyPage from './pages/CookiePolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { GoogleAnalytics } from './components';
+import { Notifications } from './components/ui/Notifications';
 import { SanityCacheProvider, browserSanityCache } from '../sanity/useSanityContent';
 
 // Wrapper component to handle language detection and redirection
@@ -66,7 +66,7 @@ const RootRedirect = () => {
 export function AppShell() {
   return (
     <>
-      <Toaster position="bottom-right" richColors />
+      <Notifications />
       <GoogleAnalytics />
       <Routes>
         {/* Root redirect */}
