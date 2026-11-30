@@ -161,6 +161,8 @@
 
   body {
     @apply bg-background text-foreground;
+    /* Le bandeau cookies fixe ne doit pas recouvrir le bas de la page (pied de page, focus) */
+    padding-bottom: var(--cookie-banner-reserve);
   }
 
   /**
@@ -277,30 +279,30 @@
  * Valeurs mesurées en français, anglais et allemand (texte le plus long), arrondies au-dessus.
  */
 html:not(.cookie-choice-made):has([data-cookie-banner]) {
-  --cookie-banner-reserve: 12.25rem;
+  --cookie-banner-reserve: 12.75rem;
 }
 
 @media (min-width: 360px) {
   html:not(.cookie-choice-made):has([data-cookie-banner]) {
-    --cookie-banner-reserve: 11rem;
+    --cookie-banner-reserve: 11.5rem;
   }
 }
 
 @media (min-width: 640px) {
   html:not(.cookie-choice-made):has([data-cookie-banner]) {
-    --cookie-banner-reserve: 10rem;
+    --cookie-banner-reserve: 10.5rem;
   }
 }
 
 @media (min-width: 768px) {
   html:not(.cookie-choice-made):has([data-cookie-banner]) {
-    --cookie-banner-reserve: 8.5rem;
+    --cookie-banner-reserve: 9rem;
   }
 }
 
 @media (min-width: 1024px) {
   html:not(.cookie-choice-made):has([data-cookie-banner]) {
-    --cookie-banner-reserve: 7.25rem;
+    --cookie-banner-reserve: 7.5rem;
   }
 }
 

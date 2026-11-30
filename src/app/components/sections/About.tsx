@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Reveal from '../animations/Reveal';
 import { BACKGROUND_IMAGES } from '../../config/images';
+import { CARD_WIDTHS, srcSetFor } from '../ui/responsiveImage';
 import { useTranslation } from 'react-i18next';
 import { getAboutContent as getHardcodedAboutContent } from '../../data/homePageContent';
 import { getSanityAboutContent } from '../../../sanity/client';
@@ -90,7 +91,7 @@ const About = () => {
                     <div className="relative flex justify-center w-full">
                         <Reveal delay={0.2}>
                             <div className="relative aspect-square bg-white shadow-2xl border border-gray-100 w-full max-w-md mx-auto rounded-none overflow-hidden">
-                                <img src={BACKGROUND_IMAGES.aboutMain} alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
+                                <img src={BACKGROUND_IMAGES.aboutMain} srcSet={srcSetFor(BACKGROUND_IMAGES.aboutMain, CARD_WIDTHS)} sizes="(min-width: 768px) 448px, calc(100vw - 3rem)" alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
                             </div>
                             <div className="absolute -bottom-6 right-0 left-0 mx-auto md:left-auto md:-bottom-10 md:-right-10 bg-white/95 p-6 md:p-8 rounded-none shadow-2xl max-w-[85%] md:max-w-xs border border-gray-100 transform md:hover:scale-105 transition-transform duration-300 text-left">
                                 {/* Coins décoratifs jaunes */}

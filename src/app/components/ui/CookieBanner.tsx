@@ -66,7 +66,7 @@ export const CookieBanner = () => {
                                     <h2 id="cookie-banner-titre" className="sr-only sm:not-sr-only text-sm md:text-base font-semibold text-gray-900">
                                         {t('cookie_banner.title')}
                                     </h2>
-                                    <p className="text-sm text-gray-800 leading-snug">
+                                    <p className="text-sm text-gray-800 leading-normal">
                                         {t('cookie_banner.text')}{' '}
                                         <Link
                                             to={getLocalizedPath('/cookies')}

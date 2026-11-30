@@ -114,7 +114,7 @@ const StatsSection = () => {
                                         <span>{stat.text}</span>
                                     )}
                                 </div>
-                                <p className="text-white/70 font-medium text-sm lg:text-base uppercase tracking-wider leading-snug">
+                                <p className="text-white/90 font-medium text-sm lg:text-base uppercase tracking-wider leading-normal">
                                     {stat.label}
                                 </p>
                             </div>
