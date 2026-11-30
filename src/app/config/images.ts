@@ -73,7 +73,8 @@ export const TEAM_IMAGES = {
 // LOGOS ET ASSETS DE MARQUE
 // ========================================
 export const BRAND_IMAGES = {
-    logo: "/Logo/Logo_EcoGeste_Sans_Fond.png",
+    // WebP pour l'affichage ; le PNG sert d'icône d'onglet (index.html)
+    logo: "/Logo/Logo_EcoGeste_Sans_Fond.webp",
     // Ajouter d'autres logos partenaires ici
 };
 
