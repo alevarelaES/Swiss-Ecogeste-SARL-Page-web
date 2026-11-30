@@ -234,3 +234,8 @@
   --warning-text: hsl(31, 92%, 30%);
   --info-text: hsl(210, 92%, 38%);
 }
+
+/* Voir le script de index.html : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
+.cookie-choice-made [data-cookie-banner] {
+  display: none;
+}

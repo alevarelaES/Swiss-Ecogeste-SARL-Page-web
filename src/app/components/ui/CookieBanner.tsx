@@ -12,20 +12,19 @@ export const COOKIE_SETTINGS_EVENT = 'cookie-settings-open';
 export const CookieBanner = () => {
     const { t } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
-    const [isVisible, setIsVisible] = useState(false);
+    // Présente dans le HTML pré-rendu : affichée dès le premier affichage, sans attendre le JavaScript.
+    // Si un choix existe déjà, le script de index.html l'a masquée en CSS avant l'affichage.
+    const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
-        // Check if user has already made a choice
-        const consent = localStorage.getItem('cookie-consent');
-        if (!consent) {
-            // Show banner after a small delay for better UX
-            const timer = setTimeout(() => setIsVisible(true), 1500);
-            return () => clearTimeout(timer);
-        }
+        if (localStorage.getItem('cookie-consent')) setIsVisible(false);
     }, []);
 
     useEffect(() => {
-        const open = () => setIsVisible(true);
+        const open = () => {
+            document.documentElement.classList.remove('cookie-choice-made');
+            setIsVisible(true);
+        };
         window.addEventListener(COOKIE_SETTINGS_EVENT, open);
         return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
     }, []);
@@ -43,9 +42,10 @@ export const CookieBanner = () => {
     };
 
     return (
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
             {isVisible && (
                 <motion.div
+                    data-cookie-banner
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}

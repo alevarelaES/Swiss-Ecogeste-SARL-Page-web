@@ -9,6 +9,11 @@
     <!-- Images du Hero et des pages servies par le CDN Sanity -->
     <link rel="preconnect" href="https://cdn.sanity.io">
 
+    <!-- Choix cookies déjà fait : la bannière, présente dans le HTML pré-rendu, reste masquée -->
+    <script>
+        try { if (localStorage.getItem('cookie-consent')) document.documentElement.classList.add('cookie-choice-made'); } catch (e) {}
+    </script>
+
     <!-- Favicon placeholder (you should add a real one) -->
     <link rel="icon" type="image/png" href="/Logo/Logo_EcoGeste_Sans_Fond.png">
 </head>
