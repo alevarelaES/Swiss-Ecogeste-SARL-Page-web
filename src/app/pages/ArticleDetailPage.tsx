@@ -27,6 +27,9 @@ interface ArticleDetail {
     publishedAt?: string;
     updatedAt?: string;
     author?: string;
+    /** Titre et description pour Google, saisis dans le Studio ; sinon titre et résumé de l'article. */
+    seoTitle?: string;
+    seoDescription?: string;
     readTime: string;
     imageUrl: string;
     slug: string;
@@ -53,10 +56,11 @@ const formatArticleDate = (publishedAt: string, lang: 'fr' | 'en' | 'de') => {
 
 const portableTextComponents: PortableTextComponents = {
     block: {
+        // Les intertitres saisis en « H3 » dans le Studio suivent directement le h1 de la page : rendus en h2
         h3: ({ children }) => (
-            <h3 className="text-gray-900 font-bold tracking-tight text-3xl mt-14 mb-6 leading-tight border-l-4 border-[var(--primary)] pl-4">
+            <h2 className="text-gray-900 font-bold tracking-tight text-3xl mt-14 mb-6 leading-tight border-l-4 border-[var(--primary)] pl-4">
                 {children}
-            </h3>
+            </h2>
         ),
         normal: ({ children }) => (
             <p className="text-gray-800 leading-[1.9] mb-8 mt-0 text-lg font-normal">{children}</p>
@@ -171,6 +175,8 @@ const ArticleDetailPage = () => {
             publishedAt: sanityArticle.publishedAt || fallbackArticle?.publishedAt,
             updatedAt: sanityArticle._updatedAt?.slice(0, 10),
             author: sanityArticle.author?.trim() || undefined,
+            seoTitle: sanityArticle.seoTitle?.trim() || undefined,
+            seoDescription: sanityArticle.seoDescription?.trim() || undefined,
             readTime: sanityArticle.readTime || fallbackArticle?.readTime || '',
             imageUrl: sanityArticle.imageUrl || fallbackArticle?.imageUrl || '',
             slug: sanityArticle.slug || sanitySlug || '',
@@ -208,8 +214,8 @@ const ArticleDetailPage = () => {
     return (
         <div className="min-h-screen bg-white font-sans">
             <SEO
-                title={article.title}
-                description={article.excerpt}
+                title={article.seoTitle || article.title}
+                description={article.seoDescription || article.excerpt}
                 ogImage={article.imageUrl}
                 ogType="article"
                 article={{ publishedTime: article.publishedAt, modifiedTime: article.updatedAt }}
@@ -319,7 +325,7 @@ const ArticleDetailPage = () => {
 
                         {/* SHARE SECTION CENTERED BOTTOM */}
                         <div className="mt-16 pt-12 border-t border-gray-100">
-                            <h3 className="text-[11px] font-black uppercase tracking-[0.25em] text-gray-800 mb-6 text-center">{t('blog.share')}</h3>
+                            <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-gray-800 mb-6 text-center">{t('blog.share')}</h2>
                             <div className="flex justify-center gap-3 mb-6">
                                 <a href={shareLinks.x} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-50 rounded-none flex items-center justify-center text-gray-900 border border-gray-100 hover:bg-black hover:text-white hover:border-black transition-all shadow-sm">
                                     <XIcon />

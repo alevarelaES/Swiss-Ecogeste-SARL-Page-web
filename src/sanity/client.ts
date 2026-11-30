@@ -204,6 +204,8 @@ export async function getArticleBySlug(slug: string, lang: string = 'fr') {
       "category": category.${lang},
       publishedAt,
       _updatedAt,
+      "seoTitle": seo.title.${lang},
+      "seoDescription": seo.description.${lang},
       author,
       readTime,
       "imageUrl": image.asset->url + "?w=900&q=75&auto=format",
