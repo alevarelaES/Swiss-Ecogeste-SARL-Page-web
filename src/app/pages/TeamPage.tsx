@@ -80,7 +80,7 @@ const TeamPage = () => {
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
                             <div className="max-w-4xl mx-auto text-center">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
                                     {content.heroLabel}
                                 </span>
                                 <h1 className="text-4xl md:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
@@ -103,7 +103,7 @@ const TeamPage = () => {
                             {/* Mission */}
                             <Reveal>
                                 <div>
-                                    <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-xs mb-3 block">
+                                    <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-sm mb-3 block">
                                         {content.missionLabel}
                                     </span>
                                     <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 leading-tight">
@@ -122,7 +122,7 @@ const TeamPage = () => {
                             {/* Présence + Stats */}
                             <Reveal delay={0.1}>
                                 <div>
-                                    <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-xs mb-3 block">
+                                    <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-sm mb-3 block">
                                         {content.presenceLabel}
                                     </span>
                                     <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 leading-tight">
@@ -155,7 +155,7 @@ const TeamPage = () => {
                     <div className="max-w-7xl mx-auto px-6">
                         <Reveal>
                             <div className="max-w-3xl mx-auto text-center">
-                                <span className="inline-block text-amber-300 font-bold tracking-wider text-xs uppercase mb-4 bg-white/10 px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-amber-200 font-bold tracking-wider text-sm uppercase mb-4 bg-white/10 px-4 py-1.5 rounded-full">
                                     {content.qualityLabel}
                                 </span>
                                 <h2 className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
@@ -183,7 +183,7 @@ const TeamPage = () => {
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
                             <div className="text-center mb-12">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-3 bg-white px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-3 bg-white px-4 py-1.5 rounded-full">
                                     {content.teamTitle}
                                 </span>
                                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mt-4 mb-4">
