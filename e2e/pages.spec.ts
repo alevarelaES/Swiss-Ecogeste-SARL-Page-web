@@ -39,13 +39,13 @@ test.describe('changement de langue', () => {
         await page.goto('/fr/a-propos');
         await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 
-        await page.getByRole('button', { name: 'Select Language' }).click();
+        await page.getByRole('button', { name: 'Choisir la langue, FR' }).click();
         await page.getByRole('button', { name: 'English' }).click();
         await expect(page).toHaveURL(/\/en\/a-propos$/);
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
         await expect(page.getByRole('link', { name: 'Home', exact: true }).first()).toBeVisible();
 
-        await page.getByRole('button', { name: 'Select Language' }).click();
+        await page.getByRole('button', { name: 'Choose language, EN' }).click();
         await page.getByRole('button', { name: 'Deutsch' }).click();
         await expect(page).toHaveURL(/\/de\/a-propos$/);
         await expect(page.locator('html')).toHaveAttribute('lang', 'de');
