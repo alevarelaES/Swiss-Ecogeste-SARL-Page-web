@@ -72,6 +72,35 @@ export const article = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'seo',
+      title: 'SEO (Google)',
+      type: 'object',
+      description: 'Facultatif. Titre de 50 à 60 caractères et description de 120 à 160 caractères. Laissés vides, le titre et le résumé de l\'article sont utilisés.',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({
+          name: 'title',
+          title: 'Titre SEO',
+          type: 'object',
+          fields: [
+            { name: 'fr', type: 'string', title: 'Français', validation: (r) => r.max(60).warning('60 caractères au plus') },
+            { name: 'en', type: 'string', title: 'English', validation: (r) => r.max(60).warning('60 caractères au plus') },
+            { name: 'de', type: 'string', title: 'Deutsch', validation: (r) => r.max(60).warning('60 caractères au plus') },
+          ],
+        }),
+        defineField({
+          name: 'description',
+          title: 'Description SEO',
+          type: 'object',
+          fields: [
+            { name: 'fr', type: 'text', rows: 3, title: 'Français', validation: (r) => r.max(160).warning('160 caractères au plus') },
+            { name: 'en', type: 'text', rows: 3, title: 'English', validation: (r) => r.max(160).warning('160 caractères au plus') },
+            { name: 'de', type: 'text', rows: 3, title: 'Deutsch', validation: (r) => r.max(160).warning('160 caractères au plus') },
+          ],
+        }),
+      ],
+    }),
+    defineField({
       name: 'author',
       title: 'Auteur',
       type: 'string',
