@@ -94,18 +94,18 @@
   --z-modal: 60; /* fenêtres modales des services */
   --z-skip-link: 100; /* lien « Aller au contenu », au focus */
   /* Hauteur de la navigation fixe une fois la page défilée : les ancres s'arrêtent dessous */
-  --nav-height: 80px;
+  --nav-height: 5rem; /* py-3 + logo h-14 */
 }
 
 @media (min-width: 768px) {
   :root {
-    --nav-height: 88px;
+    --nav-height: 5.5rem; /* logo h-16 */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --nav-height: 104px;
+    --nav-height: 6.5rem; /* logo h-20 */
   }
 }
 
