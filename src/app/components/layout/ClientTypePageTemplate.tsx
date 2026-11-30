@@ -39,6 +39,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
             <SEO
                 title={content.seo.title}
                 description={content.seo.description}
+                ogImage={content.heroImage}
             />
 
             <div className="max-w-7xl mx-auto px-6">
@@ -56,7 +57,8 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                             <p className="text-gray-800 text-lg leading-relaxed mb-8">
                                 {content.description}
                             </p>
-                            <Button asChild size="lg" className="bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-md">
+                            {/* Libellé long (ex. en allemand) : passe à la ligne au lieu de déborder sur mobile */}
+                            <Button asChild size="lg" className="bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-md whitespace-normal text-center h-auto min-h-12 py-3">
                                 <Link to={getLocalizedPath(content.buttonLink)}>
                                     {content.buttonText} <ArrowRight aria-hidden="true" className="ml-2 w-4 h-4" />
                                 </Link>

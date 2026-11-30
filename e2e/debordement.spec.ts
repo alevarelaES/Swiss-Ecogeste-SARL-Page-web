@@ -1,6 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/fr', '/fr/services/villa', '/fr/a-propos', '/fr/contact', '/fr/actualites'];
+const PAGES = [
+    '/fr',
+    '/fr/services/villa',
+    '/fr/a-propos',
+    '/fr/contact',
+    '/fr/actualites',
+    '/fr/actualites/reduire-facture-electricite',
+    '/de',
+    '/de/services/gerance',
+    '/en/services/villa',
+];
 const WIDTHS = [320, 360, 375, 390, 412, 430, 768, 1023, 1024, 1280, 1440];
 
 type Overflow = { scrollWidth: number; viewport: number; offenders: string[] };
