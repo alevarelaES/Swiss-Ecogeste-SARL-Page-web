@@ -10,7 +10,7 @@ import { useSanityContent } from '../../../sanity/useSanityContent';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 
 const About = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
     const lang = i18n.language.startsWith('de') ? 'de' : i18n.language.startsWith('en') ? 'en' : 'fr';
 
@@ -52,7 +52,7 @@ const About = () => {
                         <Reveal>
                             <div className="flex items-center gap-4 mb-4">
                                 <span className="h-[2px] w-12 bg-amber-500"></span>
-                                <span className="text-amber-600 font-bold tracking-widest uppercase text-xs">
+                                <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">
                                     {aboutContent.sectionLabel}
                                 </span>
                             </div>
@@ -71,7 +71,7 @@ const About = () => {
                                     <React.Fragment key={index}>
                                         <div className="flex flex-col items-start min-w-[30%] md:min-w-0">
                                             <span className="text-2xl sm:text-3xl md:text-4xl font-black text-[var(--primary)] mb-2">{value.title}</span>
-                                            <span className="text-gray-700 font-semibold text-xs md:text-sm">{value.subtitle}</span>
+                                            <span className="text-gray-700 font-semibold text-sm">{value.subtitle}</span>
                                         </div>
                                         {index < values.length - 1 && (
                                             <div className="hidden md:block w-px h-16 bg-gradient-to-b from-[var(--primary)]/50 to-emerald-500/50"></div>
@@ -80,8 +80,8 @@ const About = () => {
                                 ))}
                             </div>
 
-                            <Link to={getLocalizedPath(aboutContent.ctaLink)} className="inline-flex items-center gap-2 text-[var(--primary)] font-bold uppercase tracking-wider text-sm hover:gap-4 transition-all group">
-                                {aboutContent.ctaText} <ArrowRight size={18} />
+                            <Link to={getLocalizedPath(aboutContent.ctaLink)} className="inline-flex items-center gap-2 text-[var(--primary)] font-bold uppercase tracking-wider text-sm hover:gap-4 transition-colors group">
+                                {aboutContent.ctaText} <ArrowRight size={18} aria-hidden="true" />
                             </Link>
                         </Reveal>
                     </div>
@@ -89,7 +89,7 @@ const About = () => {
                     <div className="relative flex justify-center w-full">
                         <Reveal delay={0.2}>
                             <div className="relative aspect-square bg-white shadow-2xl border border-gray-100 w-full max-w-md mx-auto rounded-none overflow-hidden">
-                                <img src={BACKGROUND_IMAGES.aboutMain} alt="Office" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
+                                <img src={BACKGROUND_IMAGES.aboutMain} alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
                             </div>
                             <div className="absolute -bottom-6 right-0 left-0 mx-auto md:left-auto md:-bottom-10 md:-right-10 bg-white/95 p-6 md:p-8 rounded-none shadow-2xl max-w-[85%] md:max-w-xs border border-gray-100 transform md:hover:scale-105 transition-transform duration-300 text-left">
                                 {/* Coins décoratifs jaunes */}
@@ -99,7 +99,7 @@ const About = () => {
                                 <div className="absolute bottom-3 left-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
 
                                 <p className="text-gray-900 font-semibold text-base italic leading-relaxed mb-3">"{aboutContent.quote}"</p>
-                                <p className="text-gray-700 text-xs font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
+                                <p className="text-gray-700 text-sm font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
                             </div>
                         </Reveal>
                     </div>

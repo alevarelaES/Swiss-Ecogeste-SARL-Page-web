@@ -82,6 +82,13 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* Mobile : 16 px au minimum pour le texte courant et les champs (sous 16 px, iOS zoome sur le champ actif) */
+@media (max-width: 767px) {
+  :root {
+    --font-size: 16px;
+  }
+}
+
 /* Large desktop screens (1920px and above) - Increase base font size for better readability */
 @media (min-width: 1920px) {
   :root {
@@ -148,6 +155,24 @@
     font-size: var(--font-size);
   }
 
+  /* Double anneau (blanc puis vert) : visible sur fond clair comme sur les photos sombres */
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);
@@ -189,4 +214,28 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+/* Apparition des textes du Hero en CSS : elle démarre dès le HTML pré-rendu, sans attendre le JavaScript */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-rise, 20px));
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Notifications (sonner, couleurs « riches ») : textes assombris pour atteindre 4,5:1 sur leur fond pâle */
+:root [data-sonner-toaster][data-sonner-theme='light'] {
+  --error-text: hsl(360, 100%, 38%);
+  --success-text: hsl(140, 100%, 22%);
+  --warning-text: hsl(31, 92%, 30%);
+  --info-text: hsl(210, 92%, 38%);
+}
+
+/* Voir le script en ligne de index.html : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
+.cookie-choice-made [data-cookie-banner] {
+  display: none;
 }

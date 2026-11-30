@@ -43,7 +43,11 @@ const portableTextComponents: PortableTextComponents = {
           <img
             src={getImageUrl(value, 1200, 800)}
             alt={value.alt || ''}
-            className="rounded-lg w-full"
+            width={1200}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            className="rounded-lg w-full h-auto"
           />
           {value.caption && (
             <figcaption className="text-sm text-gray-800 mt-2 text-center italic">

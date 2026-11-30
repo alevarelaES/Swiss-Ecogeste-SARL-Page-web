@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useId, useRef, useState } from 'react';
 import { Mail, MapPin, Linkedin, Instagram, Facebook, ArrowRight, Phone } from 'lucide-react';
 import { XLogo } from '../ui/XLogo';
 import { Button } from "../ui/button";
@@ -55,6 +55,15 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const formRef = useRef<HTMLFormElement>(null);
+    const formId = useId();
+    const fieldId = (name: string) => `${formId}-${name}`;
+    const errorId = (name: string) => `${formId}-${name}-erreur`;
+    const fieldA11y = (name: string) => ({
+        id: fieldId(name),
+        'aria-invalid': errors[name] ? true : undefined,
+        'aria-describedby': errors[name] ? errorId(name) : undefined,
+    });
 
     // Moment où le formulaire est affiché : sert à repérer les robots qui l'envoient instantanément
     const [startedAt] = useState(() => Date.now());
@@ -149,6 +158,8 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
             }
         } else {
             toast.error(t('contact_section.error'));
+            // Le focus va au premier champ en erreur, une fois les messages affichés
+            requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
         }
     };
 
@@ -202,7 +213,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                         {/* Form Side */}
                         <div className="w-full lg:w-1/2 p-8 sm:p-16 flex flex-col justify-center">
                             <div className="max-w-lg mx-auto w-full">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
                                     {sanityData.tag || t('contact_section.tag')}
                                 </span>
                                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0f1f1a] mb-6 tracking-tight font-sans">
@@ -212,7 +223,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                     {sanityData.subtitle || t('contact_section.subtitle')}
                                 </p>
 
-                                <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+                                <form ref={formRef} onSubmit={handleSubmit} className="space-y-8" noValidate>
                                     {/* Champ piège invisible : seuls les robots le remplissent */}
                                     <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
                                         <label>
@@ -228,8 +239,8 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                         </label>
                                     </div>
                                     <div className="space-y-4">
-                                        <label className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.youAreLabel || t('contact_section.you_are')}</label>
-                                        <div className="flex flex-wrap gap-3">
+                                        <p id={fieldId('type')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.youAreLabel || t('contact_section.you_are')}</p>
+                                        <div role="group" aria-labelledby={fieldId('type')} className="flex flex-wrap gap-3">
                                             {clientRequestTypes.map((type) => (
                                                 <Button
                                                     key={type.value}
@@ -237,9 +248,10 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                     variant={currentType === type.value ? 'default' : 'outline'}
                                                     size="sm"
                                                     rounded="lg"
+                                                    aria-pressed={currentType === type.value}
                                                     onClick={() => setCurrentType(type.value)}
                                                     className={cn(
-                                                        "px-6 py-2.5 transition-all duration-300",
+                                                        "min-h-11 px-6 py-2.5 text-sm transition duration-300",
                                                         currentType === type.value
                                                             ? 'bg-[#1b5e39] text-white shadow-lg shadow-[#1b5e39]/20 transform scale-105'
                                                             : 'bg-white text-gray-800 hover:bg-gray-50 border-gray-200'
@@ -253,50 +265,58 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
 
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <label className="text-xs font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.nameLabel || t('contact_section.name')}</label>
-                                            {errors.fullName && <span className="text-[10px] text-red-500 font-medium">{errors.fullName}</span>}
+                                            <label htmlFor={fieldId('fullName')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.nameLabel || t('contact_section.name')}</label>
+                                            {errors.fullName && <span id={errorId('fullName')} className="text-sm text-red-700 font-medium">{errors.fullName}</span>}
                                         </div>
                                         <input
                                             type="text"
                                             name="fullName"
+                                            autoComplete="name"
+                                            aria-required="true"
+                                            {...fieldA11y('fullName')}
                                             value={formData.fullName}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition-all shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
-                                            placeholder="Jean Dupont"
+                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
+                                            placeholder={t('contact_section.placeholder_name')}
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <div className="flex justify-between items-center">
-                                                <label className="text-xs font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.emailLabel || t('contact_section.email')}</label>
-                                                {errors.email && <span className="text-[10px] text-red-500 font-medium">{errors.email}</span>}
+                                                <label htmlFor={fieldId('email')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.emailLabel || t('contact_section.email')}</label>
+                                                {errors.email && <span id={errorId('email')} className="text-sm text-red-700 font-medium">{errors.email}</span>}
                                             </div>
                                             <input
                                                 type="email"
                                                 name="email"
+                                                autoComplete="email"
+                                                aria-required="true"
+                                                {...fieldA11y('email')}
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition-all shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
-                                                placeholder="jean.dupont@email.com"
+                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
+                                                placeholder={t('contact_section.placeholder_email')}
                                             />
                                         </div>
                                         <div className="space-y-2">
                                             <div className="flex justify-between items-center">
-                                                <label className="text-xs font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.phoneLabel || t('contact_section.phone')}</label>
-                                                {errors.phone && <span className="text-[10px] text-red-500 font-medium">{errors.phone}</span>}
+                                                <label htmlFor={fieldId('phone')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.phoneLabel || t('contact_section.phone')}</label>
+                                                {errors.phone && <span id={errorId('phone')} className="text-sm text-red-700 font-medium">{errors.phone}</span>}
                                             </div>
                                             <div className="relative">
-                                                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-800">
+                                                <div aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-800">
                                                     <Phone size={16} />
                                                 </div>
                                                 <input
                                                     type="tel"
                                                     name="phone"
+                                                    autoComplete="tel"
+                                                    {...fieldA11y('phone')}
                                                     value={formData.phone}
                                                     onChange={handlePhoneChange}
-                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition-all shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
-                                                    placeholder="+41 79 000 00 00"
+                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
+                                                    placeholder={t('contact_section.placeholder_phone')}
                                                 />
                                             </div>
                                         </div>
@@ -304,15 +324,17 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
 
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <label className="text-xs font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.messageLabel || t('contact_section.message')}</label>
-                                            {errors.message && <span className="text-[10px] text-red-500 font-medium">{errors.message}</span>}
+                                            <label htmlFor={fieldId('message')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.messageLabel || t('contact_section.message')}</label>
+                                            {errors.message && <span id={errorId('message')} className="text-sm text-red-700 font-medium">{errors.message}</span>}
                                         </div>
                                         <textarea
                                             rows={4}
                                             name="message"
+                                            aria-required="true"
+                                            {...fieldA11y('message')}
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition-all shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-700 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={sanityData.messagePlaceholder || t('contact_section.placeholder_message')}
                                         ></textarea>
                                     </div>
@@ -323,7 +345,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                         size="lg"
                                         rounded="lg"
                                         disabled={isSubmitting}
-                                        className="w-full h-14 bg-[#1b5e39] hover:bg-[#144a2d] text-white text-lg font-bold shadow-xl shadow-[#1b5e39]/20 transition-all hover:-translate-y-1 group disabled:opacity-70 disabled:hover:translate-y-0"
+                                        className="w-full h-14 bg-[#1b5e39] hover:bg-[#144a2d] text-white text-lg font-bold shadow-xl shadow-[#1b5e39]/20 transition hover:-translate-y-1 group disabled:opacity-70 disabled:hover:translate-y-0"
                                     >
                                         <span>{isSubmitting ? (sanityData.sendingButton || t('contact_section.sending')) : (sanityData.submitButton || t('contact_section.submit'))}</span>
                                         {!isSubmitting && <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />}
@@ -336,7 +358,9 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                         <div className="hidden lg:block lg:w-1/2 relative lg:min-h-full overflow-hidden">
                             <img
                                 src={contactImage}
-                                alt="Swiss Ecogestes"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-[#1b5e39]/80 mix-blend-multiply opacity-60"></div>
@@ -357,20 +381,20 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
 
                     {/* INFO ROW - Updated: No Container, Simple & Clean */}
                     <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-x-10 gap-y-6 text-gray-800">
-                        <a href={`mailto:${email}`} className="flex items-center gap-4 group transition-colors">
+                        <a href={`mailto:${email}`} className="flex items-center gap-4 min-h-11 group transition-colors">
                             <div className="shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#1b5e39] group-hover:bg-[#e8f5e9] transition-colors">
                                 <Mail size={18} />
                             </div>
-                            <span className="text-lg font-medium border-b-2 border-transparent group-hover:border-[#1b5e39] group-hover:text-[#1b5e39] transition-all pb-0.5 whitespace-nowrap">
+                            <span className="text-lg font-medium border-b-2 border-transparent group-hover:border-[#1b5e39] group-hover:text-[#1b5e39] transition-colors pb-0.5 whitespace-nowrap">
                                 {email}
                             </span>
                         </a>
 
-                        <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-4 group transition-colors">
+                        <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-4 min-h-11 group transition-colors">
                             <div className="shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#1b5e39] group-hover:bg-[#e8f5e9] transition-colors">
                                 <Phone size={18} />
                             </div>
-                            <span className="text-lg font-medium border-b-2 border-transparent group-hover:border-[#1b5e39] group-hover:text-[#1b5e39] transition-all pb-0.5 whitespace-nowrap">
+                            <span className="text-lg font-medium border-b-2 border-transparent group-hover:border-[#1b5e39] group-hover:text-[#1b5e39] transition-colors pb-0.5 whitespace-nowrap">
                                 {phone}
                             </span>
                         </a>
@@ -383,16 +407,16 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                         </div>
 
                         <div className="flex gap-4">
-                            <a href={linkedinUrl} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#0077b5]/10 flex items-center justify-center text-[#0077b5] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
-                                <Linkedin size={18} />
+                            <a href={linkedinUrl} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-[#0077b5]/10 flex items-center justify-center text-[#0077b5] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
+                                <Linkedin size={18} aria-hidden="true" />
                             </a>
-                            <a href={instagramUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#E4405F]/10 flex items-center justify-center text-[#E4405F] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
-                                <Instagram size={18} />
+                            <a href={instagramUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-[#E4405F]/10 flex items-center justify-center text-[#E4405F] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
+                                <Instagram size={18} aria-hidden="true" />
                             </a>
-                            <a href={facebookUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#1877F2]/10 flex items-center justify-center text-[#1877F2] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
-                                <Facebook size={18} />
+                            <a href={facebookUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-[#1877F2]/10 flex items-center justify-center text-[#1877F2] hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
+                                <Facebook size={18} aria-hidden="true" />
                             </a>
-                            <a href={twitterUrl} aria-label="X" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-900/10 flex items-center justify-center text-gray-900 hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
+                            <a href={twitterUrl} aria-label="X" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-gray-900/10 flex items-center justify-center text-gray-900 hover:-translate-y-1.5 transition-transform duration-300 ease-spring">
                                 <XLogo size={16} />
                             </a>
                         </div>

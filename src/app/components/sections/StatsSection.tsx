@@ -1,5 +1,5 @@
 import React from 'react';
-import { useInView } from 'motion/react';
+import { useInView, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { getStats, getStatsContent } from '../../data/homePageContent';
 import { getSanityStats, getSanityStatsContent } from '../../../sanity/client';
@@ -9,11 +9,12 @@ import { useSanityContent } from '../../../sanity/useSanityContent';
 const Counter = ({ value, prefix = "", suffix }: { value: number, prefix?: string, suffix: string }) => {
     const ref = React.useRef(null);
     const isInView = useInView(ref, { once: true, margin: "0px" });
+    const reduceMotion = useReducedMotion();
     // Valeur finale par défaut (visible dans le HTML pré-rendu), animée depuis 0 à l'apparition
     const [count, setCount] = React.useState(value);
 
     React.useEffect(() => {
-        if (isInView) {
+        if (isInView && !reduceMotion) {
             const duration = 2500;
             const startTime = performance.now();
 
@@ -29,7 +30,7 @@ const Counter = ({ value, prefix = "", suffix }: { value: number, prefix?: strin
             const raf = requestAnimationFrame(tick);
             return () => cancelAnimationFrame(raf);
         }
-    }, [isInView, value]);
+    }, [isInView, reduceMotion, value]);
 
     return <span ref={ref}>{prefix}{count}{suffix}</span>;
 }
@@ -103,7 +104,7 @@ const StatsSection = () => {
                             className={`flex flex-col justify-start items-center lg:items-start text-center lg:text-left lg:px-8 h-full ${index !== stats.length - 1 ? 'lg:border-r border-white/10' : ''}`}
                         >
                             <div className="mb-4 lg:mb-6">
-                                <IconComponent size={32} className="text-amber-400 opacity-90" strokeWidth={1.5} />
+                                <IconComponent size={32} aria-hidden="true" className="text-amber-400 opacity-90" strokeWidth={1.5} />
                             </div>
                             <div>
                                 <div className="text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-2 tracking-tight break-words w-full">

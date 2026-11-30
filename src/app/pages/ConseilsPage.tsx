@@ -95,7 +95,7 @@ const ConseilsPage = () => {
                                 variant="flat"
                                 size="none"
                                 onClick={() => setSelectedCategory(cat.id)}
-                                className={`relative py-5 text-[10px] font-bold tracking-[0.2em] uppercase transition-all
+                                className={`relative py-5 text-sm font-bold tracking-[0.2em] uppercase transition-colors
                                     ${selectedCategory === cat.id
                                         ? 'text-[var(--primary)]'
                                         : 'text-gray-800 hover:text-gray-900'
@@ -115,13 +115,13 @@ const ConseilsPage = () => {
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
                 {filteredArticles.length > 0 ? (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                        {filteredArticles.map((article) => (
-                            <GalleryCard key={article.id} article={article} variant="standard" />
+                        {filteredArticles.map((article, index) => (
+                            <GalleryCard key={article.id} article={article} variant="standard" loading={index < 3 ? 'eager' : 'lazy'} />
                         ))}
                     </div>
                 ) : (
                     <div className="text-center py-20 bg-white rounded-none border border-dashed border-gray-200">
-                        <p className="text-gray-800 font-medium">Aucun article trouvé dans cette catégorie.</p>
+                        <p className="text-gray-800 font-medium">{t('blog.no_articles')}</p>
                     </div>
                 )}
             </div>

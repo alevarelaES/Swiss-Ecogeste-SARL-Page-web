@@ -3,40 +3,50 @@ import { Link } from 'react-router-dom';
 import { Article } from '../../data/articles';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
+import { CARD_WIDTHS, srcSetFor, withWidth } from './responsiveImage';
 
 interface GalleryCardProps {
     article: Article;
     variant?: 'standard' | 'featured';
+    /** `eager` pour les cartes visibles dès l'arrivée sur la page. */
+    loading?: 'lazy' | 'eager';
 }
 
-const GalleryCard = ({ article }: GalleryCardProps) => {
+const GalleryCard = ({ article, loading = 'lazy' }: GalleryCardProps) => {
     const { t } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
 
     return (
         <Link
             to={getLocalizedPath(`/actualites/${article.slug}`)}
-            className="flex flex-col h-full bg-white group shadow-md hover:shadow-2xl transition-all duration-500 border border-gray-100 overflow-hidden rounded-none hover:-translate-y-1"
+            className="flex flex-col h-full bg-white group shadow-md hover:shadow-2xl transition duration-500 border border-gray-100 overflow-hidden rounded-none hover:-translate-y-1"
         >
             {/* Image Section */}
             <div className="relative h-64 overflow-hidden rounded-none">
-                <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{ backgroundImage: `url(${article.imageUrl})` }}
-                />
+                {article.imageUrl && (
+                    <img
+                        src={withWidth(article.imageUrl, 800)}
+                        srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
+                        sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        alt=""
+                        loading={loading}
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                )}
 
                 {/* Category Tag */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm rounded-none border border-gray-100">
-                    <Tag size={12} /> {article.category}
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-sm font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm rounded-none border border-gray-100">
+                    <Tag size={12} aria-hidden="true" /> {article.category}
                 </div>
             </div>
 
             {/* Content Section */}
             <div className="p-8 flex flex-col flex-grow">
                 {/* Date & Meta */}
-                <div className="flex items-center gap-4 text-xs text-gray-800 mb-4 font-bold uppercase tracking-tighter">
+                <div className="flex items-center gap-4 text-sm text-gray-800 mb-4 font-bold uppercase tracking-tighter">
                     <span className="flex items-center gap-1.5">
-                        <Calendar size={14} className="text-[var(--primary)] opacity-50" />
+                        <Calendar size={14} aria-hidden="true" className="text-[var(--primary)] opacity-50" />
                         {article.date}
                     </span>
                     {article.readTime && (
@@ -47,9 +57,9 @@ const GalleryCard = ({ article }: GalleryCardProps) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
+                <h2 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
                     {article.title}
-                </h3>
+                </h2>
 
                 {/* Excerpt */}
                 <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-6 flex-grow">
@@ -57,9 +67,9 @@ const GalleryCard = ({ article }: GalleryCardProps) => {
                 </p>
 
                 {/* Action */}
-                <div className="text-[var(--primary)] font-black text-xs uppercase tracking-[0.2em] flex items-center mt-auto opacity-70 group-hover:opacity-100 transition-all">
+                <div className="text-[var(--primary)] font-black text-sm uppercase tracking-[0.2em] flex items-center mt-auto">
                     {t('blog.read_more', 'Lire la suite')}
-                    <ArrowRight size={16} className="ml-2 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight size={16} aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1" />
                 </div>
             </div>
         </Link>

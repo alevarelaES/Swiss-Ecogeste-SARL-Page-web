@@ -16,7 +16,7 @@ export const TeamMemberCard = ({ name, role, initials, items, image, loading = '
     const { t } = useTranslation('common');
 
     return (
-        <div className="group flex flex-col bg-white border border-gray-200 rounded-none overflow-hidden shadow-xl hover:scale-[1.02] transition-all duration-300 h-full">
+        <div className="group flex flex-col bg-white border border-gray-200 rounded-none overflow-hidden shadow-xl hover:scale-[1.02] transition-transform duration-300 h-full">
             {/* Photo */}
             <div className="relative w-full aspect-square bg-gray-100 overflow-hidden">
                 {image ? (
@@ -51,13 +51,13 @@ export const TeamMemberCard = ({ name, role, initials, items, image, loading = '
                 <div className="h-px w-full bg-gray-100 mb-4"></div>
 
                 <div className="flex-grow">
-                    <p className="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-3">
+                    <p className="text-sm font-semibold text-gray-800 uppercase tracking-wider mb-3">
                         {t('team.expertise')}
                     </p>
                     <ul className="space-y-2">
                         {items.slice(0, MAX_EXPERTISE_ITEMS).map((item, i) => (
-                            <li key={i} className="flex items-start gap-2.5 text-[13px] text-gray-800 leading-relaxed">
-                                <CheckCircle2 className="w-4 h-4 text-[#1b5e39]/60 shrink-0 mt-0.5" />
+                            <li key={i} className="flex items-start gap-2.5 text-base md:text-sm text-gray-800 leading-relaxed">
+                                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#1b5e39]/60 shrink-0 mt-0.5" />
                                 <span>{item}</span>
                             </li>
                         ))}

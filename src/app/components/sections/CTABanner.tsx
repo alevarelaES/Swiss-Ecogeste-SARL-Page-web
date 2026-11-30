@@ -38,12 +38,12 @@ const CTABanner = ({
                             {displaySubtitle}
                         </p>
                         {displayNote && (
-                            <p className="text-white/50 text-xs mt-2 italic">{displayNote}</p>
+                            <p className="text-white/80 text-sm mt-2 italic">{displayNote}</p>
                         )}
                     </div>
                     <Button
                         asChild
-                        className="bg-white hover:bg-gray-100 text-[#1b5e39] font-bold px-8 h-14 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-lg text-base"
+                        className="bg-white hover:bg-gray-100 text-[#1b5e39] font-bold px-8 h-14 rounded-xl transition hover:scale-105 active:scale-95 shadow-lg text-base"
                     >
                         <Link to={getLocalizedPath(buttonLink)}>{displayButtonText}</Link>
                     </Button>

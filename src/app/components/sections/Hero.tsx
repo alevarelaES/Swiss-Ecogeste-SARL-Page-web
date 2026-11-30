@@ -1,5 +1,4 @@
-import { useState, useEffect, useCallback, type ComponentProps } from 'react';
-import { motion } from 'motion/react';
+import { useState, useEffect, useCallback, type CSSProperties, type HTMLAttributes } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Autoplay from "embla-carousel-autoplay";
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -12,17 +11,26 @@ import {
     type CarouselApi,
 } from "../ui/carousel";
 import { useTranslation } from 'react-i18next';
+import { PauseButton } from '../ui/PauseButton';
+import { useCarouselPause } from '../ui/useCarouselPause';
+import { FULL_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { getHeroSlides as getHardcodedHeroSlides } from '../../data/homePageContent';
 import { getHeroSlides } from '../../../sanity/client';
 import { useSanityContent } from '../../../sanity/useSanityContent';
 
 // Un seul titre H1 par page : la première diapo ; les suivantes utilisent un H2 au même style
-const SlideHeading = ({ first, ...props }: { first: boolean } & ComponentProps<typeof motion.h1>) =>
-    first ? <motion.h1 {...props} /> : <motion.h2 {...props} />;
+const SlideHeading = ({ first, ...props }: { first: boolean } & HTMLAttributes<HTMLHeadingElement>) =>
+    first ? <h1 {...props} /> : <h2 {...props} />;
+
+// L'image couvre la section : en portrait, sa largeur affichée dépasse celle de l'écran (photos en 3:2)
+const HERO_SIZES = '(max-aspect-ratio: 3/2) 150vh, 100vw';
+
+const rise = (delay: number, distance = 20): CSSProperties =>
+    ({ animationDelay: `${delay}s`, '--hero-rise': `${distance}px` }) as CSSProperties;
 
 const Hero = () => {
-    const { i18n } = useTranslation('common');
+    const { t, i18n } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
     const lang = i18n.language.startsWith('de') ? 'de' : i18n.language.startsWith('en') ? 'en' : 'fr';
 
@@ -34,6 +42,16 @@ const Hero = () => {
     );
     const [api, setApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
+    const { paused, toggle } = useCarouselPause(api, 'autoplay');
+    // Les photos des diapos suivantes attendent la fin du chargement de la page
+    const [loadAllSlides, setLoadAllSlides] = useState(false);
+
+    useEffect(() => {
+        const load = () => setLoadAllSlides(true);
+        if (document.readyState === 'complete') load();
+        else window.addEventListener('load', load, { once: true });
+        return () => window.removeEventListener('load', load);
+    }, []);
 
     useEffect(() => {
         if (!api) return;
@@ -51,28 +69,47 @@ const Hero = () => {
     const firstImage = Array.isArray(heroSlides) ? heroSlides[0]?.img : undefined;
 
     return (
-        <section className="relative h-screen w-full overflow-hidden bg-gray-950 select-none">
+        <section className="relative h-svh w-full overflow-hidden bg-gray-950 select-none">
             {/* Image de la première diapo chargée en priorité : elle est l'élément le plus visible au chargement */}
             {firstImage && (
                 <Helmet>
-                    <link rel="preload" as="image" href={firstImage} fetchPriority="high" />
+                    <link
+                        rel="preload"
+                        as="image"
+                        href={withWidth(firstImage, 1920)}
+                        imageSrcSet={srcSetFor(firstImage, FULL_WIDTHS)}
+                        imageSizes={HERO_SIZES}
+                        fetchPriority="high"
+                    />
                 </Helmet>
             )}
             <Carousel
                 opts={{ loop: true }}
-                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false })]}
+                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false, playOnInit: false })]}
                 setApi={setApi}
+                aria-label={t('a11y.hero_carousel')}
                 className="w-full h-full select-none"
             >
                 <CarouselContent className="h-full select-none">
                     {Array.isArray(heroSlides) && heroSlides.map((slide, index) => (
-                        <CarouselItem key={index} className="relative h-screen w-full flex items-center select-none">
+                        <CarouselItem
+                            key={index}
+                            aria-label={t('a11y.slide', { current: index + 1, total: heroSlides.length })}
+                            className="relative h-svh w-full flex items-center select-none"
+                        >
                             {/* Background */}
                             <div className="absolute inset-0">
-                                <div
-                                    className="absolute inset-0 bg-cover bg-center brightness-[0.75]"
-                                    style={{ backgroundImage: `url(${slide.img})` }}
-                                />
+                                {(index === 0 || loadAllSlides) && (
+                                    <img
+                                        src={withWidth(slide.img, 1920)}
+                                        srcSet={srcSetFor(slide.img, FULL_WIDTHS)}
+                                        sizes={HERO_SIZES}
+                                        alt=""
+                                        fetchPriority={index === 0 ? 'high' : 'low'}
+                                        decoding={index === 0 ? 'sync' : 'async'}
+                                        className="absolute inset-0 w-full h-full object-cover brightness-[0.75]"
+                                    />
+                                )}
                                 <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/65 to-transparent" />
                             </div>
 
@@ -80,78 +117,74 @@ const Hero = () => {
                                 <div className="max-w-2xl text-left select-none">
                                     <SlideHeading
                                         first={index === 0}
-                                        initial={{ opacity: 0, y: 30 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.8, delay: 0.1 }}
-                                        className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-[1.05] tracking-tight drop-shadow-lg"
+                                        style={rise(0.1, 30)}
+                                        className="hero-rise text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-[1.05] tracking-tight drop-shadow-lg"
                                     >
                                         {slide.title}
                                     </SlideHeading>
 
-                                    <motion.p
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.7, delay: 0.2 }}
-                                        className="text-base sm:text-lg md:text-xl text-white/95 mb-5 leading-relaxed drop-shadow-md"
+                                    <p
+                                        style={rise(0.2)}
+                                        className="hero-rise text-base sm:text-lg md:text-xl text-white/95 mb-5 leading-relaxed drop-shadow-md"
                                     >
                                         {slide.sub}
-                                    </motion.p>
+                                    </p>
 
                                     {slide.description && (
-                                        <motion.p
-                                            initial={{ opacity: 0, y: 20 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ duration: 0.7, delay: 0.28 }}
-                                            className="hidden md:block text-base text-white/90 mb-5 leading-relaxed drop-shadow-md"
+                                        <p
+                                            style={rise(0.28)}
+                                            className="hero-rise hidden md:block text-base text-white/90 mb-5 leading-relaxed drop-shadow-md"
                                         >
                                             {slide.description}
-                                        </motion.p>
+                                        </p>
                                     )}
 
-                                    <motion.div
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        transition={{ delay: 0.35 }}
-                                        className="hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 border-l-2 border-[var(--primary)] pl-4"
+                                    <div
+                                        style={rise(0.35, 0)}
+                                        className="hero-rise hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 border-l-2 border-[var(--primary)] pl-4"
                                     >
                                         {slide.featuresLabel && (
                                             <span className="w-full text-white/80 text-sm italic mb-1">{slide.featuresLabel}</span>
                                         )}
                                         {Array.isArray(slide.features) && slide.features.map((feature: string, fIdx: number) => (
                                             <div key={fIdx} className="flex items-center gap-1.5 text-white/95 text-base font-medium">
-                                                <CheckCircle2 size={13} className="text-[var(--primary)] shrink-0" />
+                                                <CheckCircle2 size={13} aria-hidden="true" className="text-[var(--primary)] shrink-0" />
                                                 {feature}
                                             </div>
                                         ))}
-                                    </motion.div>
+                                    </div>
 
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.5, delay: 0.45 }}
-                                        className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4"
+                                    <div
+                                        style={rise(0.45)}
+                                        className="hero-rise flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4"
                                     >
-                                        <Button asChild className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-lg transition-all hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
+                                        <Button asChild className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-lg transition hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
                                             <Link to={getLocalizedPath(slide.buttonLink)}>
                                                 {slide.buttonText}
                                                 <ArrowRight className="ml-2 w-5 h-5" />
                                             </Link>
                                         </Button>
                                         {slide.secondButtonText && slide.secondButtonLink && (
-                                            <Button asChild variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-white/10 hover:bg-white/20 text-white border-white/30 rounded-lg backdrop-blur-md transition-all hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
+                                            <Button asChild variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-white/10 hover:bg-white/20 text-white border-white/30 rounded-lg backdrop-blur-md transition hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
                                                 <Link to={getLocalizedPath(slide.secondButtonLink)}>
                                                     {slide.secondButtonText}
                                                     <ArrowRight className="ml-2 w-4 h-4" />
                                                 </Link>
                                             </Button>
                                         )}
-                                    </motion.div>
+                                    </div>
                                 </div>
                             </div>
                         </CarouselItem>
                     ))}
                 </CarouselContent>
             </Carousel>
+
+            <PauseButton
+                paused={paused}
+                onToggle={toggle}
+                className="absolute z-30 right-4 bottom-4 md:bottom-[4.5rem] bg-black/40 text-white backdrop-blur-md hover:bg-black/60"
+            />
 
             {/* Sector navigation bar — tablet+ only */}
             <div className="hidden md:block absolute bottom-0 left-0 right-0 z-30 bg-black/50 backdrop-blur-md border-t border-white/10">
@@ -161,11 +194,13 @@ const Hero = () => {
                         return (
                             <button
                                 key={idx}
+                                type="button"
                                 onClick={() => goToSlide(idx)}
-                                className={`flex-1 py-4 px-3 text-sm font-semibold transition-all duration-200 border-t-2 text-center ${
+                                aria-current={isActive ? 'true' : undefined}
+                                className={`flex-1 py-4 px-3 text-sm font-semibold transition-colors duration-200 border-t-2 text-center ${
                                     isActive
                                         ? 'text-white border-[var(--primary)] bg-white/10'
-                                        : 'text-white/50 border-transparent hover:text-white/85 hover:bg-white/5'
+                                        : 'text-white/75 border-transparent hover:text-white/85 hover:bg-white/5'
                                 }`}
                             >
                                 {slide.label}
