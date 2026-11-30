@@ -74,6 +74,8 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                                         sizes="(min-width: 1280px) 600px, 50vw"
                                         alt=""
                                         fetchPriority="high"
+                                        width={1200}
+                                        height={800}
                                         className="absolute inset-0 w-full h-full object-cover"
                                     />
                                 </picture>

@@ -38,6 +38,8 @@ const ClientTypeServiceCard = ({ service, t, priority = false }: ClientTypeServi
               loading={priority ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : undefined}
               decoding="async"
+              width={800}
+              height={600}
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           )}

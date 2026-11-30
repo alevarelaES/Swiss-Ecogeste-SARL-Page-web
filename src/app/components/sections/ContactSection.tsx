@@ -375,6 +375,8 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                 alt=""
                                 loading="lazy"
                                 decoding="async"
+                                width={1200}
+                                height={800}
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-[#1b5e39]/80 mix-blend-multiply opacity-60"></div>

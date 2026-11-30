@@ -90,13 +90,19 @@ const portableTextComponents: PortableTextComponents = {
             const builtUrl = getImageUrl(source, 1400);
             const imageUrl = directUrl || builtUrl;
             if (!imageUrl) return null;
+            // Dimensions d'origine, inscrites par Sanity dans l'identifiant de l'image (…-1600x900-jpg)
+            const size = /-(\d+)x(\d+)[-.]/.exec(source?.asset?._ref || imageUrl);
 
             return (
                 <figure className="my-10">
                     <img
                         src={imageUrl}
                         alt={source?.alt || ''}
-                        className="w-full rounded-none"
+                        width={size ? Number(size[1]) : undefined}
+                        height={size ? Number(size[2]) : undefined}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-auto rounded-none"
                     />
                 </figure>
             );

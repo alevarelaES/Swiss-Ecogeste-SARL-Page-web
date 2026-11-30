@@ -66,6 +66,8 @@ const ServiceModal = ({ isOpen, onClose, service, t }: ServiceModalProps) => {
                                         srcSet={srcSetFor(service.image, CARD_WIDTHS)}
                                         sizes="(min-width: 768px) 360px, 100vw"
                                         alt=""
+                                        width={800}
+                                        height={600}
                                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                                     />
                                 )}

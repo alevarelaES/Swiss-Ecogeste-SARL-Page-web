@@ -138,6 +138,8 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                                             alt=""
                                             fetchPriority={index === 0 ? 'high' : 'low'}
                                             decoding={index === 0 ? 'sync' : 'async'}
+                                            width={1920}
+                                            height={1280}
                                             className="absolute inset-0 w-full h-full object-cover brightness-[0.75]"
                                         />
                                     </picture>
