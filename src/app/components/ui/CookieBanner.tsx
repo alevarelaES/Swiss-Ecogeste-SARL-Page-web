@@ -78,7 +78,7 @@ export const CookieBanner = () => {
                             </button>
                         </div>
 
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 sm:gap-3 sm:pt-2">
+                        <div className="flex flex-wrap sm:flex-nowrap gap-x-3 gap-y-1 sm:gap-3 sm:pt-2">
                             <Button
                                 onClick={handleAccept}
                                 className="bg-[var(--primary)] text-white hover:bg-[var(--primary)]/90 flex-1 min-h-11 shadow-lg shadow-[var(--primary)]/20"
