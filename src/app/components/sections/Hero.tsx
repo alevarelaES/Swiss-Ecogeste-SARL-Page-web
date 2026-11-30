@@ -82,7 +82,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
     const firstPortraitSrcSet = firstImage ? croppedSrcSetFor(firstImage, PORTRAIT_WIDTHS, PORTRAIT_RATIO) : undefined;
 
     return (
-        <section className="relative h-svh w-full overflow-hidden bg-gray-950 select-none">
+        <section className="relative min-h-(--hero-height) w-full overflow-hidden bg-gray-950 select-none">
             {/* Image de la première diapo chargée en priorité : elle est l'élément le plus visible au chargement */}
             {firstImage && (
                 <Helmet>
@@ -119,7 +119,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                         <CarouselItem
                             key={index}
                             aria-label={t('a11y.slide', { current: index + 1, total: heroSlides.length })}
-                            className="relative h-svh w-full flex items-center select-none"
+                            className="relative min-h-(--hero-height) w-full flex items-center select-none"
                         >
                             {/* Background */}
                             <div className="absolute inset-0">
@@ -145,7 +145,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                                 <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/65 to-transparent" />
                             </div>
 
-                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-20 pb-8 md:pb-28 select-none">
+                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-32 pb-8 md:pb-28 select-none">
                                 <div className="max-w-2xl text-left select-none">
                                     <SlideHeading
                                         first={index === 0}

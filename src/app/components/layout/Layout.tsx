@@ -52,6 +52,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         <LazyMotion features={loadMotionFeatures}>
             <MotionConfig reducedMotion="user">
                 <div className="min-h-svh font-sans text-gray-900 bg-white selection:bg-green-100 selection:text-green-900 flex flex-col">
+                    {/* Premier dans l'ordre de tabulation : le choix des cookies est proposé avant tout le reste */}
+                    <CookieBanner />
                     <a
                         href="#contenu"
                         onClick={(event) => {
@@ -70,7 +72,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                     </main>
                     {!hideCTABanner && <CTABanner />}
                     <Footer />
-                    <CookieBanner />
                     <ScrollToTop />
                 </div>
             </MotionConfig>

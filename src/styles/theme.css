@@ -93,6 +93,10 @@
   --z-header: 50; /* navigation fixe, avec son menu mobile, sa recherche et ses listes */
   --z-modal: 60; /* fenêtres modales des services */
   --z-skip-link: 100; /* lien « Aller au contenu », au focus */
+  /* Place occupée par le bandeau cookies tant qu'il est affiché (règle plus bas) */
+  --cookie-banner-reserve: 0px;
+  /* Hauteur minimale du Hero : l'écran, moins le bandeau cookies (il s'allonge si son contenu ne tient pas) */
+  --hero-height: calc(100svh - var(--cookie-banner-reserve));
   /* Hauteur de la navigation fixe une fois la page défilée : les ancres s'arrêtent dessous */
   --nav-height: 5rem; /* py-3 + logo h-14 */
 }
@@ -181,6 +185,8 @@
   html {
     font-size: var(--font-size);
     scroll-padding-top: var(--nav-height);
+    /* Un élément qui reçoit le focus n'est jamais caché sous le bandeau cookies */
+    scroll-padding-bottom: var(--cookie-banner-reserve);
   }
 
   /* Double anneau (blanc puis vert) : visible sur fond clair comme sur les photos sombres */
@@ -277,6 +283,39 @@
 /* Voir le script en ligne de index.html : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
 .cookie-choice-made [data-cookie-banner] {
   display: none;
+}
+
+/*
+ * Bandeau cookies affiché (présent dans la page, choix pas encore fait) : sa hauteur est réservée,
+ * pour que le Hero et ses boutons restent au-dessus et que le focus ne passe pas dessous.
+ * Valeurs mesurées en français, anglais et allemand (texte le plus long), arrondies au-dessus.
+ */
+html:not(.cookie-choice-made):has([data-cookie-banner]) {
+  --cookie-banner-reserve: 12.25rem;
+}
+
+@media (min-width: 360px) {
+  html:not(.cookie-choice-made):has([data-cookie-banner]) {
+    --cookie-banner-reserve: 11rem;
+  }
+}
+
+@media (min-width: 640px) {
+  html:not(.cookie-choice-made):has([data-cookie-banner]) {
+    --cookie-banner-reserve: 10rem;
+  }
+}
+
+@media (min-width: 768px) {
+  html:not(.cookie-choice-made):has([data-cookie-banner]) {
+    --cookie-banner-reserve: 8.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  html:not(.cookie-choice-made):has([data-cookie-banner]) {
+    --cookie-banner-reserve: 7.25rem;
+  }
 }
 
 /* Menu mobile ouvert : le bandeau cookies, dessous, ne doit ni se voir ni recevoir le focus */
