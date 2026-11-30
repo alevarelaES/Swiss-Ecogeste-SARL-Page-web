@@ -381,7 +381,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
 
                     {/* INFO ROW - Updated: No Container, Simple & Clean */}
                     <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-x-10 gap-y-6 text-gray-800">
-                        <a href={`mailto:${email}`} className="flex items-center gap-4 group transition-colors">
+                        <a href={`mailto:${email}`} className="flex items-center gap-4 min-h-11 group transition-colors">
                             <div className="shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#1b5e39] group-hover:bg-[#e8f5e9] transition-colors">
                                 <Mail size={18} />
                             </div>
@@ -390,7 +390,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                             </span>
                         </a>
 
-                        <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-4 group transition-colors">
+                        <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-4 min-h-11 group transition-colors">
                             <div className="shrink-0 w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#1b5e39] group-hover:bg-[#e8f5e9] transition-colors">
                                 <Phone size={18} />
                             </div>

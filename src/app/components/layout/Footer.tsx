@@ -41,7 +41,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8 md:mb-12 border-b border-gray-200 pb-8 md:pb-12">
           <div className="md:col-span-4 max-w-sm">
-            <Link to={getLocalizedPath('/')} className="flex items-center gap-2 mb-4 group">
+            <Link to={getLocalizedPath('/')} className="flex items-center gap-2 min-h-11 mb-4 group">
               <img
                 src={BRAND_IMAGES.logo}
                 alt=""
@@ -84,19 +84,19 @@ const Footer = () => {
             <div>
               <h2 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.services')}</h2>
               <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
-                <li><Link to={getLocalizedPath('/services/villa')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.villa')}</Link></li>
-                <li><Link to={getLocalizedPath('/services/gerance')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.gerance')}</Link></li>
-                <li><Link to={getLocalizedPath('/services/entreprise')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.entreprise')}</Link></li>
-                <li><Link to={getLocalizedPath('/services/communes')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.communes')}</Link></li>
+                <li><Link to={getLocalizedPath('/services/villa')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.villa')}</Link></li>
+                <li><Link to={getLocalizedPath('/services/gerance')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.gerance')}</Link></li>
+                <li><Link to={getLocalizedPath('/services/entreprise')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.entreprise')}</Link></li>
+                <li><Link to={getLocalizedPath('/services/communes')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.communes')}</Link></li>
               </ul>
             </div>
 
             <div>
               <h2 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.company')}</h2>
               <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
-                <li><Link to={getLocalizedPath('/a-propos')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.about')}</Link></li>
-                <li><Link to={getLocalizedPath('/actualites')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.blog')}</Link></li>
-                <li><Link to={getLocalizedPath('/contact')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.contact')}</Link></li>
+                <li><Link to={getLocalizedPath('/a-propos')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.about')}</Link></li>
+                <li><Link to={getLocalizedPath('/actualites')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.blog')}</Link></li>
+                <li><Link to={getLocalizedPath('/contact')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.contact')}</Link></li>
               </ul>
             </div>
 
@@ -105,7 +105,7 @@ const Footer = () => {
               <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
                 {partners.filter((partner) => partner.url).map((partner) => (
                   <li key={partner.name}>
-                    <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.title || partner.name} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">
+                    <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.title || partner.name} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">
                       {partner.name}
                     </a>
                   </li>
@@ -121,9 +121,9 @@ const Footer = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-x-6 text-sm md:text-[12px] font-bold text-gray-800 order-3 md:order-2">
-            <Link to={getLocalizedPath('/mentions-legales')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.mentions')}</Link>
-            <Link to={getLocalizedPath('/confidentialite')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.privacy')}</Link>
-            <Link to={getLocalizedPath('/cookies')} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.cookies')}</Link>
+            <Link to={getLocalizedPath('/mentions-legales')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.mentions')}</Link>
+            <Link to={getLocalizedPath('/confidentialite')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.privacy')}</Link>
+            <Link to={getLocalizedPath('/cookies')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.cookies')}</Link>
           </div>
 
           <div className="flex items-center gap-1 order-1 md:order-3">
