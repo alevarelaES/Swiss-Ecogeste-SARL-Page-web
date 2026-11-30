@@ -206,7 +206,7 @@ const ArticleDetailPage = () => {
     };
 
     const XIcon = () => (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153zM17.61 20.644h2.039L6.486 3.24H4.298l13.312 17.403z" />
         </svg>
     );
@@ -255,19 +255,19 @@ const ArticleDetailPage = () => {
                         </button>
 
                         {/* Breadcrumb */}
-                        <nav className="flex items-center gap-2 text-xs text-gray-800 font-bold uppercase tracking-wider">
-                            <Link to={getLocalizedPath('/')} className="hover:text-gray-900 transition-colors">{t('nav.home')}</Link>
-                            <ChevronRight size={10} strokeWidth={4} />
-                            <Link to={getLocalizedPath('/actualites')} className="hover:text-gray-900 transition-colors">{t('blog.journal')}</Link>
-                            <ChevronRight size={10} strokeWidth={4} />
-                            <span className="text-[var(--primary)] font-black">{article.category}</span>
+                        <nav aria-label={t('a11y.breadcrumb')} className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-sm text-gray-800 font-bold uppercase tracking-wider">
+                            <Link to={getLocalizedPath('/')} className="inline-flex items-center min-h-11 hover:text-gray-900 transition-colors">{t('nav.home')}</Link>
+                            <ChevronRight size={10} strokeWidth={4} aria-hidden="true" />
+                            <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center min-h-11 hover:text-gray-900 transition-colors">{t('blog.journal')}</Link>
+                            <ChevronRight size={10} strokeWidth={4} aria-hidden="true" />
+                            <span aria-current="page" className="text-[var(--primary)] font-black break-words min-w-0">{article.category}</span>
                         </nav>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
                         <div>
                             <Reveal>
-                                <div className="inline-flex items-center gap-2 bg-green-50 text-[var(--primary)] px-3 py-1 rounded-none text-[10px] font-black uppercase tracking-widest mb-6 border border-green-100/50">
+                                <div className="inline-flex items-center gap-2 bg-green-50 text-[var(--primary)] px-3 py-1 rounded-none text-sm font-black uppercase tracking-widest mb-6 border border-green-100/50">
                                     <Sparkles size={12} /> {article.category}
                                 </div>
                                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-8 tracking-tight">
@@ -325,19 +325,19 @@ const ArticleDetailPage = () => {
 
                         {/* SHARE SECTION CENTERED BOTTOM */}
                         <div className="mt-16 pt-12 border-t border-gray-100">
-                            <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-gray-800 mb-6 text-center">{t('blog.share')}</h2>
+                            <h2 className="text-sm font-black uppercase tracking-[0.25em] text-gray-800 mb-6 text-center">{t('blog.share')}</h2>
                             <div className="flex justify-center gap-3 mb-6">
-                                <a href={shareLinks.x} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-50 rounded-none flex items-center justify-center text-gray-900 border border-gray-100 hover:bg-black hover:text-white hover:border-black transition-all shadow-sm">
+                                <a href={shareLinks.x} target="_blank" rel="noopener noreferrer" aria-label={t('a11y.share_on', { network: 'X' })} className="w-11 h-11 bg-gray-50 rounded-none flex items-center justify-center text-gray-900 border border-gray-100 hover:bg-black hover:text-white hover:border-black transition-colors shadow-sm">
                                     <XIcon />
                                 </a>
-                                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-50 rounded-none flex items-center justify-center text-[#0077b5] border border-gray-100 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-sm">
-                                    <Linkedin size={16} fill="currentColor" strokeWidth={0} />
+                                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t('a11y.share_on', { network: 'LinkedIn' })} className="w-11 h-11 bg-gray-50 rounded-none flex items-center justify-center text-[#0077b5] border border-gray-100 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-colors shadow-sm">
+                                    <Linkedin size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                                 </a>
-                                <a href={shareLinks.meta} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-50 rounded-none flex items-center justify-center text-[#1877F2] border border-gray-100 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-all shadow-sm">
-                                    <Facebook size={16} fill="currentColor" strokeWidth={0} />
+                                <a href={shareLinks.meta} target="_blank" rel="noopener noreferrer" aria-label={t('a11y.share_on', { network: 'Facebook' })} className="w-11 h-11 bg-gray-50 rounded-none flex items-center justify-center text-[#1877F2] border border-gray-100 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors shadow-sm">
+                                    <Facebook size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                                 </a>
-                                <button onClick={handleCopyLink} className={`px-4 h-10 rounded-none flex items-center gap-2 text-[10px] font-black uppercase tracking-wider transition-all border ${copied ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-gray-50 text-gray-800 border-gray-100 hover:border-gray-300'}`}>
-                                    {copied ? <Check size={14} strokeWidth={3} /> : <LinkIcon size={14} strokeWidth={3} />}
+                                <button type="button" onClick={handleCopyLink} aria-live="polite" className={`px-4 h-11 rounded-none flex items-center gap-2 text-sm font-black uppercase tracking-wider transition-colors border ${copied ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-gray-50 text-gray-800 border-gray-100 hover:border-gray-300'}`}>
+                                    {copied ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : <LinkIcon size={14} strokeWidth={3} aria-hidden="true" />}
                                     {copied ? t('blog.copied') : t('blog.copy')}
                                 </button>
                             </div>
