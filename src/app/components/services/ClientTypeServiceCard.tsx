@@ -68,7 +68,7 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
               {link && (
                 <SmartLink
                   href={link}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] hover:underline"
+                  className="inline-flex items-center gap-1 min-h-11 text-sm font-semibold text-[var(--primary)] hover:underline"
                 >
                   {service.linkLabel || t('service_detail.program_link')}
                   <ExternalLink size={12} aria-hidden="true" />
