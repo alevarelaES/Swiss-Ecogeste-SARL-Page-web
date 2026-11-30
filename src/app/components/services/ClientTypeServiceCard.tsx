@@ -64,11 +64,11 @@ const ClientTypeServiceCard = ({ service, t }: ClientTypeServiceCardProps) => {
 
           {(note || link) && (
             <div className="mt-4 pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              {note && <p className="text-xs text-gray-500 italic">{note}</p>}
+              {note && <p className="text-sm text-gray-500 italic">{note}</p>}
               {link && (
                 <SmartLink
                   href={link}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--primary)] hover:underline"
                 >
                   {service.linkLabel || t('service_detail.program_link')}
                   <ExternalLink size={12} aria-hidden="true" />

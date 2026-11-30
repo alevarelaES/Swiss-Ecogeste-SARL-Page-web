@@ -113,7 +113,7 @@ const ServiceModal = ({ isOpen, onClose, service, t }: ServiceModalProps) => {
 
                                 {(note || link) && (
                                     <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                        {note && <p className="text-xs text-gray-500 italic">{note}</p>}
+                                        {note && <p className="text-sm text-gray-500 italic">{note}</p>}
                                         {link && (
                                             <SmartLink
                                                 href={link}

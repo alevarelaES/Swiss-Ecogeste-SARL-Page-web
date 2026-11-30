@@ -52,7 +52,7 @@ const About = () => {
                         <Reveal>
                             <div className="flex items-center gap-4 mb-4">
                                 <span className="h-[2px] w-12 bg-amber-500"></span>
-                                <span className="text-amber-700 font-bold tracking-widest uppercase text-xs">
+                                <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">
                                     {aboutContent.sectionLabel}
                                 </span>
                             </div>
@@ -71,7 +71,7 @@ const About = () => {
                                     <React.Fragment key={index}>
                                         <div className="flex flex-col items-start min-w-[30%] md:min-w-0">
                                             <span className="text-2xl sm:text-3xl md:text-4xl font-black text-[var(--primary)] mb-2">{value.title}</span>
-                                            <span className="text-gray-700 font-semibold text-xs md:text-sm">{value.subtitle}</span>
+                                            <span className="text-gray-700 font-semibold text-sm">{value.subtitle}</span>
                                         </div>
                                         {index < values.length - 1 && (
                                             <div className="hidden md:block w-px h-16 bg-gradient-to-b from-[var(--primary)]/50 to-emerald-500/50"></div>
@@ -99,7 +99,7 @@ const About = () => {
                                 <div className="absolute bottom-3 left-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
 
                                 <p className="text-gray-900 font-semibold text-base italic leading-relaxed mb-3">"{aboutContent.quote}"</p>
-                                <p className="text-gray-700 text-xs font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
+                                <p className="text-gray-700 text-sm font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
                             </div>
                         </Reveal>
                     </div>

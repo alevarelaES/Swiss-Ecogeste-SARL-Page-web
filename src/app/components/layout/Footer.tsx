@@ -83,8 +83,8 @@ const Footer = () => {
 
           <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 text-left">
             <div>
-              <h2 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.services')}</h2>
-              <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
+              <h2 className="text-sm font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.services')}</h2>
+              <ul className="md:space-y-2 text-base md:text-sm font-bold text-gray-800">
                 <li><Link to={getLocalizedPath('/services/villa')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.villa')}</Link></li>
                 <li><Link to={getLocalizedPath('/services/gerance')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.gerance')}</Link></li>
                 <li><Link to={getLocalizedPath('/services/entreprise')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.entreprise')}</Link></li>
@@ -93,8 +93,8 @@ const Footer = () => {
             </div>
 
             <div>
-              <h2 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.company')}</h2>
-              <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
+              <h2 className="text-sm font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.company')}</h2>
+              <ul className="md:space-y-2 text-base md:text-sm font-bold text-gray-800">
                 <li><Link to={getLocalizedPath('/a-propos')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.about')}</Link></li>
                 <li><Link to={getLocalizedPath('/actualites')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.blog')}</Link></li>
                 <li><Link to={getLocalizedPath('/contact')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('nav.contact')}</Link></li>
@@ -102,8 +102,8 @@ const Footer = () => {
             </div>
 
             <div>
-              <h2 className="text-xs font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.partners')}</h2>
-              <ul className="md:space-y-2 text-base md:text-[13px] font-bold text-gray-800">
+              <h2 className="text-sm font-black uppercase tracking-widest text-gray-900 mb-4 leading-normal">{t('footer.partners')}</h2>
+              <ul className="md:space-y-2 text-base md:text-sm font-bold text-gray-800">
                 {partners.filter((partner) => partner.url).map((partner) => (
                   <li key={partner.name}>
                     <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.title || partner.name} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">
@@ -117,11 +117,11 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-sm md:text-[12px] font-bold text-gray-800 order-2 md:order-1 text-center md:text-left">
+          <p className="text-sm font-bold text-gray-800 order-2 md:order-1 text-center md:text-left">
             {footerCopyright.trim().startsWith('©') ? footerCopyright : `© ${new Date().getFullYear()} ${t('common.swissecogestes')} - ${footerCopyright}`}
           </p>
 
-          <div className="flex flex-wrap justify-center gap-x-6 text-sm md:text-[12px] font-bold text-gray-800 order-3 md:order-2">
+          <div className="flex flex-wrap justify-center gap-x-6 text-sm font-bold text-gray-800 order-3 md:order-2">
             <Link to={getLocalizedPath('/mentions-legales')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.mentions')}</Link>
             <Link to={getLocalizedPath('/confidentialite')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.privacy')}</Link>
             <Link to={getLocalizedPath('/cookies')} className="flex md:inline-flex items-center min-h-11 md:min-h-0 hover:text-[var(--primary)] transition-colors">{t('footer.cookies')}</Link>

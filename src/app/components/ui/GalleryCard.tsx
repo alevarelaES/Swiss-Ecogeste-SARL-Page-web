@@ -36,7 +36,7 @@ const GalleryCard = ({ article, loading = 'lazy' }: GalleryCardProps) => {
                 )}
 
                 {/* Category Tag */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm rounded-none border border-gray-100">
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-sm font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm rounded-none border border-gray-100">
                     <Tag size={12} aria-hidden="true" /> {article.category}
                 </div>
             </div>
@@ -44,7 +44,7 @@ const GalleryCard = ({ article, loading = 'lazy' }: GalleryCardProps) => {
             {/* Content Section */}
             <div className="p-8 flex flex-col flex-grow">
                 {/* Date & Meta */}
-                <div className="flex items-center gap-4 text-xs text-gray-800 mb-4 font-bold uppercase tracking-tighter">
+                <div className="flex items-center gap-4 text-sm text-gray-800 mb-4 font-bold uppercase tracking-tighter">
                     <span className="flex items-center gap-1.5">
                         <Calendar size={14} aria-hidden="true" className="text-[var(--primary)] opacity-50" />
                         {article.date}
@@ -67,7 +67,7 @@ const GalleryCard = ({ article, loading = 'lazy' }: GalleryCardProps) => {
                 </p>
 
                 {/* Action */}
-                <div className="text-[var(--primary)] font-black text-xs uppercase tracking-[0.2em] flex items-center mt-auto">
+                <div className="text-[var(--primary)] font-black text-sm uppercase tracking-[0.2em] flex items-center mt-auto">
                     {t('blog.read_more', 'Lire la suite')}
                     <ArrowRight size={16} aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1" />
                 </div>

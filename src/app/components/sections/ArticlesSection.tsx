@@ -74,7 +74,7 @@ const ArticlesSection = () => {
                     <div className="max-w-2xl">
                         <div className="flex items-center gap-4 mb-4">
                             <span className="h-[2px] w-12 bg-amber-500"></span>
-                            <span className="text-amber-700 font-bold tracking-widest uppercase text-xs">
+                            <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">
                                 {t('blog.label')}
                             </span>
                         </div>
@@ -107,12 +107,12 @@ const ArticlesSection = () => {
                                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
                                     )}
-                                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-none text-[10px] font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm border border-gray-100">
+                                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-none text-sm font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm border border-gray-100">
                                         <Tag size={12} aria-hidden="true" /> {article.category}
                                     </div>
                                 </div>
                                 <div className="p-8 flex flex-col flex-grow">
-                                    <div className="flex items-center gap-4 text-xs text-gray-800 mb-4 font-bold uppercase tracking-tighter">
+                                    <div className="flex items-center gap-4 text-sm text-gray-800 mb-4 font-bold uppercase tracking-tighter">
                                         <span className="flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" className="text-[var(--primary)] opacity-50" /> {article.date}</span>
                                         {article.readTime ? <span>{article.readTime}</span> : null}
                                     </div>
@@ -122,7 +122,7 @@ const ArticlesSection = () => {
                                     <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-6 flex-grow">
                                         {article.excerpt}
                                     </p>
-                                    <div className="text-[var(--primary)] font-black text-xs uppercase tracking-[0.2em] flex items-center mt-auto">
+                                    <div className="text-[var(--primary)] font-black text-sm uppercase tracking-[0.2em] flex items-center mt-auto">
                                         {t('blog.read_more')} <ArrowRight size={16} aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1" />
                                     </div>
                                 </div>

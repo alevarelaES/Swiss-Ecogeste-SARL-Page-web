@@ -45,7 +45,7 @@ const ClientTypeSection = () => {
                         <div className="max-w-2xl">
                             <div className="flex items-center gap-4 mb-4">
                                 <span className="h-[2px] w-12 bg-amber-500"></span>
-                                <span className="text-amber-700 font-bold tracking-widest uppercase text-xs">{header.label}</span>
+                                <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">{header.label}</span>
                             </div>
                             <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
                                 {header.titlePrefix} {header.titleConnector} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-emerald-600">{header.titleHighlight}</span>
@@ -79,7 +79,7 @@ const ClientTypeSection = () => {
                                         <h3 className="text-xl font-bold text-gray-900 mb-2">
                                             {client.title}
                                         </h3>
-                                        <span className="text-[11px] font-bold text-[var(--primary)] uppercase tracking-widest mb-4 block">
+                                        <span className="text-sm font-bold text-[var(--primary)] uppercase tracking-widest mb-4 block">
                                             {client.subtitle}
                                         </span>
                                         <p className="text-gray-700 text-base leading-relaxed mb-5">
@@ -96,7 +96,7 @@ const ClientTypeSection = () => {
                                             </ul>
                                         )}
                                         <div className="flex-grow" />
-                                        <div className="mt-auto border text-gray-800 border-gray-200 px-6 py-3 text-xs font-bold uppercase tracking-widest flex items-center justify-between group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-white transition-colors">
+                                        <div className="mt-auto border text-gray-800 border-gray-200 px-6 py-3 text-sm font-bold uppercase tracking-widest flex items-center justify-between group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-white transition-colors">
                                             {t('buttons.explore')}
                                             <ArrowRight size={14} aria-hidden="true" />
                                         </div>

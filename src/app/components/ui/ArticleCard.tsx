@@ -26,7 +26,7 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
 
                 {/* Category Overlay */}
                 <div className="absolute bottom-4 left-4">
-                    <span className="bg-[var(--primary)] text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-none border border-white/20">
+                    <span className="bg-[var(--primary)] text-white text-sm font-bold px-3 py-1 uppercase tracking-widest rounded-none border border-white/20">
                         {article.category}
                     </span>
                 </div>
@@ -36,11 +36,11 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
             <div className="p-6 flex flex-col flex-grow">
                 {/* Meta Row */}
                 <div className="flex items-center gap-4 mb-4">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-800 uppercase tracking-wider">
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-gray-800 uppercase tracking-wider">
                         <Calendar size={12} className="text-[var(--primary)]" />
                         {article.date}
                     </div>
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-800 uppercase tracking-wider">
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-gray-800 uppercase tracking-wider">
                         <User size={12} className="text-[var(--primary)]" />
                         Expert
                     </div>
@@ -57,7 +57,7 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
                 </p>
 
                 {/* Read More Section */}
-                <div className="mt-auto flex items-center justify-between text-[11px] font-black uppercase tracking-[0.2em] text-[var(--primary)]">
+                <div className="mt-auto flex items-center justify-between text-sm font-black uppercase tracking-[0.2em] text-[var(--primary)]">
                     <span>{t('blog.read_more', 'Lire la suite')}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>

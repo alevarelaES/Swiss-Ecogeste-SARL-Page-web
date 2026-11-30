@@ -213,7 +213,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                         {/* Form Side */}
                         <div className="w-full lg:w-1/2 p-8 sm:p-16 flex flex-col justify-center">
                             <div className="max-w-lg mx-auto w-full">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-xs uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
+                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
                                     {sanityData.tag || t('contact_section.tag')}
                                 </span>
                                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0f1f1a] mb-6 tracking-tight font-sans">

@@ -172,7 +172,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                 {/* Suggestions */}
                                 {!query && (
                                     <div className="mt-4">
-                                        <p className="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-3">
+                                        <p className="text-sm font-semibold text-gray-800 uppercase tracking-wider mb-3">
                                             {t('search.suggestions') || 'Suggestions'}
                                         </p>
                                         <div className="flex flex-wrap gap-2">
@@ -226,7 +226,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
                                 {!isSearching && results.length > 0 && (
                                     <div className="p-4">
-                                        <p role="status" className="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-3 px-2">
+                                        <p role="status" className="text-sm font-semibold text-gray-800 uppercase tracking-wider mb-3 px-2">
                                             {results.length} {results.length === 1 ? (t('search.result') || 'résultat') : (t('search.results') || 'résultats')}
                                         </p>
                                         <div className="space-y-2">
@@ -269,11 +269,11 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                                                 {highlightText(result.description, query)}
                                                             </p>
                                                             <div className="flex items-center gap-2">
-                                                                <span className={`text-xs font-semibold px-2 py-0.5 rounded ${badge.color}`}>
+                                                                <span className={`text-sm font-semibold px-2 py-0.5 rounded ${badge.color}`}>
                                                                     {badge.label}
                                                                 </span>
                                                                 {result.category && (
-                                                                    <span className="text-xs text-gray-800">• {result.category}</span>
+                                                                    <span className="text-sm text-gray-800">• {result.category}</span>
                                                                 )}
                                                             </div>
                                                         </div>
@@ -287,10 +287,10 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
 
                             {/* Footer */}
                             <div className="p-4 border-t border-gray-100 bg-gray-50">
-                                <div className="flex items-center justify-between text-xs text-gray-700">
+                                <div className="flex items-center justify-between text-sm text-gray-700">
                                     <div className="flex items-center gap-4">
                                         <span className="flex items-center gap-1">
-                                            <kbd className="px-2 py-1 bg-white border border-gray-200 rounded text-[10px] font-mono">ESC</kbd>
+                                            <kbd className="px-2 py-1 bg-white border border-gray-200 rounded text-sm font-mono">ESC</kbd>
                                             {t('search.close') || 'Fermer'}
                                         </span>
                                     </div>
