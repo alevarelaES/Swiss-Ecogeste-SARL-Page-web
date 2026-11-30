@@ -36,7 +36,7 @@ export interface AProposPageContent {
     valeursItems: AProposValeurItem[];
 }
 
-const GROUP_PHOTO_PLACEHOLDER = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop';
+const GROUP_PHOTO_PLACEHOLDER = '/images/photos/photo-1522071820081-009f0129c71c-1280.webp';
 
 const aProposPageContentFr: AProposPageContent = {
     seo: {

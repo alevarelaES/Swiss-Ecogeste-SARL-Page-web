@@ -46,61 +46,61 @@ export const CookieBanner = () => {
             {isVisible && (
                 <m.div
                     data-cookie-banner
-                    initial={{ y: 100, opacity: 0 }}
+                    initial={{ y: '100%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 100, opacity: 0 }}
+                    exit={{ y: '100%', opacity: 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     role="region"
                     aria-labelledby="cookie-banner-titre"
-                    className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:right-4 sm:bottom-6 z-(--z-cookie) sm:max-w-md"
+                    className="fixed inset-x-0 bottom-0 z-(--z-cookie)"
                 >
-                    <div className="bg-white/90 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12)] p-4 sm:p-6 rounded-2xl flex flex-col gap-3 sm:gap-4">
-                        <div className="flex items-start gap-4">
-                            {/* Icône masquée sur mobile : le texte prend toute la largeur */}
-                            <div className="hidden sm:block p-2 bg-[var(--primary)]/10 rounded-lg shrink-0">
-                                <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[var(--primary)]" />
+                    {/* Barre pleine largeur et compacte ; le Hero se raccourcit d'autant (--cookie-banner-reserve, theme.css) */}
+                    <div className="bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-8px_32px_rgba(0,0,0,0.12)]">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 md:py-4 flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
+                            <div className="flex items-start gap-3 md:flex-1 min-w-0">
+                                <div className="hidden md:block p-2 bg-[var(--primary)]/10 rounded-lg shrink-0">
+                                    <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[var(--primary)]" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    {/* Titre masqué visuellement sur mobile (le bandeau reste compact), toujours lu comme nom du bandeau */}
+                                    <h2 id="cookie-banner-titre" className="sr-only sm:not-sr-only text-sm md:text-base font-semibold text-gray-900">
+                                        {t('cookie_banner.title')}
+                                    </h2>
+                                    <p className="text-sm text-gray-800 leading-snug">
+                                        {t('cookie_banner.text')}{' '}
+                                        <Link
+                                            to={getLocalizedPath('/cookies')}
+                                            className="underline underline-offset-2 text-gray-700 hover:text-[var(--primary)] whitespace-nowrap"
+                                        >
+                                            {t('cookie_banner.policy')}
+                                        </Link>
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={handleDecline}
+                                    aria-label={t('buttons.close')}
+                                    className="md:hidden inline-flex items-center justify-center w-11 h-11 -mt-2 -mr-2 rounded-lg text-gray-800 hover:bg-gray-100 transition-colors shrink-0"
+                                >
+                                    <X aria-hidden="true" className="w-5 h-5" />
+                                </button>
                             </div>
-                            <div className="space-y-1 sm:space-y-2">
-                                <h2 id="cookie-banner-titre" className="text-base font-semibold text-gray-900">
-                                    {t('cookie_banner.title', 'Confidentialité & Cookies')}
-                                </h2>
-                                <p className="text-sm sm:text-base text-gray-800 leading-snug sm:leading-relaxed">
-                                    {t('cookie_banner.text', 'Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic. Vous pouvez accepter ou refuser leur utilisation.')}
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={handleDecline}
-                                aria-label={t('buttons.close')}
-                                className="inline-flex items-center justify-center w-11 h-11 -mt-2 -mr-2 rounded-lg text-gray-800 hover:bg-gray-100 transition-colors shrink-0"
-                            >
-                                <X aria-hidden="true" className="w-5 h-5" />
-                            </button>
-                        </div>
 
-                        <div className="flex flex-wrap sm:flex-nowrap gap-x-3 gap-y-1 sm:gap-3 sm:pt-2">
-                            <Button
-                                onClick={handleAccept}
-                                className="bg-[var(--primary)] text-white hover:bg-[var(--primary)]/90 flex-1 min-h-11 shadow-lg shadow-[var(--primary)]/20"
-                            >
-                                {t('cookie_banner.accept', 'Accepter')}
-                            </Button>
-                            <Button
-                                onClick={handleDecline}
-                                variant="outline"
-                                className="border-gray-200 text-gray-700 hover:bg-gray-50 flex-1 min-h-11"
-                            >
-                                {t('cookie_banner.decline', 'Refuser')}
-                            </Button>
-                            <Button
-                                asChild
-                                variant="ghost"
-                                className="w-full sm:w-auto min-h-11 text-gray-700 hover:text-[var(--primary)] text-sm font-normal underline underline-offset-2 shrink-0"
-                            >
-                                <Link to={getLocalizedPath('/cookies')}>
-                                    {t('cookie_banner.policy', 'Politique de cookies')}
-                                </Link>
-                            </Button>
+                            <div className="flex gap-3 md:shrink-0">
+                                <Button
+                                    onClick={handleAccept}
+                                    className="bg-[var(--primary)] text-white hover:bg-[var(--primary)]/90 flex-1 md:flex-none min-h-11 shadow-lg shadow-[var(--primary)]/20"
+                                >
+                                    {t('cookie_banner.accept')}
+                                </Button>
+                                <Button
+                                    onClick={handleDecline}
+                                    variant="outline"
+                                    className="border-gray-300 text-gray-700 hover:bg-gray-50 flex-1 md:flex-none min-h-11"
+                                >
+                                    {t('cookie_banner.decline')}
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </m.div>

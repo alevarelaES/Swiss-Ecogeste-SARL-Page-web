@@ -1,4 +1,4 @@
-import type { Any, QueryParams, SanityClient } from '@sanity/client'
+import type { Any, QueryParams } from '@sanity/client'
 
 // Les images Sanity sont demandées redimensionnées et au format moderne (WebP/AVIF)
 // via les paramètres du CDN (?w=…&auto=format), au lieu des originaux de 2000 px.
@@ -13,17 +13,23 @@ export const config = {
   useCdn: false,
 }
 
-// Même typage que client.fetch de @sanity/client (résultat non typé par défaut).
-// Le client Sanity (et ses dépendances) n'est chargé qu'à la première requête : le contenu
-// de la page est déjà dans le HTML pré-rendu, la requête de mise à jour suit l'hydratation.
-let sanityClient: Promise<SanityClient> | undefined
-
-export const client = {
-  async fetch<R = Any>(query: string, params?: QueryParams): Promise<R> {
-    sanityClient ??= import('@sanity/client').then(({ createClient }) => createClient(config))
-    return (await sanityClient).fetch<R>(query, params ?? {})
-  },
+/**
+ * Requête GROQ sur l'API HTTP de Sanity, sans la bibliothèque @sanity/client (une trentaine de Ko) :
+ * le site ne fait que lire du contenu publié. Même résultat que client.fetch (champ `result`) et
+ * même typage (non typé par défaut). Sert au pré-rendu et, dans le navigateur, à la mise à jour
+ * du contenu une fois la page affichée (voir useSanityContent.tsx).
+ */
+async function fetchQuery<R = Any>(query: string, params: QueryParams = {}): Promise<R> {
+  const host = config.useCdn ? 'apicdn.sanity.io' : 'api.sanity.io'
+  const url = new URL(`https://${config.projectId}.${host}/v${config.apiVersion}/data/query/${config.dataset}`)
+  url.searchParams.set('query', query)
+  for (const [name, value] of Object.entries(params)) url.searchParams.set('$' + name, JSON.stringify(value))
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Sanity : ${response.status} ${response.statusText}`)
+  return ((await response.json()) as { result: R }).result
 }
+
+export const client = { fetch: fetchQuery }
 
 // ─────────────────────────────────────────────
 // Équipe

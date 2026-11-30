@@ -34,12 +34,12 @@ const villaPageContentFr: VillaPageContent = {
     description: 'Nous accompagnons les propriétaires dans l\'optimisation énergétique de leur habitat, en identifiant des économies concrètes, en maximisant les subventions disponibles et en proposant des solutions de rénovation pertinentes pour augmenter durablement la valeur du bien.',
     buttonText: 'Lancer mon projet',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+    heroImage: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
     services: [
         {
             title: 'Visite Villa SIG',
             description: 'Un audit complet pour identifier rapidement les économies possibles et les améliorations les plus pertinentes pour votre maison.',
-            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800',
+            image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
             features: [
                 'Analyse et optimisation des consommations',
                 'Installation de matériel efficient',
@@ -53,7 +53,7 @@ const villaPageContentFr: VillaPageContent = {
         {
             title: 'Audit Chauffage (gratuit)*',
             description: 'Votre installation a plus de 10 ans ? On analyse, conseille, et identifie les aides disponibles, sans frais.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Diagnostic complet',
                 'Recommandations renouvelables',
@@ -65,7 +65,7 @@ const villaPageContentFr: VillaPageContent = {
         {
             title: 'Calcul IDC',
             description: 'Pilotez la performance énergétique de votre bâtiment en toute conformité. Nous réalisons le calcul IDC afin de vous donner une vision claire de vos consommations et d\'identifier rapidement les éventuels besoins d\'action.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Calcul précis et certifié',
                 'Respect des obligations légales',
@@ -75,7 +75,7 @@ const villaPageContentFr: VillaPageContent = {
         {
             title: 'CECB & CECB+',
             description: 'Analyse officielle de l\'étiquette énergétique de votre bâtiment. Le CECB+ inclut un rapport de conseil complet avec scénarios de rénovation chiffrés.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Analyse complète de l\'enveloppe thermique',
                 'Étiquette énergétique officielle (A à G)',
@@ -87,7 +87,7 @@ const villaPageContentFr: VillaPageContent = {
         {
             title: 'Audit sur Mesure',
             description: 'Une approche flexible pour répondre précisément à vos besoins.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Prestation adaptée à votre projet',
                 'Analyse ciblée selon vos priorités',
@@ -111,12 +111,12 @@ const villaPageContentEn: VillaPageContent = {
     description: 'We support homeowners in optimizing their home\'s energy performance, identifying concrete savings, maximizing available subsidies, and proposing relevant renovation solutions to sustainably increase property value.',
     buttonText: 'Start my project',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+    heroImage: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
     services: [
         {
             title: 'SIG Villa Visit',
             description: 'A comprehensive audit to quickly identify possible savings and the most relevant improvements for your home.',
-            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800',
+            image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
             features: [
                 'Consumption analysis and optimization',
                 'Installation of efficient equipment',
@@ -130,7 +130,7 @@ const villaPageContentEn: VillaPageContent = {
         {
             title: 'Heating Audit (free)*',
             description: 'Is your installation more than 10 years old? We analyze, advise, and identify available aids, at no cost.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Complete diagnosis',
                 'Renewable energy recommendations',
@@ -142,7 +142,7 @@ const villaPageContentEn: VillaPageContent = {
         {
             title: 'IDC Calculation',
             description: 'Manage your building\'s energy performance in full compliance. We perform the IDC calculation to give you a clear view of your consumption and quickly identify any need for action.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Precise and certified calculation',
                 'Compliance with legal obligations',
@@ -152,7 +152,7 @@ const villaPageContentEn: VillaPageContent = {
         {
             title: 'CECB & CECB+',
             description: 'Official analysis of your building\'s energy label. CECB+ includes a complete advisory report with quantified renovation scenarios.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Complete thermal envelope analysis',
                 'Official energy label (A to G)',
@@ -164,7 +164,7 @@ const villaPageContentEn: VillaPageContent = {
         {
             title: 'Custom Audit',
             description: 'A flexible approach to precisely meet your needs.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Service adapted to your project',
                 'Targeted analysis according to your priorities',
@@ -188,12 +188,12 @@ const villaPageContentDe: VillaPageContent = {
     description: 'Wir begleiten Eigentümer bei der energetischen Optimierung ihres Hauses, identifizieren konkrete Einsparungen, maximieren verfügbare Fördermittel und schlagen relevante Renovierungslösungen vor, um den Immobilienwert nachhaltig zu steigern.',
     buttonText: 'Projekt starten',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+    heroImage: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
     services: [
         {
             title: 'SIG-Villenbesuch',
             description: 'Ein umfassendes Audit zur schnellen Identifizierung möglicher Einsparungen und der relevantesten Verbesserungen für Ihr Haus.',
-            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800',
+            image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
             features: [
                 'Verbrauchsanalyse und -optimierung',
                 'Installation effizienter Geräte',
@@ -207,7 +207,7 @@ const villaPageContentDe: VillaPageContent = {
         {
             title: 'Heizungsaudit (kostenlos)*',
             description: 'Ist Ihre Anlage über 10 Jahre alt? Wir analysieren, beraten und identifizieren verfügbare Fördermittel, kostenlos.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Vollständige Diagnose',
                 'Empfehlungen für erneuerbare Energien',
@@ -219,7 +219,7 @@ const villaPageContentDe: VillaPageContent = {
         {
             title: 'IDC-Berechnung',
             description: 'Steuern Sie die Energieeffizienz Ihres Gebäudes vollständig konform. Wir führen die IDC-Berechnung durch, um Ihnen einen klaren Überblick über Ihren Verbrauch zu geben und eventuelle Handlungsbedarfe schnell zu identifizieren.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Präzise und zertifizierte Berechnung',
                 'Einhaltung gesetzlicher Verpflichtungen',
@@ -229,7 +229,7 @@ const villaPageContentDe: VillaPageContent = {
         {
             title: 'CECB & CECB+',
             description: 'Offizielle Analyse des Energieausweises Ihres Gebäudes. CECB+ beinhaltet einen vollständigen Beratungsbericht mit quantifizierten Renovierungsszenarien.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Vollständige Analyse der thermischen Hülle',
                 'Offizielles Energielabel (A bis G)',
@@ -241,7 +241,7 @@ const villaPageContentDe: VillaPageContent = {
         {
             title: 'Maßgeschneidertes Audit',
             description: 'Ein flexibler Ansatz, um Ihren Bedürfnissen präzise zu entsprechen.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'An Ihr Projekt angepasste Leistung',
                 'Gezielte Analyse nach Ihren Prioritäten',

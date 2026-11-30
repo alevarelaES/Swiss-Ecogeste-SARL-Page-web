@@ -31,14 +31,14 @@ const ClientTypeSection = () => {
     );
 
     const fallbackImages = [
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800',
-        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800',
-        'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800'
+        '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
+        '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
+        '/images/photos/photo-1497366754035-f200968a6e72-1280.webp',
+        '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp'
     ];
 
     return (
-        <section id="nos-solutions" className="py-10 md:py-12 bg-gray-100 bg-[url('https://www.transparenttextures.com/patterns/gray-lines.png')]">
+        <section id="nos-solutions" className="py-10 md:py-12 bg-gray-100 bg-[url('/images/gray-lines.webp')]">
             <div className="max-w-7xl mx-auto px-6">
                 <Reveal>
                     <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-8 border-b border-gray-200 pb-6">
@@ -70,6 +70,8 @@ const ClientTypeSection = () => {
                                             alt=""
                                             loading="lazy"
                                             decoding="async"
+                                            width={800}
+                                            height={600}
                                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
                                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />

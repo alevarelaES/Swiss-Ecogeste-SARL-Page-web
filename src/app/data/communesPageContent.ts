@@ -34,12 +34,12 @@ const communesPageContentFr: CommunesPageContent = {
     description: 'Nous accompagnons les communes et services industriels dans la définition et la mise en œuvre de stratégies énergétiques territoriales, en combinant analyse technique, planification et mobilisation des acteurs locaux.',
     buttonText: 'Discuter d\'un partenariat',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1532619675605-1ede6c2ed2b0-1280.webp',
     services: [
         {
             title: 'Audit Général & Plan d\'Action',
             description: 'Une approche structurée pour définir vos priorités et transformer vos objectifs en actions concrètes.',
-            image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000',
+            image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp',
             features: [
                 'Analyse de vos objectifs énergétiques, climatiques et réglementaires',
                 'Évaluation des potentiels d\'amélioration',
@@ -51,7 +51,7 @@ const communesPageContentFr: CommunesPageContent = {
         {
             title: 'Mesures Concrètes',
             description: 'Des solutions adaptées aux différents publics de votre territoire, pour passer de la stratégie à l\'action.',
-            image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=2000',
+            image: '/images/photos/photo-1517486808906-6ca8b3f04846-1280.webp',
             features: [
                 'Bâtiments communaux — audits et rénovation énergétique',
                 'Immeubles et régies — GED, IDC, écologement',
@@ -74,12 +74,12 @@ const communesPageContentEn: CommunesPageContent = {
     description: 'We support municipalities and industrial services in defining and implementing territorial energy strategies, combining technical analysis, planning, and local stakeholder mobilization.',
     buttonText: 'Discuss a partnership',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1532619675605-1ede6c2ed2b0-1280.webp',
     services: [
         {
             title: 'General Audit & Action Plan',
             description: 'A structured approach to define your priorities and transform your goals into concrete actions.',
-            image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000',
+            image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp',
             features: [
                 'Analysis of your energy, climate and regulatory goals',
                 'Assessment of improvement potentials',
@@ -91,7 +91,7 @@ const communesPageContentEn: CommunesPageContent = {
         {
             title: 'Concrete Measures',
             description: 'Solutions tailored to the different audiences in your territory, to move from strategy to action.',
-            image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=2000',
+            image: '/images/photos/photo-1517486808906-6ca8b3f04846-1280.webp',
             features: [
                 'Municipal buildings — energy audits and renovation',
                 'Buildings & agencies — DEM, IDC, ecohousing',
@@ -114,12 +114,12 @@ const communesPageContentDe: CommunesPageContent = {
     description: 'Wir begleiten Gemeinden und industrielle Dienste bei der Definition und Umsetzung territorialer Energiestrategien, durch Kombination von technischer Analyse, Planung und Mobilisierung lokaler Akteure.',
     buttonText: 'Partnerschaft besprechen',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1532619675605-1ede6c2ed2b0-1280.webp',
     services: [
         {
             title: 'Allgemeines Audit & Aktionsplan',
             description: 'Ein strukturierter Ansatz zur Definition Ihrer Prioritäten und zur Umsetzung Ihrer Ziele in konkrete Maßnahmen.',
-            image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000',
+            image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp',
             features: [
                 'Analyse Ihrer Energie-, Klima- und Regulierungsziele',
                 'Bewertung der Verbesserungspotenziale',
@@ -131,7 +131,7 @@ const communesPageContentDe: CommunesPageContent = {
         {
             title: 'Konkrete Maßnahmen',
             description: 'Auf die verschiedenen Zielgruppen Ihres Gebiets zugeschnittene Lösungen, um von der Strategie zur Aktion zu gelangen.',
-            image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=2000',
+            image: '/images/photos/photo-1517486808906-6ca8b3f04846-1280.webp',
             features: [
                 'Kommunale Gebäude — Energieaudits und Renovierung',
                 'Gebäude & Verwaltungen — GED, IDC, Ökologement',

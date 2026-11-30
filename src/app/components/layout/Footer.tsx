@@ -45,6 +45,8 @@ const Footer = () => {
             <Link to={getLocalizedPath('/')} className="flex items-center gap-2 min-h-11 mb-4 group">
               <img
                 src={BRAND_IMAGES.logo}
+                srcSet={BRAND_IMAGES.logoSrcSet}
+                sizes="32px"
                 alt=""
                 width={240}
                 height={240}

@@ -34,12 +34,12 @@ const entreprisePageContentFr: EntreprisePageContent = {
     description: 'Nos audits permettent d\'identifier rapidement des leviers d\'économie, de réduire les coûts d\'exploitation et d\'assurer la conformité aux exigences légales, avec des recommandations concrètes et des subventions intéressantes.',
     buttonText: 'Audit pour Entreprise',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp',
     services: [
         {
             title: 'Visite Conseil (gratuite)*',
             description: 'Une première analyse gratuite pour repérer les actions simples et rentables permettant de réduire vos consommations et vos coûts.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Analyse rapide',
                 'Conseils ciblés',
@@ -52,7 +52,7 @@ const entreprisePageContentFr: EntreprisePageContent = {
         {
             title: 'Visite Expertise',
             description: 'Une analyse plus approfondie de vos installations et de vos usages pour identifier les optimisations et prioriser les actions à fort impact.',
-            image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800',
+            image: '/images/photos/photo-1581092160562-40aa08e78837-1280.webp',
             features: [
                 'Diagnostic approfondi',
                 'Recommandations ciblées',
@@ -64,7 +64,7 @@ const entreprisePageContentFr: EntreprisePageContent = {
         {
             title: 'Audit PEIK',
             description: 'Pour les entreprises consommant plus de 100\'000 kWh/an. Un audit énergétique structuré qui permet d\'évaluer précisément vos consommations, de chiffrer les économies potentielles et de définir un plan d\'action clair et rentable.',
-            image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800',
+            image: '/images/photos/photo-1551288049-bebda4e38f71-1280.webp',
             features: [
                 'Diagnostic complet',
                 'Mesures prioritaires',
@@ -76,7 +76,7 @@ const entreprisePageContentFr: EntreprisePageContent = {
         {
             title: 'Audit Chauffage (gratuit)*',
             description: 'Votre installation a plus de 10 ans ? On analyse, conseille, et identifie les aides disponibles, sans frais.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Diagnostic complet',
                 'Recommandations renouvelables',
@@ -88,7 +88,7 @@ const entreprisePageContentFr: EntreprisePageContent = {
         {
             title: 'Calcul IDC',
             description: 'Pilotez la performance énergétique de votre bâtiment en toute conformité. Nous réalisons le calcul IDC afin de vous donner une vision claire de vos consommations.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Calcul précis et certifié',
                 'Respect des obligations légales',
@@ -98,7 +98,7 @@ const entreprisePageContentFr: EntreprisePageContent = {
         {
             title: 'Audit sur Mesure',
             description: 'Une analyse ciblée selon vos enjeux réels pour concentrer vos efforts sur les leviers les plus pertinents.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Besoins spécifiques',
                 'Analyse ciblée',
@@ -121,12 +121,12 @@ const entreprisePageContentEn: EntreprisePageContent = {
     description: 'Our audits quickly identify savings levers, reduce operating costs and ensure compliance with legal requirements, with concrete recommendations and attractive subsidies.',
     buttonText: 'Audit for Business',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp',
     services: [
         {
             title: 'Advisory Visit (free)*',
             description: 'A free initial analysis to identify simple and cost-effective actions to reduce your consumption and costs.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Quick analysis',
                 'Targeted advice',
@@ -139,7 +139,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
         {
             title: 'Expertise Visit',
             description: 'A more in-depth analysis of your installations and usage to identify optimizations and prioritize high-impact actions.',
-            image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800',
+            image: '/images/photos/photo-1581092160562-40aa08e78837-1280.webp',
             features: [
                 'In-depth diagnosis',
                 'Targeted recommendations',
@@ -151,7 +151,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
         {
             title: 'PEIK Audit',
             description: 'For companies consuming more than 100,000 kWh/year. A structured energy audit to precisely assess your consumption, quantify potential savings, and define a clear and profitable action plan.',
-            image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800',
+            image: '/images/photos/photo-1551288049-bebda4e38f71-1280.webp',
             features: [
                 'Complete diagnosis',
                 'Priority measures',
@@ -163,7 +163,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
         {
             title: 'Heating Audit (free)*',
             description: 'Is your installation more than 10 years old? We analyze, advise, and identify available aids, at no cost.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Complete diagnosis',
                 'Renewable energy recommendations',
@@ -175,7 +175,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
         {
             title: 'IDC Calculation',
             description: 'Manage your building\'s energy performance in full compliance. We perform the IDC calculation to give you a clear view of your consumption.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Precise and certified calculation',
                 'Compliance with legal obligations',
@@ -185,7 +185,7 @@ const entreprisePageContentEn: EntreprisePageContent = {
         {
             title: 'Custom Audit',
             description: 'A targeted analysis based on your real challenges to focus your efforts on the most relevant levers.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Specific needs',
                 'Targeted analysis',
@@ -208,12 +208,12 @@ const entreprisePageContentDe: EntreprisePageContent = {
     description: 'Unsere Audits identifizieren schnell Einsparmöglichkeiten, senken Betriebskosten und gewährleisten die Einhaltung gesetzlicher Anforderungen — mit konkreten Empfehlungen und attraktiven Fördermitteln.',
     buttonText: 'Audit für Unternehmen',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000',
+    heroImage: '/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp',
     services: [
         {
             title: 'Beratungsbesuch (kostenlos)*',
             description: 'Eine kostenlose Erstanalyse, um einfache und kostengünstige Maßnahmen zur Reduzierung Ihres Verbrauchs und Ihrer Kosten zu identifizieren.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Schnelle Analyse',
                 'Gezielte Beratung',
@@ -226,7 +226,7 @@ const entreprisePageContentDe: EntreprisePageContent = {
         {
             title: 'Expertenbesuch',
             description: 'Eine eingehendere Analyse Ihrer Anlagen und Ihrer Nutzung, um Optimierungen zu identifizieren und Maßnahmen mit hoher Wirkung zu priorisieren.',
-            image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800',
+            image: '/images/photos/photo-1581092160562-40aa08e78837-1280.webp',
             features: [
                 'Eingehende Diagnose',
                 'Gezielte Empfehlungen',
@@ -238,7 +238,7 @@ const entreprisePageContentDe: EntreprisePageContent = {
         {
             title: 'PEIK-Audit',
             description: 'Für Unternehmen mit einem Verbrauch von mehr als 100\'000 kWh/Jahr. Ein strukturiertes Energieaudit zur genauen Bewertung Ihres Verbrauchs, Quantifizierung von Einsparmöglichkeiten und Definition eines klaren Aktionsplans.',
-            image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800',
+            image: '/images/photos/photo-1551288049-bebda4e38f71-1280.webp',
             features: [
                 'Vollständige Diagnose',
                 'Prioritäre Maßnahmen',
@@ -250,7 +250,7 @@ const entreprisePageContentDe: EntreprisePageContent = {
         {
             title: 'Heizungsaudit (kostenlos)*',
             description: 'Ist Ihre Anlage über 10 Jahre alt? Wir analysieren, beraten und identifizieren verfügbare Fördermittel, kostenlos.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Vollständige Diagnose',
                 'Empfehlungen für erneuerbare Energien',
@@ -262,7 +262,7 @@ const entreprisePageContentDe: EntreprisePageContent = {
         {
             title: 'IDC-Berechnung',
             description: 'Steuern Sie die Energieeffizienz Ihres Gebäudes vollständig konform. Wir führen die IDC-Berechnung durch, um Ihnen einen klaren Überblick über Ihren Verbrauch zu geben.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Präzise und zertifizierte Berechnung',
                 'Einhaltung gesetzlicher Verpflichtungen',
@@ -272,7 +272,7 @@ const entreprisePageContentDe: EntreprisePageContent = {
         {
             title: 'Maßgeschneidertes Audit',
             description: 'Eine gezielte Analyse auf Basis Ihrer tatsächlichen Herausforderungen, um Ihre Bemühungen auf die relevantesten Hebel zu konzentrieren.',
-            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800',
+            image: '/images/photos/photo-1460925895917-afdab827c52f-1280.webp',
             features: [
                 'Spezifische Bedürfnisse',
                 'Gezielte Analyse',

@@ -8,9 +8,11 @@
  * 
  * IMPORTANT: 
  * - Pour les images locales, placez-les dans le dossier `public/images/`
- *   et utilisez le chemin `/images/nom_fichier.jpg`
- * - Pour les images Unsplash, utilisez l'URL directe avec les paramètres
- *   de qualité et de taille (ex: ?q=80&w=1000)
+ *   et utilisez le chemin `/images/nom_fichier.webp`
+ * - Les photos sont dans `public/images/photos/`, en WebP déclinées par largeur
+ *   (`<nom>-480.webp`, `-800`, `-1280`, `-1920`) : référencez la plus grande, les
+ *   variantes sont choisies automatiquement (voir ui/responsiveImage.ts).
+ * - Aucune image externe hors Sanity : la CSP (vercel.json) les bloquerait.
  */
 
 // ========================================
@@ -18,16 +20,16 @@
 // ========================================
 export const SERVICE_IMAGES = {
     // Visite Conseil - Image de villa moderne
-    visiteConseil: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop",
+    visiteConseil: "/images/photos/photo-1560518883-ce09059eeffa-1280.webp",
 
     // Calcul IDC - Image de calculatrice/audit
-    calculIdc: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop",
+    calculIdc: "/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp",
 
     // Chauffage Renouvelable - Image d'intérieur avec radiateur (fichier local)
     chauffage: "/images/chauffage_card.webp",
 
     // Eco-Logement - Image d'immeuble moderne
-    ecoLogement: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop",
+    ecoLogement: "/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp",
 };
 
 // ========================================
@@ -35,30 +37,29 @@ export const SERVICE_IMAGES = {
 // ========================================
 export const SERVICES_PAGE_IMAGES = {
     // Particuliers / Villas - Belle villa résidentielle
-    villa: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
+    villa: "/images/photos/photo-1600585154340-be6161a56a0c-1920.webp",
     
     // Régies & Immeubles - Immeubles résidentiels
-    gerance: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
+    gerance: "/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp",
     
     // Entreprises - Bureaux modernes / environnement professionnel
-    entreprise: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
+    entreprise: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
     
     // Communes - Vue aérienne de ville / urbanisme
-    communes: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=1200&auto=format&fit=crop",
+    communes: "/images/photos/photo-1480714378408-67cf0d13bc1b-1280.webp",
 };
 
 // ========================================
 // IMAGES DE FOND DES SECTIONS
 // ========================================
 export const BACKGROUND_IMAGES = {
-    // Section "À Propos" - Image de fond
-    about: "/images/fond_a_propos.webp",
-    
+    // Section "À Propos" : l'image de fond est dans About.tsx (classes CSS par largeur)
+
     // Image principale de la section À Propos (bureau/équipe)
-    aboutMain: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1000&auto=format&fit=crop",
+    aboutMain: "/images/photos/photo-1497366811353-6870744d04b2-1280.webp",
 
     // Section Services - Image de bureau/architecture
-    services: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop",
+    services: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
 };
 
 // ========================================
@@ -75,6 +76,8 @@ export const TEAM_IMAGES = {
 export const BRAND_IMAGES = {
     // WebP pour l'affichage ; le PNG sert d'icône d'onglet (index.html)
     logo: "/Logo/Logo_EcoGeste_Sans_Fond.webp",
+    // Variantes du logo pour srcset : 112 px suffit jusqu'à 56 px affichés en double densité
+    logoSrcSet: "/Logo/Logo_EcoGeste_Sans_Fond-112.webp 112w, /Logo/Logo_EcoGeste_Sans_Fond.webp 240w",
     // Ajouter d'autres logos partenaires ici
 };
 
@@ -82,6 +85,6 @@ export const BRAND_IMAGES = {
 // IMAGES GÉNÉRIQUES / PLACEHOLDERS
 // ========================================
 export const PLACEHOLDER_IMAGES = {
-    office: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop",
+    office: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
 };
 

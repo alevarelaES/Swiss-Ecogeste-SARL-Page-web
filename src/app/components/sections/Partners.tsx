@@ -27,6 +27,9 @@ const PartnerLogo = ({ partner, isCopy }: { partner: Partner; isCopy: boolean })
                     alt={partner.url ? '' : partner.name}
                     loading="lazy"
                     decoding="async"
+                    // Proportions indicatives (logos de 2:1 en moyenne), corrigées dès le chargement
+                    width={256}
+                    height={128}
                     className="max-h-14 md:max-h-16 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={() => setImgError(true)}
                 />

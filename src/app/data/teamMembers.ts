@@ -198,11 +198,11 @@ export const getTeamMembers = (lang: string): TeamMember[] => {
 
     // Add generic premium placeholder images
     const images = [
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Salman
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Reem
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Thibault
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Daniel
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"  // Patrick (New)
+        "/images/photos/photo-1519085360753-af0119f7cbe7-1280.webp", // Salman
+        "/images/photos/photo-1573496359142-b8d87734a5a2-1280.webp", // Reem
+        "/images/photos/photo-1507003211169-0a1dd7228f2d-1280.webp", // Thibault
+        "/images/photos/photo-1472099645785-5658abf4ff4e-1280.webp", // Daniel
+        "/images/photos/photo-1500648767791-00dcc994a43e-1280.webp"  // Patrick (New)
     ];
 
     return members.map((member, index) => ({

@@ -29,11 +29,13 @@ const GalleryCard = ({ article, loading = 'lazy', fetchPriority }: GalleryCardPr
                     <img
                         src={withWidth(article.imageUrl, 800)}
                         srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
-                        sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        sizes="(min-width: 1280px) 380px, (min-width: 1024px) calc((100vw - 8rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 2), calc(100vw - 3rem)"
                         alt=""
                         loading={loading}
                         fetchPriority={fetchPriority}
                         decoding="async"
+                        width={800}
+                        height={600}
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                 )}

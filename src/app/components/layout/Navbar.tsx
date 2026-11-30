@@ -93,6 +93,19 @@ const Navbar = () => {
 
     return (
         <header>
+            {/* Lien d'évitement : dans le repère d'en-tête, juste après le bandeau cookies dans l'ordre de tabulation */}
+            <a
+                href="#contenu"
+                onClick={(event) => {
+                    event.preventDefault();
+                    const main = document.getElementById('contenu');
+                    main?.focus();
+                    main?.scrollIntoView();
+                }}
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-skip-link) focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
+            >
+                {t('a11y.skip_to_content')}
+            </a>
             <nav aria-label={t('a11y.main_nav')} className={`fixed top-0 left-0 right-0 z-(--z-header) transition-[background-color,box-shadow] duration-300 ${isScrolled || !isHome ? 'bg-white/80 backdrop-blur-md shadow-md py-3' : 'py-5'}`}>
                 {/* Dark gradient overlay for better readability on transparent background */}
                 {!isScrolled && isHome && (
@@ -107,18 +120,20 @@ const Navbar = () => {
                     >
                         <img
                             src={BRAND_IMAGES.logo}
+                            srcSet={BRAND_IMAGES.logoSrcSet}
+                            sizes="(min-width: 1024px) 80px, (min-width: 768px) 64px, 56px"
                             alt=""
                             width={240}
                             height={240}
                             className="h-14 md:h-16 lg:h-20 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300"
                         />
-                        <span className={`text-lg md:text-xl font-bold tracking-tight ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
+                        <span className={`text-lg md:text-xl font-bold tracking-tight whitespace-nowrap ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
                             {t('common.swissecogestes')}
                         </span>
                     </Link>
 
                     {/* Desktop Menu - Now lg:flex for better tablet support */}
-                    <div className={`hidden lg:flex items-center gap-8 font-medium ${isScrolled || !isHome ? 'text-gray-700' : 'text-white/90 drop-shadow-md'}`}>
+                    <div className={`hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap font-medium ${isScrolled || !isHome ? 'text-gray-700' : 'text-white/90 drop-shadow-md'}`}>
                         <NavLink to={getLocalizedPath('/')} onDark={onDark}>
                             {t('nav.home')}
                         </NavLink>

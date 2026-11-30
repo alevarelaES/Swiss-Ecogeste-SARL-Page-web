@@ -74,6 +74,8 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                                         sizes="(min-width: 1280px) 600px, 50vw"
                                         alt=""
                                         fetchPriority="high"
+                                        width={1200}
+                                        height={800}
                                         className="absolute inset-0 w-full h-full object-cover"
                                     />
                                 </picture>
@@ -86,7 +88,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
                     {content.services.map((service, index) => (
                         <Reveal key={index} delay={0.1 * (index + 1)}>
-                            <ClientTypeServiceCard service={service} t={t} />
+                            <ClientTypeServiceCard service={service} t={t} priority={index === 0} />
                         </Reveal>
                     ))}
                 </div>

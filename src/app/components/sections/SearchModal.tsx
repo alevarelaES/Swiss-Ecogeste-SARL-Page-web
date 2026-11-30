@@ -249,6 +249,8 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                                                                     src={result.imageUrl}
                                                                     alt=""
                                                                     loading="lazy"
+                                                                    width={64}
+                                                                    height={64}
                                                                     className="w-16 h-16 rounded-lg object-cover"
                                                                 />
                                                             ) : (

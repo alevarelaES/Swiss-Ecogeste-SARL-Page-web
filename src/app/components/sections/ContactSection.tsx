@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { getContactPage, getSettings } from '../../../sanity/client';
 import { useSanityData } from '../../../sanity/useSanityContent';
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1974&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/images/photos/photo-1509391366360-2e959784a276-1280.webp";
 
 export type ContactPageData = {
     tag?: string;
@@ -283,7 +283,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('fullName')}
                                             value={formData.fullName}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={t('contact_section.placeholder_name')}
                                         />
                                     </div>
@@ -302,7 +302,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                 {...fieldA11y('email')}
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
+                                                className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
                                                 placeholder={t('contact_section.placeholder_email')}
                                             />
                                         </div>
@@ -322,7 +322,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                     {...fieldA11y('phone')}
                                                     value={formData.phone}
                                                     onChange={handlePhoneChange}
-                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
+                                                    className={`w-full bg-white border border-gray-500 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
                                                     placeholder={t('contact_section.placeholder_phone')}
                                                 />
                                             </div>
@@ -341,7 +341,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('message')}
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={sanityData.messagePlaceholder || t('contact_section.placeholder_message')}
                                         ></textarea>
                                     </div>
@@ -375,6 +375,8 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                 alt=""
                                 loading="lazy"
                                 decoding="async"
+                                width={1200}
+                                height={800}
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-[#1b5e39]/80 mix-blend-multiply opacity-60"></div>

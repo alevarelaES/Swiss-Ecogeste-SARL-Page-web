@@ -37,7 +37,8 @@ const About = () => {
     const values = aboutContent.values;
 
     return (
-        <section id="about" className="py-16 md:py-20 lg:py-24 bg-cover bg-center relative overflow-hidden" style={{ backgroundImage: `url('${BACKGROUND_IMAGES.about}')` }}>
+        <section id="about" className="py-16 md:py-20 lg:py-24 bg-cover bg-center relative overflow-hidden bg-[url('/images/fond_a_propos-800.webp')] md:bg-[url('/images/fond_a_propos.webp')]">
+            {/* Fond en 800 px sur mobile (il apparaît dès le premier écran, voilé à 60 %), 1920 px dès 768 px */}
             <div className="absolute inset-0 bg-[#e8f5e9]/60"></div>
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
