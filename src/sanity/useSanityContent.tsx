@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
  * - Pré-rendu (Node) : le script de build rend chaque page une première fois pour
  *   collecter les requêtes (`pending`), les exécute, puis rend à nouveau avec les
  *   réponses dans `data`. Le HTML généré contient donc le contenu Sanity.
- * - Navigateur : ces mêmes réponses sont lues depuis `window.__SANITY_DATA__`
+ * - Navigateur : ces mêmes réponses sont lues depuis le bloc JSON `#sanity-data`
  *   (injecté dans la page), ce qui garantit que l'hydratation correspond au HTML.
  *   La requête est ensuite relancée pour afficher les modifications publiées
  *   depuis le dernier build.
@@ -18,12 +18,6 @@ export type SanityCache = {
     used?: Set<string>;
 };
 
-declare global {
-    interface Window {
-        __SANITY_DATA__?: Record<string, unknown>;
-    }
-}
-
 const SanityCacheContext = createContext<SanityCache | null>(null);
 
 export function SanityCacheProvider({ cache, children }: { cache: SanityCache; children: ReactNode }) {
@@ -31,7 +25,14 @@ export function SanityCacheProvider({ cache, children }: { cache: SanityCache; c
 }
 
 export function browserSanityCache(): SanityCache {
-    return { data: (typeof window !== 'undefined' && window.__SANITY_DATA__) || {} };
+    const block = typeof document !== 'undefined' ? document.getElementById('sanity-data') : null;
+    if (!block?.textContent) return { data: {} };
+    try {
+        return { data: JSON.parse(block.textContent) as Record<string, unknown> };
+    } catch {
+        // Bloc illisible : le contenu est rechargé depuis Sanity après l'hydratation
+        return { data: {} };
+    }
 }
 
 /** Réponse brute d'une requête Sanity identifiée par `key` (undefined tant qu'elle n'est pas connue). */

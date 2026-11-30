@@ -16,6 +16,7 @@ process.env.NODE_ENV = 'production';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import type { HelmetServerState } from 'react-helmet-async';
 import { STATIC_PAGES, SUPPORTED_LANGUAGES, SITE_URL, type Language } from '../src/app/seo/site';
 import { articlesFr, articlesEn, articlesDe } from '../src/app/data/articles';
 
@@ -23,21 +24,35 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-type Page = { path: string; priority: number; changefreq: string; alternates?: Record<Language, string> };
+type Page = {
+    path: string;
+    priority: number;
+    changefreq: string;
+    alternates?: Record<Language, string>;
+    /** Date de dernière modification (AAAA-MM-JJ) ; à défaut, la date du build. */
+    lastmod?: string;
+};
+type SanityArticle = { slug: string; updatedAt: string };
 
 /**
  * Articles : ceux de Sanity s'il en contient (un même slug pour toutes les langues),
  * sinon les articles locaux (slugs traduits).
  */
-function articlePagesFor(lang: Language, sanitySlugs: string[]): Page[] {
-    if (sanitySlugs.length > 0) {
-        return sanitySlugs.map((slug) => ({ path: `/actualites/${slug}`, priority: 0.5, changefreq: 'monthly' }));
+function articlePagesFor(lang: Language, sanityArticles: SanityArticle[]): Page[] {
+    if (sanityArticles.length > 0) {
+        return sanityArticles.map(({ slug, updatedAt }) => ({
+            path: `/actualites/${slug}`,
+            priority: 0.5,
+            changefreq: 'monthly',
+            lastmod: updatedAt.slice(0, 10),
+        }));
     }
     const articles = { fr: articlesFr, en: articlesEn, de: articlesDe };
     return articles[lang].map((article) => ({
         path: `/actualites/${article.slug}`,
         priority: 0.5,
         changefreq: 'monthly',
+        lastmod: article.publishedAt,
         alternates: Object.fromEntries(
             SUPPORTED_LANGUAGES.map((l) => [
                 l,
@@ -53,16 +68,16 @@ function loadResources() {
     return Object.fromEntries(
         SUPPORTED_LANGUAGES.map((lang) => {
             const file = path.join(root, 'public', 'locales', lang, 'common.json');
-            const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
+            const json = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
             return [lang, { common: json }];
         })
     );
 }
 
-// JSON sûr à placer dans une balise <script>
+// JSON sûr à placer dans une balise <script> (bloc de données, non exécuté : la CSP peut interdire les scripts en ligne)
 const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-function injectIntoTemplate(template: string, appHtml: string, helmet: any, sanityData: Record<string, unknown>): string {
+function injectIntoTemplate(template: string, appHtml: string, helmet: HelmetServerState, sanityData: Record<string, unknown>): string {
     const head = [
         helmet.title.toString(),
         helmet.meta.toString(),
@@ -76,7 +91,7 @@ function injectIntoTemplate(template: string, appHtml: string, helmet: any, sani
         .replace('</head>', `    ${head}\n</head>`)
         .replace(
             '<div id="root"></div>',
-            `<div id="root">${appHtml}</div>\n    <script>window.__SANITY_DATA__=${scriptJson(sanityData)}</script>`
+            `<div id="root">${appHtml}</div>\n    <script type="application/json" id="sanity-data">${scriptJson(sanityData)}</script>`
         );
 }
 
@@ -92,7 +107,7 @@ function buildSitemap(pagesFor: (lang: Language) => Page[]): string {
                     `    <loc>${alt(lang)}</loc>`,
                     ...SUPPORTED_LANGUAGES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${alt(l)}"/>`),
                     `    <xhtml:link rel="alternate" hreflang="x-default" href="${alt('fr')}"/>`,
-                    `    <lastmod>${today}</lastmod>`,
+                    `    <lastmod>${page.lastmod ?? today}</lastmod>`,
                     `    <changefreq>${page.changefreq}</changefreq>`,
                     `    <priority>${page.priority.toFixed(1)}</priority>`,
                     '  </url>',
@@ -110,17 +125,17 @@ function buildSitemap(pagesFor: (lang: Language) => Page[]): string {
 }
 
 async function main() {
-    const { render, getSanityArticleSlugs } = await import(pathToFileURL(ssrEntry).href);
+    const { render, getSanityArticles } = await import(pathToFileURL(ssrEntry).href);
     const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
     const resources = loadResources();
 
-    let sanitySlugs: string[] = [];
+    let sanityArticles: SanityArticle[] = [];
     try {
-        sanitySlugs = await getSanityArticleSlugs();
+        sanityArticles = await getSanityArticles();
     } catch (error) {
         console.warn('[prerender] Articles Sanity indisponibles, articles locaux utilisés :', (error as Error).message);
     }
-    const pagesFor = (lang: Language): Page[] => [...STATIC_PAGES, ...articlePagesFor(lang, sanitySlugs)];
+    const pagesFor = (lang: Language): Page[] => [...STATIC_PAGES, ...articlePagesFor(lang, sanityArticles)];
 
     // Réponses Sanity partagées entre toutes les pages
     const sanityData: Record<string, unknown> = {};

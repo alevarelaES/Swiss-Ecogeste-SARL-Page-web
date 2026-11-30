@@ -24,8 +24,8 @@ export interface VillaPageContent {
 
 const villaPageContentFr: VillaPageContent = {
     seo: {
-        title: 'Services pour Villas & Maisons | Visite SIG, CECB & IDC',
-        description: 'Solutions énergétiques pour propriétaires de villas. Visite Villa SIG, audit chauffage gratuit, calcul IDC, CECB et audit sur mesure.',
+        title: 'Villas & maisons : visite SIG, CECB, IDC',
+        description: 'Visite Villa SIG : un audit complet pour identifier rapidement les économies possibles et les améliorations les plus pertinentes pour votre maison.',
         canonical: '/services/villa'
     },
     backLink: 'Retour',
@@ -101,8 +101,8 @@ const villaPageContentFr: VillaPageContent = {
 
 const villaPageContentEn: VillaPageContent = {
     seo: {
-        title: 'Villa & House Services | SIG Visit, CECB & IDC',
-        description: 'Energy solutions for villa owners. SIG villa visit, free heating audit, IDC calculation, CECB, and custom audit.',
+        title: 'Villas & homes: SIG visit, CECB, IDC',
+        description: 'Villa SIG Tour: A comprehensive assessment to quickly identify potential savings and the most relevant improvements for your home.',
         canonical: '/services/villa'
     },
     backLink: 'Back',
@@ -178,8 +178,8 @@ const villaPageContentEn: VillaPageContent = {
 
 const villaPageContentDe: VillaPageContent = {
     seo: {
-        title: 'Dienstleistungen für Villen & Häuser | SIG-Besuch, CECB & IDC',
-        description: 'Energielösungen für Villenbesitzer. SIG-Villenbesuch, kostenloser Heizungsaudit, IDC-Berechnung, CECB und maßgeschneiderter Audit.',
+        title: 'Villen & Häuser: SIG-Besuch, GEAK, IDC',
+        description: 'SIG-Villenbesuch: ein umfassendes Audit, das rasch Ihr Sparpotenzial und die wirksamsten Verbesserungen für Ihr Haus aufzeigt.',
         canonical: '/services/villa'
     },
     backLink: 'Zurück',

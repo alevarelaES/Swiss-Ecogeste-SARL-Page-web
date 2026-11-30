@@ -40,7 +40,7 @@ const GROUP_PHOTO_PLACEHOLDER = 'https://images.unsplash.com/photo-1522071820081
 
 const aProposPageContentFr: AProposPageContent = {
     seo: {
-        title: 'À propos de Swiss Ecogestes | Notre équipe & mission',
+        title: 'À propos : notre équipe et notre mission',
         description: "Découvrez Swiss Ecogestes : notre mission, notre équipe d'experts et notre engagement pour la transition énergétique en Suisse romande.",
     },
     heroLabel: 'À propos de nous',
@@ -83,7 +83,7 @@ const aProposPageContentFr: AProposPageContent = {
 
 const aProposPageContentEn: AProposPageContent = {
     seo: {
-        title: 'About Swiss Ecogestes | Our team & mission',
+        title: 'About us: our team and our mission',
         description: 'Discover Swiss Ecogestes: our mission, our team of experts and our commitment to energy transition in French-speaking Switzerland.',
     },
     heroLabel: 'About us',
@@ -126,7 +126,7 @@ const aProposPageContentEn: AProposPageContent = {
 
 const aProposPageContentDe: AProposPageContent = {
     seo: {
-        title: 'Über Swiss Ecogestes | Unser Team & Mission',
+        title: 'Über uns: unser Team und unsere Mission',
         description: 'Entdecken Sie Swiss Ecogestes: unsere Mission, unser Expertenteam und unser Engagement für die Energiewende in der Westschweiz.',
     },
     heroLabel: 'Über uns',

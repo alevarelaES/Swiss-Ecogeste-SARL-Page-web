@@ -37,7 +37,8 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 - Les balises SEO de chaque page passent par le composant `src/app/components/SEO.tsx`.
 - Le pré-rendu interroge Sanity (`src/sanity/useSanityContent.tsx`) : le HTML contient le contenu
   publié dans le Studio au moment du build. Les réponses sont injectées dans la page
-  (`window.__SANITY_DATA__`) et le navigateur recharge ensuite le contenu à jour.
+  (bloc JSON `#sanity-data`, non exécuté, ce qui permet une CSP sans script en ligne) et le navigateur
+  recharge ensuite le contenu à jour.
   Si Sanity est injoignable, la section garde le contenu local (`src/app/data`, `public/locales`).
 - Pour charger du contenu Sanity dans un composant, utiliser `useSanityContent` ou `useSanityData`
   (et non `useEffect` + `fetch`), sinon ce contenu n'apparaîtra pas dans le HTML pré-rendu.
@@ -88,6 +89,13 @@ Variables à définir dans Vercel (Settings → Environment Variables) :
 | `SMTP_HOST`  | optionnel, défaut `mail.infomaniak.com`             |
 | `SMTP_PORT`  | optionnel, défaut `465`                             |
 | `CONTACT_TO` | optionnel, destinataire (défaut : `SMTP_USER`)      |
+
+## Sécurité
+
+Les en-têtes et la CSP sont dans `vercel.json`. `script-src 'self'` : aucun script en ligne n'est permis.
+Google Analytics n'est pas configuré (`VITE_GA_MEASUREMENT_ID` absent) : pour l'activer, ajouter aussi
+`https://www.googletagmanager.com` (script, img, connect) et `https://www.google-analytics.com` (img, connect)
+à la CSP, et citer Google dans la politique de confidentialité.
 
 ## Variables d'environnement
 

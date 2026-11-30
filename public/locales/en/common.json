@@ -124,8 +124,8 @@
     }
   },
   "contact_page": {
-    "seo_title": "Contact Us | Swiss Ecogestes",
-    "seo_description": "Need advice or a quote? Contact Swiss Ecogestes for your energy transition project in Switzerland.",
+    "seo_title": "Contact: request an energy audit",
+    "seo_description": "Estimate your savings within 48 hours and identify priority actions. Contact Swiss Ecogestes in Lausanne for an energy audit, a CECB or an IDC calculation.",
     "title": "Ready to take the first step?",
     "description": "Whether you are at the beginning of your reflection or already ready for work, our experts will answer you within 48h."
   },
@@ -173,8 +173,8 @@
   },
   "legal": {
     "mentions": {
-      "seo_title": "Legal Notice | Swiss Ecogestes",
-      "seo_desc": "Legal notice, company information, and terms of use for the Swiss Ecogestes website.",
+      "seo_title": "Legal notice and website publisher",
+      "seo_desc": "Legal notice of the Swiss Ecogestes website: publisher, publication director, hosting, intellectual property, limitation of liability and credits.",
       "title": "Legal Notice",
       "last_updated": "Last updated",
       "sections": {
@@ -227,8 +227,8 @@
       "label": "Legal Information"
     },
     "privacy": {
-      "seo_title": "Privacy Policy | Swiss Ecogestes",
-      "seo_desc": "Our personal data protection and privacy policy.",
+      "seo_title": "Privacy policy and personal data",
+      "seo_desc": "How Swiss Ecogestes collects, uses and protects your personal data, and how to exercise your rights under Swiss data protection law.",
       "title": "Privacy Policy",
       "sections": {
         "intro": {
@@ -278,8 +278,8 @@
       "label": "Personal Data"
     },
     "cookies": {
-      "seo_title": "Cookie Policy | Swiss Ecogestes",
-      "seo_desc": "Information about cookie usage on the Swiss Ecogestes website.",
+      "seo_title": "Cookie policy and your preferences",
+      "seo_desc": "Cookie policy of the Swiss Ecogestes website: what a cookie is, essential, preference and analytics cookies, third-party cookies and managing your preferences.",
       "label": "Cookie Management",
       "title": "Cookie Policy",
       "sections": {
@@ -336,7 +336,7 @@
     "expertise": "Expertise"
   },
   "home_seo": {
-    "title": "Energy audits in French-speaking Switzerland",
+    "title": "Energy audits in Western Switzerland",
     "description": "Energy audits, IDC calculation, CECB and subsidies for property managers, businesses, homeowners and municipalities in French-speaking Switzerland."
   },
   "not_found": {

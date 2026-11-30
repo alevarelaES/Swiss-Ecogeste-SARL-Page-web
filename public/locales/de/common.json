@@ -124,8 +124,8 @@
     }
   },
   "contact_page": {
-    "seo_title": "Kontaktieren Sie uns | Swiss Ecogestes",
-    "seo_description": "Benötigen Sie Beratung oder ein Angebot? Kontaktieren Sie Swiss Ecogestes für Ihr Energiewendeprojekt in der Schweiz.",
+    "seo_title": "Kontakt: Energieaudit und GEAK anfragen",
+    "seo_description": "Schätzen Sie Ihre Einsparungen in 48 Stunden und erkennen Sie vorrangige Massnahmen. Swiss Ecogestes in Lausanne berät Sie zu Energieaudit, GEAK und IDC.",
     "title": "Bereit, den ersten Schritt zu tun?",
     "description": "Ob Sie am Anfang Ihrer Überlegungen stehen oder bereits bereit für Arbeiten sind, unsere Experten antworten Ihnen innerhalb von 48 Stunden."
   },
@@ -173,8 +173,8 @@
   },
   "legal": {
     "mentions": {
-      "seo_title": "Impressum | Swiss Ecogestes",
-      "seo_desc": "Impressum, Unternehmensinformationen und Nutzungsbedingungen der Swiss Ecogestes Website.",
+      "seo_title": "Impressum und Herausgeber der Website",
+      "seo_desc": "Impressum der Website von Swiss Ecogestes: Herausgeber, verantwortlicher Redakteur, Hosting, geistiges Eigentum, Haftungsausschluss und Urheberschaft.",
       "title": "Impressum",
       "last_updated": "Zuletzt aktualisiert",
       "sections": {
@@ -227,8 +227,8 @@
       "label": "Rechtliche Informationen"
     },
     "privacy": {
-      "seo_title": "Datenschutzerklärung | Swiss Ecogestes",
-      "seo_desc": "Unsere Datenschutz- und Vertraulichkeitspolitik.",
+      "seo_title": "Datenschutzerklärung und Personendaten",
+      "seo_desc": "Datenschutzerklärung von Swiss Ecogestes: welche Personendaten wir erheben, wie wir sie verwenden und aufbewahren und wie Sie Ihre Rechte ausüben.",
       "title": "Datenschutzerklärung",
       "sections": {
         "intro": {
@@ -278,8 +278,8 @@
       "label": "Personendaten"
     },
     "cookies": {
-      "seo_title": "Cookie-Richtlinie | Swiss Ecogestes",
-      "seo_desc": "Informationen zur Verwendung von Cookies auf der Swiss Ecogestes Website.",
+      "seo_title": "Cookie-Richtlinie und Ihre Präferenzen",
+      "seo_desc": "Cookie-Richtlinie der Website von Swiss Ecogestes: was ein Cookie ist, verwendete Cookie-Typen, Cookies von Drittanbietern und Verwaltung Ihrer Präferenzen.",
       "label": "Cookie-Verwaltung",
       "title": "Cookie-Richtlinie",
       "sections": {

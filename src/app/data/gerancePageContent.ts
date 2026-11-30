@@ -24,8 +24,8 @@ export interface GerancePageContent {
 
 const gerancePageContentFr: GerancePageContent = {
     seo: {
-        title: 'Services Régies & Immeubles | GED, IDC & Audit',
-        description: 'Partenaire des régies immobilières. GED, écologement, audit chauffage, calcul IDC et assistance à maîtrise d’usage (AMU) pour votre parc immobilier.',
+        title: 'Régies & immeubles : GED, IDC, audits',
+        description: 'Partenaire des régies immobilières. GED, écologement, audit chauffage, calcul IDC et accompagnement AMU pour votre parc immobilier.',
         canonical: '/services/gerance'
     },
     backLink: 'Retour',
@@ -111,8 +111,8 @@ const gerancePageContentFr: GerancePageContent = {
 
 const gerancePageContentEn: GerancePageContent = {
     seo: {
-        title: 'Real Estate & Buildings Services | GED, IDC & Audit',
-        description: 'Partner for real estate agencies. DEM, ecohousing, heating audit, IDC calculation and building use management assistance (AMU) for your property portfolio.',
+        title: 'Property managers: GED, IDC, audits',
+        description: 'Partner for real estate agencies. DEM, ecohousing, heating audit, IDC calculation and AMU support for your property portfolio.',
         canonical: '/services/gerance'
     },
     backLink: 'Back',
@@ -198,8 +198,8 @@ const gerancePageContentEn: GerancePageContent = {
 
 const gerancePageContentDe: GerancePageContent = {
     seo: {
-        title: 'Dienstleistungen für Verwaltung & Gebäude | GED, IDC & Audit',
-        description: 'Partner für Immobilienverwaltungen. GED, Ökologement, Heizungsaudit, IDC-Berechnung und Nutzungsbegleitung (AMU) für Ihren Immobilienbestand.',
+        title: 'Verwaltungen & Gebäude: GED, IDC, Audits',
+        description: 'Partner für Immobilienverwaltungen. GED, Ökologement, Heizungsaudit, IDC-Berechnung und AMU-Begleitung für Ihren Immobilienbestand.',
         canonical: '/services/gerance'
     },
     backLink: 'Zurück',
