@@ -58,7 +58,7 @@
     "text": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und unseren Datenverkehr zu analysieren. Wenn Sie fortfahren, stimmen Sie der Verwendung von Cookies zu.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
-    "policy": "Mehr erfahren"
+    "policy": "Cookie-Richtlinie"
   },
   "blog": {
     "label": "Blog & Aktuelles",
@@ -357,6 +357,7 @@
     "slide": "{{current}} von {{total}}",
     "partners_carousel": "Logos unserer Partner",
     "search_label": "Website durchsuchen",
-    "cookie_settings": "Cookie-Einstellungen"
+    "cookie_settings": "Cookie-Einstellungen",
+    "about_image": "Helles, modernes Büro des Beratungsteams"
   }
 }

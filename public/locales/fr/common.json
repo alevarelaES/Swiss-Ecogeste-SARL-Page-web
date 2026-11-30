@@ -58,7 +58,7 @@
     "text": "Nous utilisons des cookies pour améliorer votre expérience et analyser notre trafic. En continuant, vous acceptez notre utilisation des cookies.",
     "accept": "Accepter",
     "decline": "Refuser",
-    "policy": "En savoir plus"
+    "policy": "Politique de cookies"
   },
   "blog": {
     "label": "Blog & Actualités",
@@ -357,6 +357,7 @@
     "slide": "{{current}} sur {{total}}",
     "partners_carousel": "Logos de nos partenaires",
     "search_label": "Rechercher dans le site",
-    "cookie_settings": "Paramètres des cookies"
+    "cookie_settings": "Paramètres des cookies",
+    "about_image": "Bureau lumineux et moderne, lieu de travail de l’équipe de conseil"
   }
 }

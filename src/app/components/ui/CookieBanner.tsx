@@ -97,7 +97,7 @@ export const CookieBanner = () => {
                                 className="text-gray-700 hover:text-[var(--primary)] text-sm font-normal underline underline-offset-2 shrink-0"
                             >
                                 <Link to={getLocalizedPath('/cookies')}>
-                                    {t('cookie_banner.policy', 'En savoir plus')}
+                                    {t('cookie_banner.policy', 'Politique de cookies')}
                                 </Link>
                             </Button>
                         </div>

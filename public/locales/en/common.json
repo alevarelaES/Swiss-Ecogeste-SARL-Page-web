@@ -58,7 +58,7 @@
     "text": "We use cookies to improve your experience and analyze our traffic. By continuing, you agree to our use of cookies.",
     "accept": "Accept",
     "decline": "Decline",
-    "policy": "Learn more"
+    "policy": "Cookie policy"
   },
   "blog": {
     "label": "Blog & News",
@@ -357,6 +357,7 @@
     "slide": "{{current}} of {{total}}",
     "partners_carousel": "Our partners' logos",
     "search_label": "Search the site",
-    "cookie_settings": "Cookie settings"
+    "cookie_settings": "Cookie settings",
+    "about_image": "Bright, modern office where the advisory team works"
   }
 }

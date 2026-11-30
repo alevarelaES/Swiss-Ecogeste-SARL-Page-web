@@ -47,9 +47,9 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[var(--primary)] transition-colors line-clamp-2 leading-tight">
+                <h2 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[var(--primary)] transition-colors line-clamp-2 leading-tight">
                     {article.title}
-                </h3>
+                </h2>
 
                 {/* Excerpt */}
                 <p className="text-gray-700 text-base leading-relaxed mb-6 line-clamp-3">

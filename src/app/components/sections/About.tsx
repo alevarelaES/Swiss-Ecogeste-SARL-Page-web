@@ -10,7 +10,7 @@ import { useSanityContent } from '../../../sanity/useSanityContent';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 
 const About = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation('common');
     const { getLocalizedPath } = useLocalizedPath();
     const lang = i18n.language.startsWith('de') ? 'de' : i18n.language.startsWith('en') ? 'en' : 'fr';
 
@@ -89,7 +89,7 @@ const About = () => {
                     <div className="relative flex justify-center w-full">
                         <Reveal delay={0.2}>
                             <div className="relative aspect-square bg-white shadow-2xl border border-gray-100 w-full max-w-md mx-auto rounded-none overflow-hidden">
-                                <img src={BACKGROUND_IMAGES.aboutMain} alt="" width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
+                                <img src={BACKGROUND_IMAGES.aboutMain} alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity duration-300" />
                             </div>
                             <div className="absolute -bottom-6 right-0 left-0 mx-auto md:left-auto md:-bottom-10 md:-right-10 bg-white/95 p-6 md:p-8 rounded-none shadow-2xl max-w-[85%] md:max-w-xs border border-gray-100 transform md:hover:scale-105 transition-transform duration-300 text-left">
                                 {/* Coins décoratifs jaunes */}
