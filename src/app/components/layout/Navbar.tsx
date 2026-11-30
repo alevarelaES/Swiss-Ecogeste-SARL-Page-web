@@ -93,6 +93,19 @@ const Navbar = () => {
 
     return (
         <header>
+            {/* Lien d'évitement : dans le repère d'en-tête, juste après le bandeau cookies dans l'ordre de tabulation */}
+            <a
+                href="#contenu"
+                onClick={(event) => {
+                    event.preventDefault();
+                    const main = document.getElementById('contenu');
+                    main?.focus();
+                    main?.scrollIntoView();
+                }}
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-skip-link) focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
+            >
+                {t('a11y.skip_to_content')}
+            </a>
             <nav aria-label={t('a11y.main_nav')} className={`fixed top-0 left-0 right-0 z-(--z-header) transition-[background-color,box-shadow] duration-300 ${isScrolled || !isHome ? 'bg-white/80 backdrop-blur-md shadow-md py-3' : 'py-5'}`}>
                 {/* Dark gradient overlay for better readability on transparent background */}
                 {!isScrolled && isHome && (
