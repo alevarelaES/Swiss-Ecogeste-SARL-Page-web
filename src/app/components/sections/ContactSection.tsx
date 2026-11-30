@@ -283,7 +283,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('fullName')}
                                             value={formData.fullName}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.fullName ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={t('contact_section.placeholder_name')}
                                         />
                                     </div>
@@ -302,7 +302,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                 {...fieldA11y('email')}
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
+                                                className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.email ? 'ring-1 ring-red-500' : ''}`}
                                                 placeholder={t('contact_section.placeholder_email')}
                                             />
                                         </div>
@@ -322,7 +322,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                                     {...fieldA11y('phone')}
                                                     value={formData.phone}
                                                     onChange={handlePhoneChange}
-                                                    className={`w-full bg-white border border-gray-200 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
+                                                    className={`w-full bg-white border border-gray-500 rounded-none pl-12 pr-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md ${errors.phone ? 'ring-1 ring-red-500' : ''}`}
                                                     placeholder={t('contact_section.placeholder_phone')}
                                                 />
                                             </div>
@@ -341,7 +341,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                             {...fieldA11y('message')}
                                             value={formData.message}
                                             onChange={handleChange}
-                                            className={`w-full bg-white border border-gray-200 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
+                                            className={`w-full bg-white border border-gray-500 rounded-none px-5 py-4 text-[#0f1f1a] placeholder:text-gray-500 focus:ring-2 focus:ring-[#1b5e39]/20 transition shadow-md resize-none ${errors.message ? 'ring-1 ring-red-500' : ''}`}
                                             placeholder={sanityData.messagePlaceholder || t('contact_section.placeholder_message')}
                                         ></textarea>
                                     </div>
