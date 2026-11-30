@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
@@ -22,6 +22,9 @@ const getPathWithoutLang = (path: string) => {
     }
     return path;
 };
+
+// Les composants `m` sont légers ; leurs fonctions d'animation arrivent dans un fichier séparé, après l'hydratation
+const loadMotionFeatures = () => import('../animations/motionFeatures').then((module) => module.default);
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
     const { pathname, hash } = useLocation();
@@ -46,30 +49,32 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
     return (
         // Les animations motion suivent le réglage « réduire les animations » du système
-        <MotionConfig reducedMotion="user">
-            <div className="min-h-svh font-sans text-gray-900 bg-white selection:bg-green-100 selection:text-green-900 flex flex-col">
-                <a
-                    href="#contenu"
-                    onClick={(event) => {
-                        event.preventDefault();
-                        const main = document.getElementById('contenu');
-                        main?.focus();
-                        main?.scrollIntoView();
-                    }}
-                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-skip-link) focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
-                >
-                    {t('a11y.skip_to_content')}
-                </a>
-                <Navbar />
-                <main id="contenu" tabIndex={-1} className="flex-grow outline-none">
-                    {children}
-                </main>
-                {!hideCTABanner && <CTABanner />}
-                <Footer />
-                <CookieBanner />
-                <ScrollToTop />
-            </div>
-        </MotionConfig>
+        <LazyMotion features={loadMotionFeatures}>
+            <MotionConfig reducedMotion="user">
+                <div className="min-h-svh font-sans text-gray-900 bg-white selection:bg-green-100 selection:text-green-900 flex flex-col">
+                    <a
+                        href="#contenu"
+                        onClick={(event) => {
+                            event.preventDefault();
+                            const main = document.getElementById('contenu');
+                            main?.focus();
+                            main?.scrollIntoView();
+                        }}
+                        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-skip-link) focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
+                    >
+                        {t('a11y.skip_to_content')}
+                    </a>
+                    <Navbar />
+                    <main id="contenu" tabIndex={-1} className="flex-grow outline-none">
+                        {children}
+                    </main>
+                    {!hideCTABanner && <CTABanner />}
+                    <Footer />
+                    <CookieBanner />
+                    <ScrollToTop />
+                </div>
+            </MotionConfig>
+        </LazyMotion>
     );
 };
 

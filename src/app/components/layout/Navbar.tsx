@@ -1,6 +1,6 @@
 ﻿import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { Menu, X, ChevronDown, Search } from 'lucide-react';
 import { Button } from "../ui/button";
 import { useTranslation } from 'react-i18next';
@@ -211,7 +211,7 @@ const Navbar = () => {
                     >
                         <AnimatePresence mode="wait" initial={false}>
                             {isMobileMenuOpen ? (
-                                <motion.div
+                                <m.div
                                     key="close"
                                     initial={{ opacity: 0, rotate: -90 }}
                                     animate={{ opacity: 1, rotate: 0 }}
@@ -219,9 +219,9 @@ const Navbar = () => {
                                     transition={{ duration: 0.15 }}
                                 >
                                     <X size={28} aria-hidden="true" className="text-gray-900" />
-                                </motion.div>
+                                </m.div>
                             ) : (
-                                <motion.div
+                                <m.div
                                     key="menu"
                                     initial={{ opacity: 0, rotate: 90 }}
                                     animate={{ opacity: 1, rotate: 0 }}
@@ -229,7 +229,7 @@ const Navbar = () => {
                                     transition={{ duration: 0.15 }}
                                 >
                                     <Menu size={28} aria-hidden="true" className={isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md'} />
-                                </motion.div>
+                                </m.div>
                             )}
                         </AnimatePresence>
                     </button>
@@ -238,7 +238,7 @@ const Navbar = () => {
                 {/* Premium Mobile Menu Overlay */}
                 <AnimatePresence mode="wait">
                     {isMobileMenuOpen && (
-                        <motion.div
+                        <m.div
                             ref={mobileMenuRef}
                             id="menu-mobile"
                             role="dialog"
@@ -288,7 +288,7 @@ const Navbar = () => {
 
                                         <AnimatePresence mode="wait">
                                             {isServicesOpen && (
-                                                <motion.div
+                                                <m.div
                                                     id="menu-services-mobile"
                                                     initial={{ height: 0, opacity: 0 }}
                                                     animate={{ height: 'auto', opacity: 1 }}
@@ -297,7 +297,7 @@ const Navbar = () => {
                                                     className="flex flex-col gap-4 pl-4 border-l-2 border-gray-100 overflow-hidden mb-4"
                                                 >
                                                     {serviceLinks.map((link, idx) => (
-                                                        <motion.div
+                                                        <m.div
                                                             key={link.path}
                                                             initial={{ x: -20, opacity: 0 }}
                                                             animate={{ x: 0, opacity: 1 }}
@@ -310,9 +310,9 @@ const Navbar = () => {
                                                             >
                                                                 {link.name}
                                                             </Link>
-                                                        </motion.div>
+                                                        </m.div>
                                                     ))}
-                                                </motion.div>
+                                                </m.div>
                                             )}
                                         </AnimatePresence>
                                     </div>
@@ -321,7 +321,7 @@ const Navbar = () => {
                                         { to: '/actualites', label: t('nav.journal') },
                                         { to: '/a-propos', label: t('nav.about') }
                                     ].map((item, idx) => (
-                                        <motion.div
+                                        <m.div
                                             key={item.to}
                                             initial={{ y: 20, opacity: 0 }}
                                             animate={{ y: 0, opacity: 1 }}
@@ -334,12 +334,12 @@ const Navbar = () => {
                                             >
                                                 {item.label}
                                             </Link>
-                                        </motion.div>
+                                        </m.div>
                                     ))}
                                 </nav>
 
                                 {/* Bottom Actions */}
-                                <motion.div
+                                <m.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.4 }}
@@ -355,9 +355,9 @@ const Navbar = () => {
                                             {t('nav.contact')}
                                         </Link>
                                     </Button>
-                                </motion.div>
+                                </m.div>
                             </div>
-                        </motion.div>
+                        </m.div>
                     )}
                 </AnimatePresence>
 

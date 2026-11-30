@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { Button } from '@/app/components/ui/button';
 import { ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -44,7 +44,7 @@ export const CookieBanner = () => {
     return (
         <AnimatePresence initial={false}>
             {isVisible && (
-                <motion.div
+                <m.div
                     data-cookie-banner
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -103,7 +103,7 @@ export const CookieBanner = () => {
                             </Button>
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
             )}
         </AnimatePresence>
     );

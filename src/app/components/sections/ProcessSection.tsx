@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'motion/react';
 import { getProcessSteps } from '../../../sanity/client';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { useSanityContent } from '../../../sanity/useSanityContent';
@@ -63,7 +63,7 @@ const ProcessSection = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
                         {steps.map((step, index) => (
-                            <motion.div
+                            <m.div
                                 key={step.stepNumber}
                                 initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -87,7 +87,7 @@ const ProcessSection = () => {
                                         </p>
                                     )}
                                 </div>
-                            </motion.div>
+                            </m.div>
                         ))}
                     </div>
                 </div>

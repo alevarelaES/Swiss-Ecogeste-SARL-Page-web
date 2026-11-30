@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'motion/react';
 import { X, CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react';
 import { Button } from "../ui/button";
 import { Link } from 'react-router-dom';
@@ -27,7 +27,7 @@ const ServiceModal = ({ isOpen, onClose, service, t }: ServiceModalProps) => {
             {isOpen && (
                 <>
                     {/* Backdrop with Blur Effect */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -35,7 +35,7 @@ const ServiceModal = ({ isOpen, onClose, service, t }: ServiceModalProps) => {
                         className="fixed inset-0 z-(--z-modal) bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
                     >
                         {/* Modal Container */}
-                        <motion.div
+                        <m.div
                             ref={dialogRef}
                             role="dialog"
                             aria-modal="true"
@@ -142,8 +142,8 @@ const ServiceModal = ({ isOpen, onClose, service, t }: ServiceModalProps) => {
                                     </Button>
                                 </div>
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </m.div>
+                    </m.div>
                 </>
             )}
         </AnimatePresence>
