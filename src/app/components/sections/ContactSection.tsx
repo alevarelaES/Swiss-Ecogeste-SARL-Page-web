@@ -288,7 +288,7 @@ const ContactSection = ({ compact = false, pageData }: { compact?: boolean; page
                                         />
                                     </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <div className="flex justify-between items-center">
                                                 <label htmlFor={fieldId('email')} className="text-sm font-bold text-[#0f1f1a] uppercase tracking-wide">{sanityData.emailLabel || t('contact_section.email')}</label>
