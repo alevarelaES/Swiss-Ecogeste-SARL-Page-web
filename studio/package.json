@@ -27,7 +27,7 @@
     "@sanity/eslint-config-studio": "^6.0.0",
     "@types/react": "^19.3",
     "dotenv": "^17.2.3",
-    "eslint": "^9.28",
+    "eslint": "^10.15",
     "prettier": "^3.10",
     "tsx": "^4.21.0",
     "typescript": "^5.8"
