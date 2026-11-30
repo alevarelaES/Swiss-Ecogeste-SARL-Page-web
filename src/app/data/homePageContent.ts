@@ -23,7 +23,7 @@ const heroSlidesFr: HeroSlide[] = [
     {
         isMain: true,
         label: 'Swiss Ecogeste',
-        img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=2074',
+        img: '/images/photos/photo-1473341304170-971dccb5ac1e-1920.webp',
         title: 'Réduisez vos coûts énergétiques et passez aux bonnes actions.',
         sub: 'Audits, stratégie énergétique et accompagnement pour régies, entreprises, propriétaires et collectivités en Suisse romande.',
         description: 'Identifiez rapidement vos économies potentielles, les aides disponibles et les actions prioritaires pour améliorer durablement la performance de vos installations et bâtiments.',
@@ -36,7 +36,7 @@ const heroSlidesFr: HeroSlide[] = [
     },
     {
         label: 'Régies & Immeubles',
-        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070',
+        img: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
         title: 'Partenaire des régies immobilières',
         sub: 'Valorisez votre parc immobilier et anticipez les obligations légales avec nos audits IDC et stratégies de rénovation.',
         features: ['Calcul IDC', 'Audit de Parc', 'Subventions'],
@@ -45,7 +45,7 @@ const heroSlidesFr: HeroSlide[] = [
     },
     {
         label: 'Entreprises',
-        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2070',
+        img: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
         title: 'Performance énergétique industrielle',
         sub: "Réduisez vos coûts d'exploitation et conformez-vous aux nouvelles exigences légales avec nos audits grands consommateurs.",
         features: ['Audit Grands Consommateurs', 'Optimisation Process', 'Exemption taxe CO2'],
@@ -54,7 +54,7 @@ const heroSlidesFr: HeroSlide[] = [
     },
     {
         label: 'Villas & Maisons',
-        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+        img: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
         title: 'La transition énergétique simple et rentable',
         sub: "Swiss Ecogestes accompagne les propriétaires de villas et maisons vers une autonomie durable avec des solutions d'audit et de rénovation haute performance.",
         features: ['Audits CECB', 'Pompes à chaleur', 'Solaire Photovoltaïque'],
@@ -63,7 +63,7 @@ const heroSlidesFr: HeroSlide[] = [
     },
     {
         label: 'Communes & GRD',
-        img: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?q=80&w=2070',
+        img: '/images/photos/photo-1527668752968-14dc70a27c95-1920.webp',
         title: 'Accompagnement des collectivités',
         sub: 'Swiss Ecogestes soutient les communes et services industriels dans leur stratégie de transition énergétique territoriale.',
         features: ['Audits Territoriaux', 'Sensibilisation Citoyenne', 'Programmes Subventionnés'],
@@ -76,7 +76,7 @@ const heroSlidesEn: HeroSlide[] = [
     {
         isMain: true,
         label: 'Swiss Ecogeste',
-        img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=2074',
+        img: '/images/photos/photo-1473341304170-971dccb5ac1e-1920.webp',
         title: 'Reduce your energy costs and take the right actions.',
         sub: 'Energy audits, strategy and support for property managers, businesses, owners and municipalities in French-speaking Switzerland.',
         description: 'Quickly identify your savings potential, available subsidies and priority actions to sustainably improve the performance of your installations and buildings.',
@@ -89,7 +89,7 @@ const heroSlidesEn: HeroSlide[] = [
     },
     {
         label: 'Real Estate',
-        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070',
+        img: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
         title: 'Partner for Real Estate Agencies',
         sub: 'Enhance your property portfolio and anticipate legal obligations with our IDC audits and renovation strategies.',
         features: ['IDC Calculation', 'Portfolio Audit', 'Subsidies'],
@@ -98,7 +98,7 @@ const heroSlidesEn: HeroSlide[] = [
     },
     {
         label: 'Companies',
-        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2070',
+        img: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
         title: 'Industrial Energy Performance',
         sub: 'Reduce operating costs and comply with new legal requirements with our large consumer audits.',
         features: ['Large Consumer Audit', 'Process Optimization', 'CO2 Tax Exemption'],
@@ -107,7 +107,7 @@ const heroSlidesEn: HeroSlide[] = [
     },
     {
         label: 'Villas & Houses',
-        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+        img: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
         title: 'Energy transition made simple and profitable',
         sub: 'Swiss Ecogestes accompanies villa and house owners towards sustainable autonomy with high-performance audit and renovation solutions.',
         features: ['CECB Audits', 'Heat Pumps', 'Solar Photovoltaic'],
@@ -116,7 +116,7 @@ const heroSlidesEn: HeroSlide[] = [
     },
     {
         label: 'Municipalities',
-        img: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?q=80&w=2070',
+        img: '/images/photos/photo-1527668752968-14dc70a27c95-1920.webp',
         title: 'Support for Collectivities',
         sub: 'Swiss Ecogestes supports municipalities and industrial services in their territorial energy transition strategy.',
         features: ['Territorial Audits', 'Citizen Awareness', 'Subsidized Programs'],
@@ -129,7 +129,7 @@ const heroSlidesDe: HeroSlide[] = [
     {
         isMain: true,
         label: 'Swiss Ecogeste',
-        img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=2074',
+        img: '/images/photos/photo-1473341304170-971dccb5ac1e-1920.webp',
         title: 'Senken Sie Ihre Energiekosten und ergreifen Sie die richtigen Maßnahmen.',
         sub: 'Energieaudits, Strategie und Begleitung für Immobilienverwaltungen, Unternehmen, Eigentümer und Gemeinden in der Westschweiz.',
         description: 'Identifizieren Sie schnell Ihre Einsparpotenziale, verfügbaren Fördergelder und Prioritätsmaßnahmen zur dauerhaften Verbesserung Ihrer Anlagen und Gebäude.',
@@ -142,7 +142,7 @@ const heroSlidesDe: HeroSlide[] = [
     },
     {
         label: 'Immobilien',
-        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070',
+        img: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
         title: 'Partner für Immobilienverwaltungen',
         sub: 'Werten Sie Ihr Immobilienportfolio auf und antizipieren Sie gesetzliche Verpflichtungen mit unseren IDC-Audits und Renovierungsstrategien.',
         features: ['IDC-Berechnung', 'Portfolio-Audit', 'Fördergelder'],
@@ -151,7 +151,7 @@ const heroSlidesDe: HeroSlide[] = [
     },
     {
         label: 'Unternehmen',
-        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2070',
+        img: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
         title: 'Industrielle Energieeffizienz',
         sub: 'Senken Sie Betriebskosten und erfüllen Sie neue gesetzliche Anforderungen mit unseren Großverbraucher-Audits.',
         features: ['Großverbraucher-Audit', 'Prozessoptimierung', 'CO2-Abgabenbefreiung'],
@@ -160,7 +160,7 @@ const heroSlidesDe: HeroSlide[] = [
     },
     {
         label: 'Villen & Häuser',
-        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070',
+        img: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp',
         title: 'Energiewende einfach und rentabel',
         sub: 'Swiss Ecogestes begleitet Villen- und Hausbesitzer mit leistungsstarken Audit- und Renovierungslösungen in eine nachhaltige Unabhängigkeit.',
         features: ['GEAK Audits', 'Wärmepumpen', 'Photovoltaik'],
@@ -169,7 +169,7 @@ const heroSlidesDe: HeroSlide[] = [
     },
     {
         label: 'Gemeinden',
-        img: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?q=80&w=2070',
+        img: '/images/photos/photo-1527668752968-14dc70a27c95-1920.webp',
         title: 'Unterstützung für Gemeinden',
         sub: 'Swiss Ecogestes unterstützt Gemeinden und Industriedienste bei ihrer kommunalen Energiewende-Strategie.',
         features: ['Kommunale Audits', 'Bürgersensibilisierung', 'Geförderte Programme'],
@@ -214,7 +214,7 @@ const aboutContentFr: AboutContent = {
     ctaLink: '/a-propos',
     quote: "Grâce à Swiss Ecogestes, j'ai pu réduire mes charges et identifier des aides que je ne connaissais pas.",
     quoteAuthor: 'Marc D. — Propriétaire, Genève',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000',
+    image: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
 };
 
 const aboutContentEn: AboutContent = {
@@ -231,7 +231,7 @@ const aboutContentEn: AboutContent = {
     ctaLink: '/a-propos',
     quote: "Thanks to Swiss Ecogestes, I was able to reduce my costs and find subsidies I didn't even know existed.",
     quoteAuthor: 'Marc D. — Property owner, Geneva',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000',
+    image: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
 };
 
 const aboutContentDe: AboutContent = {
@@ -248,7 +248,7 @@ const aboutContentDe: AboutContent = {
     ctaLink: '/a-propos',
     quote: "Dank Swiss Ecogestes konnte ich meine Kosten senken und Fördermittel finden, von denen ich nichts wusste.",
     quoteAuthor: 'Marc D. — Eigentümer, Genf',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000',
+    image: '/images/photos/photo-1497366216548-37526070297c-1920.webp',
 };
 
 export const getAboutContent = (lang: string): AboutContent => {
@@ -401,24 +401,24 @@ export interface ClientType {
 }
 
 const clientTypesFr: ClientType[] = [
-    { id: 'regies',     title: 'Régies & Immeubles',    subtitle: 'Gestionnaires', description: "Valorisez votre parc et anticipez les obligations légales.",                                                              highlights: ["GED – Gestionnaire énergie délégué", "Écologement (subventionné)", "Audit chauffage (gratuit)", "Calcul IDC", "Assistance à maîtrise d’usage (AMU)", "Audit sur mesure"], link: '/services/gerance',    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800' },
-    { id: 'entreprises', title: 'Entreprises & PME',    subtitle: 'Professionnels', description: "Optimisez votre consommation et réduisez vos coûts d'exploitation avec nos audits (PEIK).",                           highlights: ["Visite conseil SIG (gratuite)", "Visite expertise SIG", "Audit chauffage (gratuit)", "Audit PEIK", "Calcul IDC", "Audit sur mesure"], link: '/services/entreprise', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800' },
-    { id: 'villas',     title: 'Propriétaires de Villas', subtitle: 'Particuliers', description: "Rénovez votre bien et profitez des subventions cantonales pour améliorer l'efficacité énergétique de votre maison.", highlights: ["Visite villa SIG", "Audit chaudière (gratuit)", "Audit CECB & CECB+", "Calcul IDC", "Autres audits sur mesure"], link: '/services/villa',      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' },
-    { id: 'communes',   title: 'Communes & GRD',        subtitle: 'Collectivités', description: "Accompagnez vos citoyens et atteignez vos objectifs climatiques avec nos programmes de transition énergétique.",       highlights: ["Audit général & plan d'action", "Mesures d'économie concrètes", "Bâtiments communaux", "Villas et maisons", "Entreprises locales"], link: '/services/communes',   image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800' },
+    { id: 'regies',     title: 'Régies & Immeubles',    subtitle: 'Gestionnaires', description: "Valorisez votre parc et anticipez les obligations légales.",                                                              highlights: ["GED – Gestionnaire énergie délégué", "Écologement (subventionné)", "Audit chauffage (gratuit)", "Calcul IDC", "Assistance à maîtrise d’usage (AMU)", "Audit sur mesure"], link: '/services/gerance',    image: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp' },
+    { id: 'entreprises', title: 'Entreprises & PME',    subtitle: 'Professionnels', description: "Optimisez votre consommation et réduisez vos coûts d'exploitation avec nos audits (PEIK).",                           highlights: ["Visite conseil SIG (gratuite)", "Visite expertise SIG", "Audit chauffage (gratuit)", "Audit PEIK", "Calcul IDC", "Audit sur mesure"], link: '/services/entreprise', image: '/images/photos/photo-1497366754035-f200968a6e72-1280.webp' },
+    { id: 'villas',     title: 'Propriétaires de Villas', subtitle: 'Particuliers', description: "Rénovez votre bien et profitez des subventions cantonales pour améliorer l'efficacité énergétique de votre maison.", highlights: ["Visite villa SIG", "Audit chaudière (gratuit)", "Audit CECB & CECB+", "Calcul IDC", "Autres audits sur mesure"], link: '/services/villa',      image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp' },
+    { id: 'communes',   title: 'Communes & GRD',        subtitle: 'Collectivités', description: "Accompagnez vos citoyens et atteignez vos objectifs climatiques avec nos programmes de transition énergétique.",       highlights: ["Audit général & plan d'action", "Mesures d'économie concrètes", "Bâtiments communaux", "Villas et maisons", "Entreprises locales"], link: '/services/communes',   image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp' },
 ];
 
 const clientTypesEn: ClientType[] = [
-    { id: 'regies',      title: 'Real Estate & Buildings', subtitle: 'Managers',       description: "Enhance your property portfolio and anticipate legal obligations.",                                                         highlights: ["DEM – Delegated energy manager", "Écologement (subsidised)", "Heating audit (free)", "IDC calculation", "Building use management assistance (AMU)", "Custom audit"], link: '/services/gerance',    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800' },
-    { id: 'entreprises', title: 'Businesses & SMEs',       subtitle: 'Professionals',  description: "Optimize your consumption and reduce operating costs with our audits (PEIK).",                                            highlights: ["SIG advisory visit (free)", "SIG expert visit", "Heating audit (free)", "PEIK audit", "IDC calculation", "Custom audit"], link: '/services/entreprise', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800' },
-    { id: 'villas',      title: 'Villa Owners',             subtitle: 'Individuals',    description: "Renovate your property and benefit from cantonal subsidies to improve your home's energy efficiency.",                   highlights: ["SIG villa visit", "Boiler audit (free)", "CECB & CECB+ audit", "IDC calculation", "Other custom audits"], link: '/services/villa',      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' },
-    { id: 'communes',    title: 'Municipalities & DSOs',    subtitle: 'Collectivities', description: "Support your citizens and achieve your climate goals with our energy transition programmes.",                            highlights: ["General audit & action plan", "Concrete saving measures", "Municipal buildings", "Villas and houses", "Local businesses"], link: '/services/communes',   image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800' },
+    { id: 'regies',      title: 'Real Estate & Buildings', subtitle: 'Managers',       description: "Enhance your property portfolio and anticipate legal obligations.",                                                         highlights: ["DEM – Delegated energy manager", "Écologement (subsidised)", "Heating audit (free)", "IDC calculation", "Building use management assistance (AMU)", "Custom audit"], link: '/services/gerance',    image: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp' },
+    { id: 'entreprises', title: 'Businesses & SMEs',       subtitle: 'Professionals',  description: "Optimize your consumption and reduce operating costs with our audits (PEIK).",                                            highlights: ["SIG advisory visit (free)", "SIG expert visit", "Heating audit (free)", "PEIK audit", "IDC calculation", "Custom audit"], link: '/services/entreprise', image: '/images/photos/photo-1497366754035-f200968a6e72-1280.webp' },
+    { id: 'villas',      title: 'Villa Owners',             subtitle: 'Individuals',    description: "Renovate your property and benefit from cantonal subsidies to improve your home's energy efficiency.",                   highlights: ["SIG villa visit", "Boiler audit (free)", "CECB & CECB+ audit", "IDC calculation", "Other custom audits"], link: '/services/villa',      image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp' },
+    { id: 'communes',    title: 'Municipalities & DSOs',    subtitle: 'Collectivities', description: "Support your citizens and achieve your climate goals with our energy transition programmes.",                            highlights: ["General audit & action plan", "Concrete saving measures", "Municipal buildings", "Villas and houses", "Local businesses"], link: '/services/communes',   image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp' },
 ];
 
 const clientTypesDe: ClientType[] = [
-    { id: 'regies',      title: 'Immobilien & Liegenschaften', subtitle: 'Verwalter',         description: "Werten Sie Ihr Immobilienportfolio auf und antizipieren Sie gesetzliche Anforderungen.",                          highlights: ["DEV – Delegierter Energieverwalter", "Écologement (subventioniert)", "Heizungsaudit (kostenlos)", "IDC-Berechnung", "Nutzungsbegleitung (AMU)", "Massgeschneidertes Audit"], link: '/services/gerance',    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800' },
-    { id: 'entreprises', title: 'Unternehmen & KMU',           subtitle: 'Profis',             description: "Optimieren Sie Ihren Verbrauch und senken Sie Betriebskosten mit unseren Audits (PEIK).",                         highlights: ["SIG-Beratungsbesuch (kostenlos)", "SIG-Expertenbesuch", "Heizungsaudit (kostenlos)", "PEIK-Audit", "IDC-Berechnung", "Massgeschneidertes Audit"], link: '/services/entreprise', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800' },
-    { id: 'villas',      title: 'Villenbesitzer',               subtitle: 'Privatpersonen',     description: "Renovieren Sie Ihre Immobilie und profitieren Sie von kantonalen Fördermitteln zur Verbesserung der Energieeffizienz.", highlights: ["SIG-Villenbesuch", "Heizkesselaudit (kostenlos)", "GEAK- & GEAK-Plus-Audit", "IDC-Berechnung", "Weitere massgeschneiderte Audits"], link: '/services/villa',  image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' },
-    { id: 'communes',    title: 'Gemeinden & VNB',              subtitle: 'Öffentlicher Sektor', description: "Unterstützen Sie Ihre Bürger und erreichen Sie Ihre Klimaziele mit unseren Energiewendeprogrammen.",             highlights: ["Gesamtaudit & Aktionsplan", "Konkrete Sparmassnahmen", "Gemeindegebäude", "Villen und Häuser", "Lokale Unternehmen"], link: '/services/communes',   image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800' },
+    { id: 'regies',      title: 'Immobilien & Liegenschaften', subtitle: 'Verwalter',         description: "Werten Sie Ihr Immobilienportfolio auf und antizipieren Sie gesetzliche Anforderungen.",                          highlights: ["DEV – Delegierter Energieverwalter", "Écologement (subventioniert)", "Heizungsaudit (kostenlos)", "IDC-Berechnung", "Nutzungsbegleitung (AMU)", "Massgeschneidertes Audit"], link: '/services/gerance',    image: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp' },
+    { id: 'entreprises', title: 'Unternehmen & KMU',           subtitle: 'Profis',             description: "Optimieren Sie Ihren Verbrauch und senken Sie Betriebskosten mit unseren Audits (PEIK).",                         highlights: ["SIG-Beratungsbesuch (kostenlos)", "SIG-Expertenbesuch", "Heizungsaudit (kostenlos)", "PEIK-Audit", "IDC-Berechnung", "Massgeschneidertes Audit"], link: '/services/entreprise', image: '/images/photos/photo-1497366754035-f200968a6e72-1280.webp' },
+    { id: 'villas',      title: 'Villenbesitzer',               subtitle: 'Privatpersonen',     description: "Renovieren Sie Ihre Immobilie und profitieren Sie von kantonalen Fördermitteln zur Verbesserung der Energieeffizienz.", highlights: ["SIG-Villenbesuch", "Heizkesselaudit (kostenlos)", "GEAK- & GEAK-Plus-Audit", "IDC-Berechnung", "Weitere massgeschneiderte Audits"], link: '/services/villa',  image: '/images/photos/photo-1600585154340-be6161a56a0c-1920.webp' },
+    { id: 'communes',    title: 'Gemeinden & VNB',              subtitle: 'Öffentlicher Sektor', description: "Unterstützen Sie Ihre Bürger und erreichen Sie Ihre Klimaziele mit unseren Energiewendeprogrammen.",             highlights: ["Gesamtaudit & Aktionsplan", "Konkrete Sparmassnahmen", "Gemeindegebäude", "Villen und Häuser", "Lokale Unternehmen"], link: '/services/communes',   image: '/images/photos/photo-1477959858617-67f85cf4f1df-1280.webp' },
 ];
 
 export const getClientTypes = (lang: string): ClientType[] => {

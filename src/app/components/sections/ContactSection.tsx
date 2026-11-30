@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { getContactPage, getSettings } from '../../../sanity/client';
 import { useSanityData } from '../../../sanity/useSanityContent';
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1974&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/images/photos/photo-1509391366360-2e959784a276-1280.webp";
 
 export type ContactPageData = {
     tag?: string;

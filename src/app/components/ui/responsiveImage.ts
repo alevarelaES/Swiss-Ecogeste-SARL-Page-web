@@ -1,8 +1,22 @@
 /**
- * Variantes de largeur pour les images des CDN qui redimensionnent à la volée
- * (Sanity et Unsplash, paramètre `w`). Les autres adresses sont laissées telles quelles.
+ * Variantes de largeur des images :
+ * - CDN Sanity : redimensionnées à la volée (paramètre `w`) ;
+ * - photos locales du contenu de repli, public/images/photos/<nom>-<largeur max>.webp, déclinées
+ *   en 480, 800, 1280 (et 1920 si c'est la largeur max) px ;
+ * - les autres adresses sont laissées telles quelles.
  */
-const RESIZING_HOSTS = ['cdn.sanity.io', 'images.unsplash.com'];
+const RESIZING_HOSTS = ['cdn.sanity.io'];
+const LOCAL_PHOTO = /^\/images\/photos\/(.+)-(\d+)\.webp$/;
+const LOCAL_PHOTO_WIDTHS = [480, 800, 1280, 1920] as const;
+
+/** Variante locale la plus petite couvrant `width` (ou la plus grande disponible). */
+function localPhoto(src: string, width: number): { url: string; width: number } | null {
+    const match = LOCAL_PHOTO.exec(src);
+    if (!match) return null;
+    const available = LOCAL_PHOTO_WIDTHS.filter((w) => w <= Number(match[2]));
+    const chosen = available.find((w) => w >= width) ?? available[available.length - 1];
+    return { url: `/images/photos/${match[1]}-${chosen}.webp`, width: chosen };
+}
 
 function parseResizable(src: string): URL | null {
     try {
@@ -14,6 +28,8 @@ function parseResizable(src: string): URL | null {
 }
 
 export function withWidth(src: string, width: number): string {
+    const local = localPhoto(src, width);
+    if (local) return local.url;
     const url = parseResizable(src);
     if (!url) return src;
     url.searchParams.set('w', String(width));
@@ -23,6 +39,10 @@ export function withWidth(src: string, width: number): string {
 
 /** `srcset` prêt à l'emploi, ou `undefined` si l'image ne peut pas être redimensionnée. */
 export function srcSetFor(src: string, widths: readonly number[]): string | undefined {
+    if (src && LOCAL_PHOTO.test(src)) {
+        const variants = new Map(widths.map((w) => localPhoto(src, w)!).map((v) => [v.url, v.width]));
+        return [...variants].map(([url, w]) => `${url} ${w}w`).join(', ');
+    }
     if (!src || !parseResizable(src)) return undefined;
     return widths.map((w) => `${withWidth(src, w)} ${w}w`).join(', ');
 }

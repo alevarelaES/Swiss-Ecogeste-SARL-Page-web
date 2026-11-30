@@ -21,7 +21,7 @@ export const articlesFr: Article[] = [
         date: "24 Jan 2026",
         publishedAt: "2026-01-24",
         readTime: "5 min",
-        imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
         slug: "reduire-facture-electricite",
         content: `
             <p>La réduction de la facture d'électricité est une préoccupation majeure pour de nombreux foyers suisses. Avec l'augmentation des coûts de l'énergie, adopter des gestes simples et investir dans des solutions durables peut faire une différence significative.</p>
@@ -47,7 +47,7 @@ export const articlesFr: Article[] = [
         date: "15 Jan 2026",
         publishedAt: "2026-01-15",
         readTime: "8 min",
-        imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp",
         slug: "subventions-2026-guide",
         content: `
             <p>En 2026, la Suisse continue de soutenir massivement la transition énergétique à travers divers programmes de subventions. Voici ce que vous devez savoir pour en bénéficier.</p>
@@ -70,7 +70,7 @@ export const articlesFr: Article[] = [
         date: "10 Jan 2026",
         publishedAt: "2026-01-10",
         readTime: "6 min",
-        imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp",
         slug: "comparatif-pac-gaz",
         content: `
             <p>Au moment de remplacer son système de chauffage, le choix entre une pompe à chaleur (PAC) et une chaudière à gaz est fréquent. Analysons les deux options.</p>
@@ -99,7 +99,7 @@ export const articlesEn: Article[] = [
         date: "24 Jan 2026",
         publishedAt: "2026-01-24",
         readTime: "5 min",
-        imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
         slug: "reduce-electricity-bill",
         content: `
             <p>Reducing the electricity bill is a major concern for many Swiss households. With rising energy costs, adopting simple habits and investing in sustainable solutions can make a significant difference.</p>
@@ -125,7 +125,7 @@ export const articlesEn: Article[] = [
         date: "15 Jan 2026",
         publishedAt: "2026-01-15",
         readTime: "8 min",
-        imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp",
         slug: "subventions-2026-guide",
         content: `
             <p>In 2026, Switzerland continues to massively support the energy transition through various subsidy programs. Here is what you need to know to benefit from them.</p>
@@ -148,7 +148,7 @@ export const articlesEn: Article[] = [
         date: "10 Jan 2026",
         publishedAt: "2026-01-10",
         readTime: "6 min",
-        imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp",
         slug: "comparison-hp-gas",
         content: `
             <p>When replacing a heating system, the choice between a heat pump (HP) and a gas boiler is common. Let's analyze both options.</p>
@@ -177,7 +177,7 @@ export const articlesDe: Article[] = [
         date: "24 Jan 2026",
         publishedAt: "2026-01-24",
         readTime: "5 min",
-        imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1497366216548-37526070297c-1920.webp",
         slug: "stromrechnung-senken",
         content: `
             <p>Die Senkung der Stromrechnung ist ein großes Anliegen für viele Schweizer Haushalte. Mit steigenden Energiekosten können einfache Gewohnheiten und Investitionen in nachhaltige Lösungen einen erheblichen Unterschied machen.</p>
@@ -203,7 +203,7 @@ export const articlesDe: Article[] = [
         date: "15 Jan 2026",
         publishedAt: "2026-01-15",
         readTime: "8 min",
-        imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp",
         slug: "foerdergelder-2026-leitfaden",
         content: `
             <p>Im Jahr 2026 unterstützt die Schweiz die Energiewende weiterhin massiv durch verschiedene Förderprogramme. Hier ist, was Sie wissen müssen, um davon zu profitieren.</p>
@@ -226,7 +226,7 @@ export const articlesDe: Article[] = [
         date: "10 Jan 2026",
         publishedAt: "2026-01-10",
         readTime: "6 min",
-        imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
+        imageUrl: "/images/photos/photo-1581091226825-a6a2a5aee158-1280.webp",
         slug: "vergleich-wp-gas",
         content: `
             <p>Beim Austausch des Heizsystems stellt sich oft die Frage zwischen einer Wärmepumpe (WP) und einer Gasheizung. Lassen Sie uns beide Optionen analysieren.</p>

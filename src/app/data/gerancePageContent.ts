@@ -34,12 +34,12 @@ const gerancePageContentFr: GerancePageContent = {
     description: 'Nous aidons les régies et propriétaires à structurer leur stratégie énergétique : audits, calcul IDC, priorisation des travaux, conformité réglementaire et valorisation du parc immobilier sur le long terme.',
     buttonText: 'Contacter notre pôle Régie',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070',
+    heroImage: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
     services: [
         {
             title: 'GED - Gestionnaire Énergie Délégué',
             description: 'Analyse globale du portefeuille immobilier. Identification des objets prioritaires pour la rénovation et mise en place d\'actions concrètes.',
-            image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800',
+            image: '/images/photos/photo-1560518883-ce09059eeffa-1280.webp',
             features: [
                 'COE (contrat d\'optimisation énergétique)',
                 'Audit circulateurs',
@@ -52,7 +52,7 @@ const gerancePageContentFr: GerancePageContent = {
         {
             title: 'Écologement (gratuit)*',
             description: 'Réduisez les consommations de votre immeuble, sans travaux lourds. Nos visites permettent d\'identifier des économies concrètes et immédiates.',
-            image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=800',
+            image: '/images/photos/photo-1545324418-cc1a3fa10c00-1280.webp',
             features: [
                 'Réduction des consommations d\'électricité, de chauffage et d\'eau',
                 'Sensibilisation des habitants',
@@ -66,7 +66,7 @@ const gerancePageContentFr: GerancePageContent = {
         {
             title: 'Audit Chauffage (gratuit)*',
             description: 'Votre installation a plus de 10 ans ? On analyse, conseille, et identifie les aides disponibles, sans frais.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Diagnostic complet',
                 'Recommandations renouvelables',
@@ -78,7 +78,7 @@ const gerancePageContentFr: GerancePageContent = {
         {
             title: 'Calcul IDC',
             description: 'Pilotez la performance énergétique de votre bâtiment en toute conformité. Nous réalisons le calcul IDC afin de vous donner une vision claire de vos consommations.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Calcul précis et certifié',
                 'Respect des obligations légales',
@@ -88,7 +88,7 @@ const gerancePageContentFr: GerancePageContent = {
         {
             title: 'Assistance à maîtrise d’usage (AMU)',
             description: 'Facilitez vos projets de rénovation et maximisez leur impact. Nous intégrons les usagers au cœur du projet pour garantir le bon usage et la performance des bâtiments.',
-            image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800',
+            image: '/images/photos/photo-1521791136064-7986c2920216-1280.webp',
             features: [
                 'Accompagnement avant, pendant et après travaux',
                 'Implication des occupants pour éviter les blocages',
@@ -99,7 +99,7 @@ const gerancePageContentFr: GerancePageContent = {
         {
             title: 'Audit sur Mesure',
             description: 'Chaque bâtiment est unique. Votre audit aussi.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Adapté à vos contraintes & objectifs',
                 'Recommandations actionnables',
@@ -121,12 +121,12 @@ const gerancePageContentEn: GerancePageContent = {
     description: 'We help agencies and owners to structure their energy strategy: audits, IDC calculation, work prioritization, regulatory compliance and long-term property portfolio enhancement.',
     buttonText: 'Contact our Agency Division',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070',
+    heroImage: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
     services: [
         {
             title: 'DEM - Delegated Energy Manager',
             description: 'Global analysis of the real estate portfolio. Identification of priority objects for renovation and implementation of concrete actions.',
-            image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800',
+            image: '/images/photos/photo-1560518883-ce09059eeffa-1280.webp',
             features: [
                 'EOC (energy optimization contract)',
                 'Circulator audit',
@@ -139,7 +139,7 @@ const gerancePageContentEn: GerancePageContent = {
         {
             title: 'Ecohousing (free)*',
             description: 'Reduce your building\'s consumption without major works. Our visits identify concrete and immediate savings.',
-            image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=800',
+            image: '/images/photos/photo-1545324418-cc1a3fa10c00-1280.webp',
             features: [
                 'Reduction of electricity, heating and water consumption',
                 'Resident awareness',
@@ -153,7 +153,7 @@ const gerancePageContentEn: GerancePageContent = {
         {
             title: 'Heating Audit (free)*',
             description: 'Is your installation more than 10 years old? We analyze, advise, and identify available aids, at no cost.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Complete diagnosis',
                 'Renewable energy recommendations',
@@ -165,7 +165,7 @@ const gerancePageContentEn: GerancePageContent = {
         {
             title: 'IDC Calculation',
             description: 'Manage your building\'s energy performance in full compliance. We perform the IDC calculation to give you a clear view of your consumption.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Precise and certified calculation',
                 'Compliance with legal obligations',
@@ -175,7 +175,7 @@ const gerancePageContentEn: GerancePageContent = {
         {
             title: 'Building use management assistance (AMU)',
             description: 'Facilitate your renovation projects and maximize their impact. We integrate users at the heart of the project to ensure proper use and building performance.',
-            image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800',
+            image: '/images/photos/photo-1521791136064-7986c2920216-1280.webp',
             features: [
                 'Support before, during and after works',
                 'Occupant involvement to avoid blockages',
@@ -186,7 +186,7 @@ const gerancePageContentEn: GerancePageContent = {
         {
             title: 'Custom Audit',
             description: 'Every building is unique. So is your audit.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Adapted to your constraints & goals',
                 'Actionable recommendations',
@@ -208,12 +208,12 @@ const gerancePageContentDe: GerancePageContent = {
     description: 'Wir helfen Verwaltungen und Eigentümern, ihre Energiestrategie zu strukturieren: Audits, IDC-Berechnung, Arbeitspriorisierung, Rechtskonformität und langfristige Aufwertung des Immobilienbestands.',
     buttonText: 'Unsere Verwaltungsabteilung kontaktieren',
     buttonLink: '/contact',
-    heroImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070',
+    heroImage: '/images/photos/photo-1486406146926-c627a92ad1ab-1920.webp',
     services: [
         {
             title: 'GED - Delegierter Energiemanager',
             description: 'Globale Analyse des Immobilienportfolios. Identifizierung prioritärer Objekte für die Renovierung und Umsetzung konkreter Maßnahmen.',
-            image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800',
+            image: '/images/photos/photo-1560518883-ce09059eeffa-1280.webp',
             features: [
                 'EOV (Energieoptimierungsvertrag)',
                 'Umwälzpumpen-Audit',
@@ -226,7 +226,7 @@ const gerancePageContentDe: GerancePageContent = {
         {
             title: 'Ökologement (kostenlos)*',
             description: 'Reduzieren Sie den Verbrauch Ihres Gebäudes ohne große Arbeiten. Unsere Besuche identifizieren konkrete und sofortige Einsparungen.',
-            image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=800',
+            image: '/images/photos/photo-1545324418-cc1a3fa10c00-1280.webp',
             features: [
                 'Reduzierung von Strom-, Heizungs- und Wasserverbrauch',
                 'Sensibilisierung der Bewohner',
@@ -240,7 +240,7 @@ const gerancePageContentDe: GerancePageContent = {
         {
             title: 'Heizungsaudit (kostenlos)*',
             description: 'Ist Ihre Anlage über 10 Jahre alt? Wir analysieren, beraten und identifizieren verfügbare Fördermittel, kostenlos.',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+            image: '/images/photos/photo-1558618666-fcd25c85cd64-1280.webp',
             features: [
                 'Vollständige Diagnose',
                 'Empfehlungen für erneuerbare Energien',
@@ -252,7 +252,7 @@ const gerancePageContentDe: GerancePageContent = {
         {
             title: 'IDC-Berechnung',
             description: 'Steuern Sie die Energieeffizienz Ihres Gebäudes vollständig konform. Wir führen die IDC-Berechnung durch, um Ihnen einen klaren Überblick über Ihren Verbrauch zu geben.',
-            image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800',
+            image: '/images/photos/photo-1554224155-8d04cb21cd6c-1280.webp',
             features: [
                 'Präzise und zertifizierte Berechnung',
                 'Einhaltung gesetzlicher Verpflichtungen',
@@ -262,7 +262,7 @@ const gerancePageContentDe: GerancePageContent = {
         {
             title: 'Nutzungsbegleitung (AMU)',
             description: 'Erleichtern Sie Ihre Renovierungsprojekte und maximieren Sie deren Wirkung. Wir integrieren die Nutzer in das Projekt, um die ordnungsgemäße Nutzung und Leistung der Gebäude sicherzustellen.',
-            image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800',
+            image: '/images/photos/photo-1521791136064-7986c2920216-1280.webp',
             features: [
                 'Begleitung vor, während und nach den Arbeiten',
                 'Einbeziehung der Bewohner zur Vermeidung von Blockaden',
@@ -273,7 +273,7 @@ const gerancePageContentDe: GerancePageContent = {
         {
             title: 'Maßgeschneidertes Audit',
             description: 'Jedes Gebäude ist einzigartig. Ihr Audit auch.',
-            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800',
+            image: '/images/photos/photo-1454165804606-c3d57bc86b40-1280.webp',
             features: [
                 'Angepasst an Ihre Einschränkungen & Ziele',
                 'Umsetzbare Empfehlungen',

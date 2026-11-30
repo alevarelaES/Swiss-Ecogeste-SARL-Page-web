@@ -38,13 +38,13 @@ export const DEFAULT_OG_IMAGE = { url: '/og/swiss-ecogestes.png', width: 1200, h
 const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
 
 /**
- * Image de partage au format 1200 × 630 : les images Sanity et Unsplash sont recadrées par leur CDN ;
+ * Image de partage au format 1200 × 630 : les images Sanity sont recadrées par leur CDN ;
  * les autres sont reprises telles quelles, sans dimensions déclarées.
  */
 export function shareImage(url: string | undefined): { url: string; width?: number; height?: number } {
     if (!url) return { ...DEFAULT_OG_IMAGE, url: absolute(DEFAULT_OG_IMAGE.url) };
     const { width, height } = DEFAULT_OG_IMAGE;
-    if (/^https:\/\/(cdn\.sanity\.io|images\.unsplash\.com)\//.test(url)) {
+    if (/^https:\/\/cdn\.sanity\.io\//.test(url)) {
         return { url: `${url.split('?')[0]}?w=${width}&h=${height}&fit=crop&q=80&fm=jpg`, width, height };
     }
     return { url: absolute(url) };
