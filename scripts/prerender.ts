@@ -74,7 +74,7 @@ function loadResources() {
     );
 }
 
-// JSON sûr à placer dans une balise <script>
+// JSON sûr à placer dans une balise <script> (bloc de données, non exécuté : la CSP peut interdire les scripts en ligne)
 const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 function injectIntoTemplate(template: string, appHtml: string, helmet: HelmetServerState, sanityData: Record<string, unknown>): string {
@@ -91,7 +91,7 @@ function injectIntoTemplate(template: string, appHtml: string, helmet: HelmetSer
         .replace('</head>', `    ${head}\n</head>`)
         .replace(
             '<div id="root"></div>',
-            `<div id="root">${appHtml}</div>\n    <script>window.__SANITY_DATA__=${scriptJson(sanityData)}</script>`
+            `<div id="root">${appHtml}</div>\n    <script type="application/json" id="sanity-data">${scriptJson(sanityData)}</script>`
         );
 }
 
