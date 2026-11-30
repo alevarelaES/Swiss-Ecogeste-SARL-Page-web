@@ -56,7 +56,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                         main?.focus();
                         main?.scrollIntoView();
                     }}
-                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-skip-link) focus:bg-white focus:text-[var(--primary)] focus:font-bold focus:px-5 focus:py-3 focus:rounded-lg focus:shadow-lg"
                 >
                     {t('a11y.skip_to_content')}
                 </a>

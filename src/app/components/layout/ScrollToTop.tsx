@@ -29,7 +29,7 @@ const ScrollToTop = () => {
                 <button
                     type="button"
                     onClick={scrollToTop}
-                    className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-[var(--primary)]/90 hover:bg-[var(--primary)] text-white rounded-lg shadow-lg shadow-[var(--primary)]/25 flex items-center justify-center backdrop-blur-sm transition hover:scale-110 active:scale-95"
+                    className="fixed bottom-6 right-6 z-(--z-floating) w-12 h-12 bg-[var(--primary)]/90 hover:bg-[var(--primary)] text-white rounded-lg shadow-lg shadow-[var(--primary)]/25 flex items-center justify-center backdrop-blur-sm transition hover:scale-110 active:scale-95"
                     aria-label={t('a11y.scroll_to_top')}
                 >
                     <ArrowUp size={20} aria-hidden="true" />

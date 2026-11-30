@@ -82,6 +82,33 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/*
+ * Plan d'empilement unique des éléments posés au-dessus de la page (du plus bas au plus haut).
+ * Les z-index locaux (z-10, z-30…) ne servent qu'à l'intérieur d'un composant.
+ */
+:root {
+  --z-sticky: 30; /* barre de filtres collante des Actualités */
+  --z-floating: 40; /* bouton « Haut de page » */
+  --z-cookie: 45; /* bandeau cookies : sous la navigation, donc sous le menu mobile ouvert */
+  --z-header: 50; /* navigation fixe, avec son menu mobile, sa recherche et ses listes */
+  --z-modal: 60; /* fenêtres modales des services */
+  --z-skip-link: 100; /* lien « Aller au contenu », au focus */
+  /* Hauteur de la navigation fixe une fois la page défilée : les ancres s'arrêtent dessous */
+  --nav-height: 80px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 88px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-height: 104px;
+  }
+}
+
 /* Mobile : 16 px au minimum pour le texte courant et les champs (sous 16 px, iOS zoome sur le champ actif) */
 @media (max-width: 767px) {
   :root {
@@ -153,6 +180,7 @@
 
   html {
     font-size: var(--font-size);
+    scroll-padding-top: var(--nav-height);
   }
 
   /* Double anneau (blanc puis vert) : visible sur fond clair comme sur les photos sombres */
@@ -238,4 +266,9 @@
 /* Voir le script en ligne de index.html : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
 .cookie-choice-made [data-cookie-banner] {
   display: none;
+}
+
+/* Menu mobile ouvert : le bandeau cookies, dessous, ne doit ni se voir ni recevoir le focus */
+html:has(#menu-mobile) [data-cookie-banner] {
+  visibility: hidden;
 }
