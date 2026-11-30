@@ -27,6 +27,22 @@ export function srcSetFor(src: string, widths: readonly number[]): string | unde
     return widths.map((w) => `${withWidth(src, w)} ${w}w`).join(', ');
 }
 
+/**
+ * `srcset` d'un recadrage centré au rapport largeur/hauteur `ratio` (paramètres `h` et `fit=crop`).
+ * Affiché en `object-cover`, il rend la même zone que l'image entière tant que l'écran est plus étroit que `ratio`.
+ */
+export function croppedSrcSetFor(src: string, widths: readonly number[], ratio: number): string | undefined {
+    if (!src || !parseResizable(src)) return undefined;
+    return widths
+        .map((w) => {
+            const url = new URL(withWidth(src, w));
+            url.searchParams.set('h', String(Math.round(w / ratio)));
+            url.searchParams.set('fit', 'crop');
+            return `${url.toString()} ${w}w`;
+        })
+        .join(', ');
+}
+
 /** Largeurs usuelles : photo pleine largeur et vignette de carte. */
 export const FULL_WIDTHS = [640, 960, 1280, 1920] as const;
 export const CARD_WIDTHS = [400, 600, 800] as const;
