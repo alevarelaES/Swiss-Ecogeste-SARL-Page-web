@@ -235,7 +235,7 @@
   --info-text: hsl(210, 92%, 38%);
 }
 
-/* Voir public/cookie-choice.js : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
+/* Voir public/consent-init.js : évite que la bannière cookies apparaisse un instant chez qui a déjà choisi */
 .cookie-choice-made [data-cookie-banner] {
   display: none;
 }
