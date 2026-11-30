@@ -112,13 +112,13 @@ const Navbar = () => {
                             height={240}
                             className="h-14 md:h-16 lg:h-20 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300"
                         />
-                        <span className={`text-lg md:text-xl font-bold tracking-tight ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
+                        <span className={`text-lg md:text-xl font-bold tracking-tight whitespace-nowrap ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
                             {t('common.swissecogestes')}
                         </span>
                     </Link>
 
                     {/* Desktop Menu - Now lg:flex for better tablet support */}
-                    <div className={`hidden lg:flex items-center gap-8 font-medium ${isScrolled || !isHome ? 'text-gray-700' : 'text-white/90 drop-shadow-md'}`}>
+                    <div className={`hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap font-medium ${isScrolled || !isHome ? 'text-gray-700' : 'text-white/90 drop-shadow-md'}`}>
                         <NavLink to={getLocalizedPath('/')} onDark={onDark}>
                             {t('nav.home')}
                         </NavLink>

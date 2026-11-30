@@ -1,8 +1,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-size: 15.5px;
-  /* Base size for laptops and smaller screens */
+  /* 16 px à toutes les largeurs : texte courant lisible, champs sans zoom sur iOS, text-sm à 14 px */
+  --font-size: 16px;
   --background: #fdfdfd;
   --foreground: #0f1f1a;
   /* Darker green-black for text */
@@ -110,20 +110,6 @@
 @media (min-width: 1024px) {
   :root {
     --nav-height: 6.5rem; /* logo h-20 */
-  }
-}
-
-/* Mobile : 16 px au minimum pour le texte courant et les champs (sous 16 px, iOS zoome sur le champ actif) */
-@media (max-width: 767px) {
-  :root {
-    --font-size: 16px;
-  }
-}
-
-/* Large desktop screens (1920px and above) - Increase base font size for better readability */
-@media (min-width: 1920px) {
-  :root {
-    --font-size: 16px;
   }
 }
 
