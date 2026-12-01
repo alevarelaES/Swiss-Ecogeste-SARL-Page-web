@@ -125,6 +125,11 @@ RewriteRule ^ - [L]
 RewriteCond %{HTTP_HOST} ^www\\.${productionHostRegex}$ [NC]
 RewriteRule ^(.*)$ https://${productionHost}/$1 [R=301,L]
 
+# Autre domaine de l'entreprise (swissecogestes.com, avec ou sans www) → domaine principal
+RewriteCond %{HTTP_HOST} ^(www\\.)?swissecogestes\\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\\.well-known/
+RewriteRule ^(.*)$ https://${productionHost}/$1 [R=301,L]
+
 # Ancienne adresse de test (nouveau.) → domaine nu, pour qu'une seule adresse soit indexée.
 # .well-known reste servi pour le renouvellement du certificat.
 RewriteCond %{HTTP_HOST} ^nouveau\\.${productionHostRegex}$ [NC]
