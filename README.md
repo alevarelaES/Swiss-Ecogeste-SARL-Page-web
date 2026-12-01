@@ -97,6 +97,12 @@ limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infoman
 | `SMTP_PORT`  | optionnel, défaut `465`                             |
 | `CONTACT_TO` | optionnel, destinataire (défaut : `SMTP_USER`)      |
 
+En production, après la notification à `info@`, le visiteur reçoit un accusé de réception dans la
+langue du site (fr, en, de ; textes dans `ACK_TEXTS` de `infomaniak/contact.php`). Il ne reprend que
+son nom, aucun autre texte saisi. Si la notification échoue, rien n'est envoyé au visiteur ; si seul
+l'accusé échoue, la demande est quand même confirmée et le journal PHP indique
+`[contact] accusé non envoyé`. La version Vercel n'envoie pas d'accusé.
+
 ## Sécurité
 
 Les en-têtes et la CSP sont dans `vercel.json` (repris dans `dist-infomaniak/.htaccess` pour Apache). `script-src 'self'` : aucun script en ligne n'est permis.
