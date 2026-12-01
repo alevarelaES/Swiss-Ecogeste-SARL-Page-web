@@ -10,7 +10,7 @@ process.env.NODE_ENV = 'production';
  *
  *   dist/fr.html, dist/fr/contact.html, dist/en/services/villa.html, ...
  *
- * Vercel sert ces fichiers sans l'extension grâce à "cleanUrls" (vercel.json).
+ * Vercel ("cleanUrls" de vercel.json) et Apache (dist/.htaccess) les servent sans l'extension.
  */
 
 import fs from 'node:fs';

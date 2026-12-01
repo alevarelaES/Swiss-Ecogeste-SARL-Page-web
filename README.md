@@ -8,7 +8,9 @@ Site vitrine de Swiss Ecogestes Sàrl (efficacité énergétique, Suisse romande
 - `react-router-dom` : URLs préfixées par la langue (`/fr`, `/en`, `/de`)
 - i18next : textes dans `public/locales/{fr,en,de}/common.json`
 - Sanity (CMS, projet `btjdqrld`) : Studio dans `studio/`, requêtes dans `src/sanity/client.ts`
-- Hébergement Vercel, fonction serverless `api/contact.ts` pour le formulaire de contact
+- Production : Hébergement Web Infomaniak (Apache + PHP), formulaire `api/contact.php`, déployé par
+  `.github/workflows/deploy-infomaniak.yml` (voir `docs/MISE-EN-LIGNE.md`)
+- Aperçus des pull requests : Vercel, formulaire `api/contact.ts` (fonction serverless)
 
 ## Commandes
 
@@ -49,15 +51,16 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
   donc qu'après le déploiement suivant (d'où le webhook de republication ci-dessous).
 - `vercel.json` contient aussi les redirections 301 de l'ancien site WordPress (`/home-2`, flux,
   sitemaps Yoast, `wp-admin`…) et des chemins sans préfixe de langue vers `/fr/…`.
+- `vercel.json` est l'unique source des redirections et en-têtes : `scripts/build-infomaniak.ts`
+  en tire `dist/.htaccess` à chaque build pour Apache. Ne jamais modifier ce `.htaccess` à la main.
 
 ## Sanity
 
 - Projet `btjdqrld`, jeu de données **`dev`** : c'est celui du site en ligne et du Studio.
 - **Republication automatique** : comme le HTML est généré au build, une modification publiée
-  dans le Studio doit relancer un déploiement Vercel.
-  1. Vercel → Settings → Git → Deploy Hooks : créer un hook sur la branche de production, copier l'URL.
-  2. sanity.io/manage → projet → API → Webhooks : nouveau webhook, URL = celle du hook Vercel,
-     dataset `dev`, déclencheurs Create / Update / Delete, méthode POST.
+  dans le Studio doit relancer un déploiement : un webhook Sanity appelle l'API GitHub
+  (`repository_dispatch` de type `sanity-publish`), qui lance le workflow de déploiement Infomaniak.
+  Réglages pas à pas : `docs/MISE-EN-LIGNE.md`, section « Hébergement Infomaniak ».
 - **CORS** : sanity.io/manage → API → CORS origins doit contenir chaque domaine du site
   (`https://swissecogestes.ch`, `https://www.swissecogestes.ch`, le domaine Vercel).
 - Après une modification des schémas (`studio/schemaTypes`), redéployer le Studio :
@@ -79,8 +82,10 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 
 ## Formulaire de contact
 
-Le formulaire envoie les demandes à `/api/contact`, qui les transmet par email via le SMTP Infomaniak.
-Variables à définir dans Vercel (Settings → Environment Variables) :
+Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `api/contact.php`
+les transmet avec `mail()` de PHP, sans mot de passe ; les deux versions ont le même contrat (champs,
+limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infomaniak, avec ces variables
+(Settings → Environment Variables) :
 
 | Variable     | Valeur                                              |
 |--------------|-----------------------------------------------------|
@@ -92,7 +97,7 @@ Variables à définir dans Vercel (Settings → Environment Variables) :
 
 ## Sécurité
 
-Les en-têtes et la CSP sont dans `vercel.json`. `script-src 'self'` : aucun script en ligne n'est permis.
+Les en-têtes et la CSP sont dans `vercel.json` (repris dans `dist/.htaccess` pour Apache). `script-src 'self'` : aucun script en ligne n'est permis.
 Google Analytics n'est pas configuré (`VITE_GA_MEASUREMENT_ID` absent) : pour l'activer, ajouter aussi
 `https://www.googletagmanager.com` (script, img, connect) et `https://www.google-analytics.com` (img, connect)
 à la CSP, et citer Google dans la politique de confidentialité.
