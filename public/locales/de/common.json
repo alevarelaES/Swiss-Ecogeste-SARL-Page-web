@@ -180,25 +180,25 @@
   "legal": {
     "mentions": {
       "seo_title": "Impressum und Herausgeber der Website",
-      "seo_desc": "Impressum der Website von Swiss Ecogestes: Herausgeber, verantwortlicher Redakteur, Hosting, geistiges Eigentum, Haftungsausschluss und Urheberschaft.",
+      "seo_desc": "Impressum der Website von Swiss Ecogestes: Herausgeber, Verantwortlicher der Website, Hosting, geistiges Eigentum, Haftungsausschluss und Urheberschaft.",
       "title": "Impressum",
       "last_updated": "Zuletzt aktualisiert",
       "sections": {
         "editor": {
           "title": "Herausgeber",
           "content": [
-            "Swiss Ecogestes SARL",
-            "Adresse: [Vollständige Adresse — noch auszufüllen]",
-            "Telefon: [Nummer — noch auszufüllen]",
+            "Swiss Ecogestes Sàrl",
+            "Adresse: Route de Chavannes 207, 1007 Lausanne, Schweiz",
+            "Telefon: 078 628 77 38",
             "E-Mail: info@swissecogestes.ch",
-            "IDE: [IDE-Nummer — noch auszufüllen]",
-            "Rechtsform: Gesellschaft mit beschränkter Haftung (GmbH), im Handelsregister eingetragen"
+            "UID: CHE-300.544.721",
+            "Rechtsform: Gesellschaft mit beschränkter Haftung (Sàrl), eingetragen im Handelsregister des Kantons Waadt"
           ]
         },
         "director": {
-          "title": "Verantwortlicher Herausgeber",
+          "title": "Verantwortlich für die Website",
           "content": [
-            "Mohammad SALMAN, Direktor"
+            "Alexandre Varela Tavares"
           ]
         },
         "hosting": {
