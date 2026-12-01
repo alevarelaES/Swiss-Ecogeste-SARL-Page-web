@@ -1,12 +1,21 @@
 # Mise en ligne de swissecogestes.ch
 
-Étapes à faire dans l'ordre. Elles demandent les accès au compte Vercel, à Infomaniak et à Sanity :
-aucune ne se fait depuis le code. Ne jamais toucher aux enregistrements MX, SPF (TXT `v=spf1`),
-DKIM ni DMARC chez Infomaniak : ils font fonctionner les e-mails.
+Le site est en production chez Infomaniak sur `https://swissecogestes.ch` depuis le 1er décembre 2026.
+Vercel ne sert plus qu'aux aperçus des pull requests. Ne jamais toucher aux enregistrements MX,
+SPF (TXT `v=spf1`), DKIM ni DMARC chez Infomaniak : ils font fonctionner les e-mails. Ne pas supprimer
+non plus le TXT `google-site-verification=…` : il valide la propriété dans Search Console.
 
-Le site de production est hébergé chez Infomaniak (section « Hébergement Infomaniak » ci-dessous).
-Vercel reste utilisé pour les aperçus des pull requests : les sections 1 et 2 ne concernent que le
-cas où la production resterait chez Vercel.
+## État après la mise en ligne
+
+| Élément | État |
+|---|---|
+| `swissecogestes.ch` | nouveau site (site Infomaniak « nouveau.swissecogestes.ch », domaine principal `swissecogestes.ch`) |
+| `www.` et `nouveau.swissecogestes.ch` | alias du même site, redirigés en 301 par le `.htaccess` généré |
+| `swissecogestes.com` et `www.` | hébergement Starter séparé : `.htaccess` (301) et `index.html` (redirection de secours) déposés à la main vers `https://swissecogestes.ch` |
+| Ancien WordPress | conservé sur `ancien.swissecogestes.ch`, à supprimer après quelques semaines |
+| Formulaire | SMTP `info@` (fichier `contact-config.php` à la racine du site, hors dépôt), notification HTML et accusé de réception au visiteur |
+| Search Console et Bing | propriété Domaine validée, sitemap envoyé |
+| Variable GitHub `INFOMANIAK_SITE_URL` | `https://swissecogestes.ch` |
 
 ## Hébergement Infomaniak
 
@@ -149,7 +158,7 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 4. L'ancien webhook vers Vercel (deploy hook) : le supprimer si Vercel ne sert plus que les aperçus,
    le garder si la production y reste.
 
-### 7. Bascule de swissecogestes.ch
+### 7. Bascule de swissecogestes.ch (faite le 1.12.2026)
 
 1. Manager → Hébergement Web → le nouveau site → **Domaines** : lier `swissecogestes.ch` et
    `www.swissecogestes.ch` au nouveau site (en les retirant de l'ancien site WordPress, qui garde son
@@ -157,7 +166,7 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 2. Ne toucher ni aux enregistrements MX, ni au SPF, ni à DKIM/DMARC, ni à la boîte mail.
 3. Dans GitHub, passer la variable `INFOMANIAK_SITE_URL` à `https://swissecogestes.ch`.
 
-### 8. Après la bascule
+### 8. Après la bascule (fait, sauf le point 5)
 
 1. `curl -sI https://swissecogestes.ch/fr` ne doit **pas** contenir `X-Robots-Tag` ;
    `curl -sI https://www.swissecogestes.ch/fr` doit rediriger (301) vers `https://swissecogestes.ch/fr`.
@@ -167,48 +176,10 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 4. Search Console : voir la section 3 (« Google et Bing »).
 5. Garder l'ancien WordPress quelques semaines, puis supprimer son site dans le Manager.
 
-## 1. Formulaire de contact
+## 1. Google et Bing
 
-1. Vercel → projet → Settings → Environment Variables, environnement **Production** (et Preview pour
-   tester) :
-
-   | Variable     | Valeur                                                        |
-   |--------------|---------------------------------------------------------------|
-   | `SMTP_USER`  | adresse complète de la boîte d'envoi, ex. `info@swissecogestes.ch` |
-   | `SMTP_PASS`  | mot de passe de cette boîte (ou mot de passe d'application)    |
-   | `CONTACT_TO` | facultatif : destinataire des demandes (défaut : `SMTP_USER`)   |
-
-   `SMTP_HOST` (`mail.infomaniak.com`) et `SMTP_PORT` (`465`) ont déjà les bonnes valeurs par défaut.
-2. Redéployer (Deployments → dernier déploiement → Redeploy) : les variables ne s'appliquent qu'aux
-   nouveaux déploiements.
-3. Envoyer un message de test depuis la page Contact et vérifier sa réception.
-4. Limitation des envois, recommandée : Vercel → Firewall → règle personnalisée sur le chemin
-   `/api/contact`, méthode `POST`, limite de débit d'environ 5 requêtes par 10 minutes et par IP.
-   Le compteur interne de `api/contact.ts` reste en place, mais il ne vaut que par instance.
-
-## 2. Bascule du domaine
-
-1. Vercel → projet → Settings → Domains : ajouter `swissecogestes.ch`, puis `www.swissecogestes.ch`
-   avec une redirection vers `swissecogestes.ch` (le site déclare l'adresse sans `www` comme
-   officielle).
-2. Vercel affiche alors les enregistrements DNS à créer (en général un enregistrement `A` pour
-   `swissecogestes.ch` et un `CNAME` pour `www`). Recopier exactement les valeurs affichées par Vercel.
-3. Infomaniak → Domaines → swissecogestes.ch → Zone DNS :
-   - remplacer l'enregistrement `A` de `@` (qui pointe vers l'hébergement WordPress) par la valeur
-     Vercel ; supprimer un éventuel `AAAA` de `@` ;
-   - remplacer l'enregistrement de `www` par le `CNAME` Vercel ;
-   - ne rien toucher d'autre (MX, TXT, autodiscover…).
-4. Attendre que Vercel affiche « Valid Configuration » pour les deux domaines (quelques minutes à
-   quelques heures) ; le certificat HTTPS est créé automatiquement.
-5. Sanity → manage → projet btjdqrld → API → CORS origins : ajouter `https://swissecogestes.ch` et
-   `https://www.swissecogestes.ch` (sans « Allow credentials »).
-6. Vérifier : `https://swissecogestes.ch/fr` affiche le nouveau site, `https://www.swissecogestes.ch`
-   redirige vers lui, les anciennes adresses WordPress (`/home-2`, `/contact`…) redirigent vers les
-   nouvelles pages, et `curl -sI https://swissecogestes.ch/fr` ne contient **pas** `X-Robots-Tag`
-   (l'en-tête `noindex` est réservé aux adresses `*.vercel.app`).
-7. Garder l'hébergement WordPress d'Infomaniak quelques semaines (sauvegarde), puis le résilier.
-
-## 3. Google et Bing
+Faits : points 1, 2 et 4. La fiche Google Business Profile (point 5) est créée par le client, en
+entreprise de services de proximité (adresse non affichée).
 
 1. [Search Console](https://search.google.com/search-console) : ajouter une propriété **Domaine**
    `swissecogestes.ch`, validée par un enregistrement DNS TXT chez Infomaniak (à ajouter, sans
@@ -222,7 +193,7 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
    après l'indexation. Ils dépendent de recherches sur la marque, d'un menu stable et de titres
    distincts, ce que le site fournit déjà.
 
-## 4. Contenu Sanity en attente
+## 2. Contenu Sanity
 
 Depuis la racine du projet, avec un jeton Sanity « Editor » dans `.env` (`SANITY_WRITE_TOKEN=…`,
 jamais dans un fichier du dépôt) :
@@ -237,12 +208,13 @@ npx tsx scripts/fix-seo-articles.ts
 npx tsx scripts/fix-seo-articles.ts --apply
 ```
 
-Chaque script affiche d'abord un aperçu ; la version `--apply` écrit dans Sanity, et le webhook
+Les deux scripts SEO et `scripts/fix-legal-mentions.ts` ont été appliqués le 1.12.2026. Chaque script affiche d'abord un aperçu ; la version `--apply` écrit dans Sanity, et le webhook
 relance le déploiement.
 
-## 5. Informations à demander au client
+## 3. Informations du client
 
-- Numéro IDE (CHE-…) pour les mentions légales.
+- IDE CHE-300.544.721 (registre du commerce vaudois) : repris dans les mentions légales par
+  `scripts/fix-legal-mentions.ts` (déjà appliqué).
 - Hébergement : le site et les e-mails sont chez Infomaniak (Suisse) ; la politique de
   confidentialité doit citer Infomaniak et Sanity (contenu) avec leurs pays.
 - Ces textes se modifient dans le Studio (pages légales).
