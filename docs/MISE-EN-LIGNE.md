@@ -10,10 +10,14 @@ cas où la production resterait chez Vercel.
 
 ## Hébergement Infomaniak
 
-Le site est entièrement statique : `npm run build` produit `dist/`, servi tel quel par Apache. Le
-build y ajoute `dist/.htaccess` (généré depuis `vercel.json` : redirections, en-têtes de sécurité,
-cache, adresses sans `.html`, HTTPS, `www` → domaine nu, `noindex` hors production) et
-`dist/api/contact.php` (le formulaire, envoyé avec la fonction `mail()` de PHP, sans mot de passe).
+Le site est entièrement statique : `npm run build` produit `dist/` (servi par Vercel), puis
+`dist-infomaniak/`, la version envoyée chez Infomaniak. Celle-ci range les pages sous `pages/`
+(`pages/fr.html`, `pages/fr/actualites.html`…) : le frontal d'Infomaniak ajoute une barre finale à
+toute adresse qui correspond à un dossier, ce qui ferait boucler `/fr` si `fr.html` côtoyait un dossier
+`fr/`. Elle contient aussi `.htaccess` (généré depuis `vercel.json` : redirections, en-têtes de
+sécurité, cache, adresses sans `.html` servies depuis `pages/`, HTTPS, `www` → domaine nu, `noindex`
+hors production) et `api/contact.php` (le formulaire, envoyé avec la fonction `mail()` de PHP, sans
+mot de passe).
 Le workflow GitHub `Déploiement Infomaniak` compile le site et l'envoie par FTPS à chaque push sur
 `main`, à chaque publication dans Sanity, ou à la demande. Tant que ses secrets ne sont pas
 renseignés, il se termine en vert sans rien envoyer.
@@ -63,7 +67,7 @@ GitHub → dépôt → Settings → Environments → **New environment** `produc
 | Variable | `INFOMANIAK_SITE_URL`      | `https://nouveau.swissecogestes.ch` (plus tard : `https://swissecogestes.ch`) |
 
 Le mot de passe n'apparaît jamais dans les journaux du workflow. Le déploiement efface du dossier
-du site tout fichier absent de `dist/` (sauf `.contact-rate-limit`, `.well-known` et `.user.ini`) :
+du site tout fichier absent de `dist-infomaniak/` (sauf `.contact-rate-limit`, `.well-known` et `.user.ini`) :
 ne rien y déposer à la main. Il refuse de partir si le build est incomplet, pour ne jamais vider le site.
 
 ### 4. Premier déploiement et tests
