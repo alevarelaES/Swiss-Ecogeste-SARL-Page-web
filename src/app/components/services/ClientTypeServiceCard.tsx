@@ -5,7 +5,7 @@ import ServiceModal from '../ui/ServiceModal'
 import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import type { ServiceItem } from '../../hooks/useServicePageContent'
 import { SmartLink, resolveServiceLink } from '../ui/SmartLink'
-import { ExternalLink } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { CARD_WIDTHS, srcSetFor, withWidth } from '../ui/responsiveImage'
 
 export interface ClientTypeServiceCardProps {
@@ -22,11 +22,11 @@ const ClientTypeServiceCard = ({ service, t, priority = false }: ClientTypeServi
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-xl transition-shadow overflow-hidden group h-full flex flex-col">
+      <div className="bg-white rounded-lg border border-gray-200 hover:border-[var(--primary)]/40 transition-colors overflow-hidden group h-full flex flex-col">
         {/* Raccourci souris : le bouton « En savoir plus » ouvre le même détail au clavier */}
         <div
           aria-hidden="true"
-          className="h-40 sm:h-48 overflow-hidden relative cursor-pointer"
+          className="h-32 sm:h-48 overflow-hidden relative cursor-pointer"
           onClick={() => setIsModalOpen(true)}
         >
           {service.image && (
@@ -46,25 +46,25 @@ const ClientTypeServiceCard = ({ service, t, priority = false }: ClientTypeServi
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent" />
         </div>
 
-        <div className="p-5 sm:p-8 flex-grow flex flex-col">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h2>
+        <div className="p-5 sm:p-6 flex-grow flex flex-col">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{service.title}</h2>
           <div className="text-gray-800 leading-relaxed line-clamp-3 mb-4">{service.description}</div>
 
-          <div className="mt-auto flex gap-2">
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
             <Button
               onClick={() => setIsModalOpen(true)}
-              className="flex-1 bg-[var(--primary)] hover:bg-[#1a4d3e] text-white shadow-md transition hover:-translate-y-0.5 text-sm px-2 h-auto min-h-11 py-2 whitespace-normal text-center"
+              className="bg-[var(--primary)] hover:bg-[#164d2f] text-white transition-colors text-sm px-5 h-auto min-h-11 py-2 whitespace-normal text-center"
             >
               {t('buttons.learn_more') || 'En savoir plus'}
             </Button>
 
-            <Button
-              asChild
-              variant="outline"
-              className="flex-1 border-[var(--primary)] text-[var(--primary)] hover:bg-gray-50 transition text-sm px-2 h-auto min-h-11 py-2 whitespace-normal text-center"
+            <Link
+              to={getLocalizedPath('/contact')}
+              className="group/contact inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-[var(--primary)] underline decoration-[var(--primary)]/30 underline-offset-4 hover:decoration-[var(--primary)]"
             >
-              <Link to={getLocalizedPath('/contact')}>{t('buttons.contact_us') || 'Contact'}</Link>
-            </Button>
+              {t('buttons.contact_us') || 'Contact'}
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover/contact:translate-x-0.5" />
+            </Link>
           </div>
 
           {(note || link) && (

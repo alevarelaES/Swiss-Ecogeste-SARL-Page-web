@@ -30,14 +30,14 @@ const CTABanner = ({
     const displayNote = note !== undefined ? note : t('cta_banner.note');
 
     return (
-        <section aria-labelledby={titleId} className="bg-[#1b5e39] py-16 md:py-20">
+        <section aria-labelledby={titleId} className="bg-[#1b5e39] py-12 md:py-16">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                     <div className="text-center md:text-left">
-                        <h2 id={titleId} className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
+                        <h2 id={titleId} className="text-2xl md:text-3xl font-extrabold text-white mb-2">
                             {displayTitle}
                         </h2>
-                        <p className="text-white/70 text-base md:text-lg">
+                        <p className="text-white/85 text-base md:text-lg">
                             {displaySubtitle}
                         </p>
                         {displayNote && (
@@ -46,7 +46,7 @@ const CTABanner = ({
                     </div>
                     <Button
                         asChild
-                        className="bg-white hover:bg-gray-100 text-[#1b5e39] font-bold px-8 h-14 rounded-xl transition hover:scale-105 active:scale-95 shadow-lg text-base"
+                        className="bg-white hover:bg-gray-100 text-[#1b5e39] font-bold px-8 h-12 rounded-md transition-colors text-base"
                     >
                         <Link to={getLocalizedPath(buttonLink)}>{displayButtonText}</Link>
                     </Button>
