@@ -68,7 +68,7 @@ const ArticlesSection = () => {
     );
 
     return (
-        <section id="articles" className="py-8 md:py-10 lg:py-12 bg-white">
+        <section id="articles" className="py-8 md:py-10 lg:py-12 bg-[#FBF6EA]">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="flex justify-between items-end mb-8">
                     <div className="max-w-2xl">
@@ -93,7 +93,7 @@ const ArticlesSection = () => {
                             <Link
                                 to={getLocalizedPath(`/actualites/${article.slug}`)}
                                 state={{ from: getLocalizedPath('/#articles') }}
-                                className="bg-white rounded-none overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-500 group flex flex-col h-full border border-gray-100"
+                                className="bg-white rounded-none overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-500 group flex flex-col h-full border border-gray-200"
                             >
                                 <div className="relative h-56 overflow-hidden rounded-none">
                                     {article.imageUrl && (

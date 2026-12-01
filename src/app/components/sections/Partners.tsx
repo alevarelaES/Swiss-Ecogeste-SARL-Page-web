@@ -3,7 +3,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { useTranslation } from 'react-i18next';
 import { usePartners, type Partner } from '../../hooks/usePartners';
-import { PauseButton } from '../ui/PauseButton';
 import { useCarouselPause } from '../ui/useCarouselPause';
 
 // Les copies servent seulement à la boucle visuelle : masquées aux lecteurs d'écran et hors tabulation
@@ -70,12 +69,16 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
             AutoScroll({
                 playOnInit: false,
                 stopOnInteraction: false,
+                // Sans bouton pause : le défilement s'arrête au survol et au focus clavier, et ne démarre
+                // pas si l'utilisateur a demandé à réduire les animations (voir useCarouselPause).
+                stopOnMouseEnter: true,
+                stopOnFocusIn: true,
                 speed: 1,
                 startDelay: 0
             })
         ]
     );
-    const { paused, toggle } = useCarouselPause(emblaApi, 'autoScroll');
+    useCarouselPause(emblaApi, 'autoScroll');
 
 
     return (
@@ -112,14 +115,6 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
                         ))}
                     </div>
                 </div>
-            </div>
-
-            <div className="max-w-7xl mx-auto px-6 mt-4 flex justify-end relative z-10">
-                <PauseButton
-                    paused={paused}
-                    onToggle={toggle}
-                    className="bg-white text-[#1b5e39] border border-gray-200 shadow-sm hover:bg-gray-50"
-                />
             </div>
         </section>
     );
