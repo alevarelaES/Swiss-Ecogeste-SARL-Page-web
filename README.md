@@ -8,7 +8,7 @@ Site vitrine de Swiss Ecogestes Sàrl (efficacité énergétique, Suisse romande
 - `react-router-dom` : URLs préfixées par la langue (`/fr`, `/en`, `/de`)
 - i18next : textes dans `public/locales/{fr,en,de}/common.json`
 - Sanity (CMS, projet `btjdqrld`) : Studio dans `studio/`, requêtes dans `src/sanity/client.ts`
-- Production : Hébergement Web Infomaniak (Apache + PHP), formulaire `api/contact.php`, déployé par
+- Production : Hébergement Web Infomaniak (Apache + PHP), formulaire `infomaniak/contact.php` (servi à `/api/contact`), déployé par
   `.github/workflows/deploy-infomaniak.yml` (voir `docs/MISE-EN-LIGNE.md`)
 - Aperçus des pull requests : Vercel, formulaire `api/contact.ts` (fonction serverless)
 
@@ -82,7 +82,7 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 
 ## Formulaire de contact
 
-Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `api/contact.php`
+Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `infomaniak/contact.php` (copié dans `dist/api/`)
 les transmet avec `mail()` de PHP, sans mot de passe ; les deux versions ont le même contrat (champs,
 limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infomaniak, avec ces variables
 (Settings → Environment Variables) :
