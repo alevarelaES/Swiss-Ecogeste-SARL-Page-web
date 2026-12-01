@@ -180,31 +180,31 @@
   "legal": {
     "mentions": {
       "seo_title": "Mentions légales et éditeur du site",
-      "seo_desc": "Mentions légales du site Swiss Ecogestes : éditeur, directeur de la publication, hébergement, propriété intellectuelle, limitation de responsabilité et crédits.",
+      "seo_desc": "Mentions légales du site Swiss Ecogestes : éditeur, responsable du site, hébergement, propriété intellectuelle, limitation de responsabilité et crédits.",
       "title": "Mentions Légales",
       "last_updated": "Dernière mise à jour",
       "sections": {
         "editor": {
           "title": "Éditeur du site",
           "content": [
-            "Swiss Ecogestes SARL",
-            "Adresse : [Adresse complète — à compléter]",
-            "Téléphone : [Numéro — à compléter]",
+            "Swiss Ecogestes Sàrl",
+            "Adresse : Route de Chavannes 207, 1007 Lausanne, Suisse",
+            "Téléphone : 078 628 77 38",
             "Email : info@swissecogestes.ch",
-            "IDE : [Numéro IDE — à compléter]",
-            "Forme juridique : Société à responsabilité limitée (SÀRL), inscrite au Registre du Commerce"
+            "IDE : CHE-300.544.721",
+            "Forme juridique : société à responsabilité limitée (Sàrl), inscrite au registre du commerce du canton de Vaud"
           ]
         },
         "director": {
-          "title": "Directeur de la publication",
+          "title": "Responsable du site",
           "content": [
-            "Mohammad SALMAN, Directeur"
+            "Alexandre Varela Tavares"
           ]
         },
         "hosting": {
           "title": "Hébergement",
           "content": [
-            "Ce site sera hébergé par Infomaniak Network SA",
+            "Ce site est hébergé par Infomaniak Network SA",
             "Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse",
             "Site web : infomaniak.com"
           ]
