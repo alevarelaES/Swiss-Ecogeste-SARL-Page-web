@@ -29,7 +29,6 @@ const Home = () => {
             <SEO
                 title={t('home_seo.title')}
                 description={t('home_seo.description')}
-                ogImage={heroSlides[0]?.img}
                 jsonLd={[organizationJsonLd(t('home_seo.description')), websiteJsonLd(lang)]}
             />
             <div className="bg-white">
