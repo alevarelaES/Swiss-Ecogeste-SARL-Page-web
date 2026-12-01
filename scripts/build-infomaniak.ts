@@ -103,6 +103,9 @@ const productionHostRegex = escapeRegex(productionHost);
 const htaccess = `# Fichier généré par scripts/build-infomaniak.ts à partir de vercel.json : ne pas modifier à la main.
 
 ErrorDocument 404 /404.html
+<Files "contact-config.php">
+    Require all denied
+</Files>
 DirectorySlash Off
 AddDefaultCharset utf-8
 AddCharset utf-8 .css .js .json .xml .txt
@@ -130,6 +133,8 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # Fichiers cachés (manifeste Vite, .htaccess…) : introuvables, sauf .well-known
 RewriteRule (^|/)\\.(?!well-known/) - [R=404,L]
+# Identifiants SMTP du formulaire : jamais servis
+RewriteRule ^contact-config\\.php$ - [R=404,L]
 
 # Les pages ne s'atteignent que par leur adresse propre (/fr, pas /pages/fr.html)
 RewriteRule ^pages(/|$) - [R=404,L]
