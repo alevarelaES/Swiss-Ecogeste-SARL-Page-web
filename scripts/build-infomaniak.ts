@@ -3,7 +3,8 @@
  *
  *   - écrit dist/.htaccess à partir de vercel.json (redirections, en-têtes) : vercel.json reste
  *     l'unique source, Vercel et Apache servent donc le site de la même façon ;
- *   - copie api/contact.php dans dist/api/, servi à l'adresse /api/contact.
+ *   - copie infomaniak/contact.php dans dist/api/, servi à l'adresse /api/contact
+ *     (source hors de api/ : Vercel y prend chaque fichier pour une fonction et refuse le PHP).
  *
  * Seules les formes de chemins utilisées dans vercel.json sont prises en charge ; toute autre
  * forme fait échouer le build plutôt que de produire une règle fausse.
@@ -160,5 +161,5 @@ ${nonProductionHeaders.map(({ key, value }) => `    Header always set ${key} ${q
 
 fs.writeFileSync(path.join(dist, '.htaccess'), htaccess);
 fs.mkdirSync(path.join(dist, 'api'), { recursive: true });
-fs.copyFileSync(path.join(root, 'api', 'contact.php'), path.join(dist, 'api', 'contact.php'));
+fs.copyFileSync(path.join(root, 'infomaniak', 'contact.php'), path.join(dist, 'api', 'contact.php'));
 console.log(`✓ dist/.htaccess (${config.redirects?.length ?? 0} redirections) et dist/api/contact.php`);
