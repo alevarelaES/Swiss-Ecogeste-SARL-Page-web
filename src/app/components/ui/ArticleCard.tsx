@@ -15,12 +15,12 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
     return (
         <Link
             to={getLocalizedPath(`/actualites/${article.slug}`)}
-            className="group flex flex-col h-full bg-white border border-gray-100 shadow-md hover:shadow-2xl transition duration-500 overflow-hidden rounded-none hover:-translate-y-1"
+            className="group flex flex-col h-full bg-white border border-gray-200 hover:border-[var(--primary)]/40 transition-colors overflow-hidden rounded-none"
         >
             {/* Image Section */}
-            <div className="relative h-56 overflow-hidden bg-gray-100 rounded-none">
+            <div className="relative h-44 overflow-hidden bg-gray-100 rounded-none">
                 <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                     style={{ backgroundImage: `url(${article.imageUrl})` }}
                 />
 
@@ -33,7 +33,7 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
             </div>
 
             {/* Content Section */}
-            <div className="p-6 flex flex-col flex-grow">
+            <div className="p-5 md:p-6 flex flex-col flex-grow">
                 {/* Meta Row */}
                 <div className="flex items-center gap-4 mb-4">
                     <div className="flex items-center gap-1.5 text-sm font-bold text-gray-800 uppercase tracking-wider">
@@ -57,7 +57,7 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
                 </p>
 
                 {/* Read More Section */}
-                <div className="mt-auto flex items-center justify-between text-sm font-black uppercase tracking-[0.2em] text-[var(--primary)]">
+                <div className="mt-auto flex items-center justify-between text-sm font-bold uppercase tracking-widest text-[var(--primary)]">
                     <span>{t('blog.read_more', 'Lire la suite')}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>

@@ -241,7 +241,7 @@ const ArticleDetailPage = () => {
             />
 
             {/* HEADER AVEC TOUCHE DE COULEUR SUBTILE */}
-            <header className="pt-32 pb-12 lg:pb-16 bg-gray-100 border-b border-gray-200 shadow-sm">
+            <header className="pt-24 md:pt-32 pb-10 lg:pb-14 bg-gray-100 border-b border-gray-200">
                 <div className="max-w-7xl mx-auto px-6">
                     {/* Navigation Row: Back Button + Breadcrumb (l'un sous l'autre sur mobile) */}
                     <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 mb-8">
@@ -277,7 +277,7 @@ const ArticleDetailPage = () => {
                                 <div className="inline-flex items-center gap-2 bg-green-50 text-[var(--primary)] px-3 py-1 rounded-none text-sm font-black uppercase tracking-widest mb-6 border border-green-100/50">
                                     <Sparkles size={12} /> {article.category}
                                 </div>
-                                <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-8 tracking-tight">
+                                <h1 className="text-[1.75rem] md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.12] mb-6 tracking-tight">
                                     {article.title}
                                 </h1>
                                 <div className="flex items-center gap-3 mb-8 lg:mb-0">

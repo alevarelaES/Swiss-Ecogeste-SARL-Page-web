@@ -74,9 +74,9 @@ const ConseilsPage = () => {
             />
 
             {/* COMPACT HEADER SECTION */}
-            <div className="pt-32 pb-12 px-6 bg-white border-b border-gray-100">
+            <div className="pt-24 md:pt-32 pb-8 md:pb-10 px-6 bg-white border-b border-gray-100">
                 <div className="max-w-7xl mx-auto text-center md:text-left">
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-4 font-sans uppercase">
+                    <h1 className="text-[2rem] md:text-5xl font-extrabold tracking-tight text-gray-900 mb-3">
                         {content.title}
                     </h1>
                     <p className="text-lg md:text-xl text-gray-700 max-w-2xl font-medium leading-relaxed">
