@@ -9,6 +9,10 @@ updates:
     groups:
       mineures-et-correctifs:
         update-types: [minor, patch]
+    # Versions majeures : traitées une par une, dans une PR dédiée et testée (guide qualité)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /studio
@@ -19,6 +23,10 @@ updates:
     groups:
       studio-mineures-et-correctifs:
         update-types: [minor, patch]
+    # Versions majeures : traitées une par une, dans une PR dédiée et testée (guide qualité)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
