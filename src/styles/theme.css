@@ -95,14 +95,16 @@
   --z-skip-link: 100; /* lien « Aller au contenu », au focus */
   /* Place occupée par le bandeau cookies tant qu'il est affiché (règle plus bas) */
   --cookie-banner-reserve: 0px;
-  /* Hauteur minimale du Hero : l'écran, moins le bandeau cookies (il s'allonge si son contenu ne tient pas) */
-  --hero-height: calc(100svh - var(--cookie-banner-reserve));
+  /* Hauteur minimale du Hero, moins le bandeau cookies (il s'allonge si son contenu ne tient pas).
+     Sur téléphone, 85 % de l'écran : le début de la section suivante montre qu'il y a une suite */
+  --hero-height: calc(85svh - var(--cookie-banner-reserve));
   /* Hauteur de la navigation fixe une fois la page défilée : les ancres s'arrêtent dessous */
   --nav-height: 5rem; /* py-3 + logo h-14 */
 }
 
 @media (min-width: 768px) {
   :root {
+    --hero-height: calc(100svh - var(--cookie-banner-reserve));
     --nav-height: 5.5rem; /* logo h-16 */
   }
 }
@@ -111,6 +113,12 @@
   :root {
     --nav-height: 6.5rem; /* logo h-20 */
   }
+}
+
+/* Polices : voir fonts.css. font-display sert aux titres (h1 à h3 par défaut, plus quelques chiffres) */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -200,6 +208,8 @@
   h2,
   h3 {
     overflow-wrap: break-word;
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   :lang(de) :is(h1, h2, h3) {
@@ -309,4 +319,70 @@ html:not(.cookie-choice-made):has([data-cookie-banner]) {
 /* Menu mobile ouvert : le bandeau cookies, dessous, ne doit ni se voir ni recevoir le focus */
 html:has(#menu-mobile) [data-cookie-banner] {
   visibility: hidden;
+}
+
+/*
+ * Rangée de cartes (solutions, articles de l'accueil).
+ * Par défaut, une grille qui s'enroule : tout est visible, à la souris comme au clavier.
+ * Seulement sur un petit écran tactile (doigt, moins de 768 px), elle devient une rangée qui
+ * défile au doigt, la carte suivante dépassant pour montrer qu'il y a une suite. Une fenêtre
+ * d'ordinateur étroite (ou agrandie par la mise à l'échelle de Windows) garde la grille.
+ * Le nombre de colonnes se règle dans le composant (md:grid-cols-2…).
+ * .rangee-cartes__masquee-intermediaire : carte cachée entre 640 et 1023 px, où la grille
+ * n'a que deux colonnes (évite une carte seule sur sa ligne).
+ */
+@layer components {
+  .rangee-cartes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .rangee-cartes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rangee-cartes__masquee-intermediaire {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .rangee-cartes {
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rangee-cartes__masquee-intermediaire {
+      display: block;
+    }
+  }
+
+  @media (pointer: coarse) and (max-width: 767px) {
+    .rangee-cartes {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.5rem;
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      scrollbar-width: none;
+    }
+
+    .rangee-cartes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rangee-cartes > * {
+      flex: 0 0 82%;
+      max-width: 20rem;
+      scroll-snap-align: start;
+    }
+
+    .rangee-cartes__masquee-intermediaire {
+      display: block;
+    }
+  }
 }

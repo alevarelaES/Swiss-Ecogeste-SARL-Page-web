@@ -11,8 +11,6 @@ import {
     type CarouselApi,
 } from "../ui/carousel";
 import { useTranslation } from 'react-i18next';
-import { PauseButton } from '../ui/PauseButton';
-import { useCarouselPause } from '../ui/useCarouselPause';
 import { FULL_WIDTHS, croppedSrcSetFor, srcSetFor, withWidth } from '../ui/responsiveImage';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { getHeroSlides as getHardcodedHeroSlides } from '../../data/homePageContent';
@@ -54,7 +52,6 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
     const { getLocalizedPath } = useLocalizedPath();
     const [api, setApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
-    const { paused, toggle } = useCarouselPause(api, 'autoplay');
     // Les photos des diapos suivantes attendent la fin du chargement de la page
     const [loadAllSlides, setLoadAllSlides] = useState(false);
 
@@ -109,7 +106,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
             )}
             <Carousel
                 opts={{ loop: true }}
-                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false, playOnInit: false })]}
+                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false })]}
                 setApi={setApi}
                 aria-label={t('a11y.hero_carousel')}
                 className="w-full h-full select-none"
@@ -147,19 +144,19 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                                 <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/65 to-transparent" />
                             </div>
 
-                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-32 pb-8 md:pb-28 select-none">
+                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-32 pb-14 md:pb-16 lg:pb-28 select-none">
                                 <div className="max-w-2xl text-left select-none">
                                     <SlideHeading
                                         first={index === 0}
                                         style={rise(0.1, 30)}
-                                        className="hero-rise text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-[1.05] tracking-tight drop-shadow-lg"
+                                        className="hero-rise text-[clamp(2rem,1.25rem+2.6vw,3.25rem)] font-extrabold text-white mb-4 md:mb-5 leading-[1.08] tracking-tight drop-shadow-lg"
                                     >
                                         {slide.title}
                                     </SlideHeading>
 
                                     <p
                                         style={rise(0.2)}
-                                        className="hero-rise text-base sm:text-lg md:text-xl text-white/95 mb-5 leading-relaxed drop-shadow-md"
+                                        className="hero-rise text-base md:text-lg text-white/95 mb-5 leading-relaxed drop-shadow-md max-w-xl"
                                     >
                                         {slide.sub}
                                     </p>
@@ -175,7 +172,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
 
                                     <div
                                         style={rise(0.35, 0)}
-                                        className="hero-rise hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 border-l-2 border-[var(--primary)] pl-4"
+                                        className="hero-rise hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 mb-7 border-l-2 border-[var(--primary)] pl-4"
                                     >
                                         {slide.featuresLabel && (
                                             <span className="w-full text-white/80 text-sm italic mb-1">{slide.featuresLabel}</span>
@@ -190,21 +187,22 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
 
                                     <div
                                         style={rise(0.45)}
-                                        className="hero-rise flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4"
+                                        className="hero-rise flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-6"
                                     >
-                                        <Button asChild className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-[var(--primary)] hover:bg-[#1a4d3e] text-white rounded-lg transition hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
+                                        <Button asChild className="group h-12 px-7 text-base font-bold bg-[var(--primary)] hover:bg-[#164d2f] text-white rounded-md transition-colors shadow-lg w-full sm:w-auto">
                                             <Link to={getLocalizedPath(slide.buttonLink)}>
                                                 {slide.buttonText}
-                                                <ArrowRight className="ml-2 w-5 h-5" />
+                                                <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                                             </Link>
                                         </Button>
                                         {slide.secondButtonText && slide.secondButtonLink && (
-                                            <Button asChild variant="outline" className="h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-bold bg-white/10 hover:bg-white/20 text-white border-white/30 rounded-lg backdrop-blur-md transition hover:scale-105 active:scale-95 shadow-lg w-full sm:w-auto">
-                                                <Link to={getLocalizedPath(slide.secondButtonLink)}>
-                                                    {slide.secondButtonText}
-                                                    <ArrowRight className="ml-2 w-4 h-4" />
-                                                </Link>
-                                            </Button>
+                                            <Link
+                                                to={getLocalizedPath(slide.secondButtonLink)}
+                                                className="group inline-flex items-center justify-center sm:justify-start gap-2 min-h-11 px-2 sm:px-0 text-base font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                                            >
+                                                {slide.secondButtonText}
+                                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                            </Link>
                                         )}
                                     </div>
                                 </div>
@@ -214,14 +212,35 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                 </CarouselContent>
             </Carousel>
 
-            <PauseButton
-                paused={paused}
-                onToggle={toggle}
-                className="absolute z-30 right-4 bottom-4 md:bottom-[4.5rem] bg-black/40 text-white backdrop-blur-md hover:bg-black/60"
-            />
+            {/* Sous 1024 px, la barre des solutions est masquée : des points permettent de voir et choisir chaque diapo */}
+            {heroSlides.length > 1 && (
+                <div className="lg:hidden absolute bottom-1 inset-x-0 z-30 flex justify-center">
+                    {heroSlides.map((slide, idx) => {
+                        const isActive = currentSlide === idx;
+                        const position = t('a11y.slide', { current: idx + 1, total: heroSlides.length });
+                        return (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={() => goToSlide(idx)}
+                                aria-label={slide.label ? `${slide.label}, ${position}` : position}
+                                aria-current={isActive ? 'true' : undefined}
+                                className="group flex items-center justify-center w-11 h-11 rounded-full"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`block h-2.5 rounded-full transition-[width,background-color] duration-200 ${
+                                        isActive ? 'w-6 bg-white' : 'w-2.5 bg-white/50 group-hover:bg-white/80'
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
 
-            {/* Sector navigation bar — tablet+ only */}
-            <div className="hidden md:block absolute bottom-0 left-0 right-0 z-30 bg-black/50 backdrop-blur-md border-t border-white/10">
+            {/* Barre des solutions, dès 1024 px : en dessous, les libellés longs ne tiennent pas sur une ligne */}
+            <div className="hidden lg:block absolute bottom-0 left-0 right-0 z-30 bg-black/50 backdrop-blur-md border-t border-white/10">
                 <div className="max-w-7xl mx-auto flex">
                     {heroSlides.map((slide, idx) => {
                         const isActive = currentSlide === idx;

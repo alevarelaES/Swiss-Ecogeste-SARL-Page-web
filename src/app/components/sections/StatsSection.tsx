@@ -75,18 +75,16 @@ const StatsSection = () => {
                 <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute top-0 left-0 w-full h-[300px] text-white/20 fill-current transform -scale-y-100">
                     <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
                 </svg>
-                <div className="absolute -right-20 -bottom-40 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
-                <div className="absolute -left-20 top-20 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl"></div>
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-20 gap-6 md:gap-8 border-b border-white/20 pb-6 md:pb-8">
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-8 md:mb-10 gap-6 md:gap-8 border-b border-white/20 pb-6">
                     <div className="max-w-2xl text-center md:text-left">
                         <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
                             <span className="h-px w-10 bg-amber-400"></span>
                             <span className="text-amber-400 font-bold tracking-widest uppercase text-sm">{statsContent.label}</span>
                         </div>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-black text-white leading-tight">
+                        <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight">
                             {statsContent.title}
                         </h2>
                     </div>
@@ -95,7 +93,7 @@ const StatsSection = () => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-8 lg:gap-0">
                     {stats.map((stat, index) => {
                         const IconComponent = stat.icon;
                         return (
@@ -103,18 +101,18 @@ const StatsSection = () => {
                             key={stat.id}
                             className={`flex flex-col justify-start items-center lg:items-start text-center lg:text-left lg:px-8 h-full ${index !== stats.length - 1 ? 'lg:border-r border-white/10' : ''}`}
                         >
-                            <div className="mb-4 lg:mb-6">
-                                <IconComponent size={32} aria-hidden="true" className="text-amber-400 opacity-90" strokeWidth={1.5} />
+                            <div className="mb-3 lg:mb-4">
+                                <IconComponent size={28} aria-hidden="true" className="text-amber-400 opacity-90" strokeWidth={1.5} />
                             </div>
                             <div>
-                                <div className="text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-2 tracking-tight break-words w-full">
+                                <div className="font-display text-2xl lg:text-3xl font-extrabold text-white mb-1 tracking-tight break-words w-full">
                                     {stat.value ? (
                                         <Counter value={stat.value} prefix={stat.prefix || ""} suffix={stat.suffix || ""} />
                                     ) : (
                                         <span>{stat.text}</span>
                                     )}
                                 </div>
-                                <p className="text-white/90 font-medium text-sm lg:text-base uppercase tracking-wider leading-normal">
+                                <p className="text-white/90 font-medium text-sm uppercase tracking-wider leading-snug">
                                     {stat.label}
                                 </p>
                             </div>

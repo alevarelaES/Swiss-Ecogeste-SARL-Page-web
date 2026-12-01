@@ -46,12 +46,12 @@ const ProcessSection = () => {
     );
 
     return (
-        <section id="process" className="py-20 md:py-28 bg-white">
+        <section id="process" className="py-12 md:py-16 bg-white">
             <div className="max-w-6xl mx-auto px-6">
                 {/* Header */}
-                <div className="flex flex-col items-center gap-3 text-center mb-16">
+                <div className="flex flex-col items-start md:items-center gap-3 md:text-center mb-8 md:mb-12">
                     <span className="h-1.5 w-12 bg-amber-500 rounded-full"></span>
-                    <h2 className="text-3xl md:text-4xl font-black text-[#1b5e39] leading-tight">
+                    <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-[var(--primary)] leading-tight">
                         {t('process.title', 'Une méthode simple et efficace')}
                     </h2>
                 </div>
@@ -59,48 +59,48 @@ const ProcessSection = () => {
                 {/* Steps */}
                 <div className="relative">
                     {/* Connector line — desktop only */}
-                    <div className="hidden md:block absolute top-10 left-[calc(12.5%+1rem)] right-[calc(12.5%+1rem)] h-0.5 bg-emerald-100 z-0" />
+                    <div className="hidden md:block absolute top-8 left-[calc(12.5%+1rem)] right-[calc(12.5%+1rem)] h-0.5 bg-emerald-100 z-0" />
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
+                    <ol className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-6 relative z-10">
                         {steps.map((step, index) => (
-                            <m.div
+                            <m.li
                                 key={step.stepNumber}
                                 initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={reduceMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.1 }}
-                                className="flex flex-col items-center text-center gap-4"
+                                className="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4"
                             >
                                 {/* Step number circle */}
-                                <div className="w-20 h-20 rounded-full bg-[#1b5e39] text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-emerald-900/20 flex-shrink-0">
+                                <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[var(--primary)] text-white flex items-center justify-center font-display text-xl md:text-2xl font-extrabold ring-4 ring-white flex-shrink-0">
                                     {step.stepNumber}
                                 </div>
 
                                 {/* Content */}
-                                <div className="flex flex-col gap-1.5">
+                                <div className="flex flex-col gap-1 pt-1 md:pt-0">
                                     <h3 className="text-base font-bold text-gray-900 leading-snug">
                                         {step.title}
                                     </h3>
                                     {step.description && (
-                                        <p className="text-base text-gray-700 leading-relaxed">
+                                        <p className="text-base text-gray-700 leading-snug">
                                             {step.description}
                                         </p>
                                     )}
                                 </div>
-                            </m.div>
+                            </m.li>
                         ))}
-                    </div>
+                    </ol>
                 </div>
 
                 {/* CTA */}
-                <div className="flex justify-center mt-14">
+                <div className="flex md:justify-center mt-8 md:mt-12">
                     <button
                         type="button"
                         onClick={() => navigate(getLocalizedPath('/contact'))}
-                        className="inline-flex items-center gap-2 bg-[#1b5e39] hover:bg-[#154d2e] text-white font-bold px-8 py-4 rounded-full transition-colors duration-200 shadow-md shadow-emerald-900/20"
+                        className="group inline-flex items-center gap-2 min-h-12 bg-[var(--primary)] hover:bg-[#164d2f] text-white font-bold px-7 rounded-md transition-colors duration-200"
                     >
                         {t('process.cta', 'Démarrer mon analyse')}
-                        <span aria-hidden="true">→</span>
+                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                     </button>
                 </div>
             </div>

@@ -125,6 +125,12 @@ RewriteRule ^ - [L]
 RewriteCond %{HTTP_HOST} ^www\\.${productionHostRegex}$ [NC]
 RewriteRule ^(.*)$ https://${productionHost}/$1 [R=301,L]
 
+# Ancienne adresse de test (nouveau.) → domaine nu, pour qu'une seule adresse soit indexée.
+# .well-known reste servi pour le renouvellement du certificat.
+RewriteCond %{HTTP_HOST} ^nouveau\\.${productionHostRegex}$ [NC]
+RewriteCond %{REQUEST_URI} !^/\\.well-known/
+RewriteRule ^(.*)$ https://${productionHost}/$1 [R=301,L]
+
 # HTTPS obligatoire. Chez Infomaniak, TLS peut être terminé par un proxy qui transmet
 # X-Forwarded-Proto : HTTPS vaut alors « off » alors que la requête est chiffrée.
 RewriteCond %{HTTPS} !=on

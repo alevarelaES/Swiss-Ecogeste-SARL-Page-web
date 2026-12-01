@@ -115,7 +115,7 @@ const Navbar = () => {
                 <div className="max-w-7xl mx-auto px-6 flex justify-between items-center relative z-10">
                     <Link
                         to={getLocalizedPath('/')}
-                        className="flex items-center gap-3 relative z-[60]"
+                        className="flex items-center gap-3 relative z-[60] rounded-md"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         <img
@@ -125,9 +125,9 @@ const Navbar = () => {
                             alt=""
                             width={240}
                             height={240}
-                            className="h-14 md:h-16 lg:h-20 w-auto drop-shadow-lg hover:scale-105 transition-transform duration-300"
+                            className="h-14 md:h-16 lg:h-20 w-auto drop-shadow-lg"
                         />
-                        <span className={`text-lg md:text-xl font-bold tracking-tight whitespace-nowrap ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
+                        <span className={`font-display text-lg md:text-xl font-bold tracking-tight whitespace-nowrap ${isMobileMenuOpen ? 'text-gray-900' : (isScrolled || !isHome ? 'text-[var(--primary)]' : 'text-white drop-shadow-md')}`}>
                             {t('common.swissecogestes')}
                         </span>
                     </Link>

@@ -35,7 +35,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
     const backLinkPath = location.state?.from === 'services' ? '/services' : '/#nos-solutions';
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="pt-24 md:pt-32 pb-12 md:pb-16">
             <SEO
                 title={content.seo.title}
                 description={content.seo.description}
@@ -44,17 +44,17 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
 
             <div className="max-w-7xl mx-auto px-6">
                 {/* Back Link */}
-                <Link to={getLocalizedPath(backLinkPath)} className="inline-flex items-center min-h-11 text-gray-800 hover:text-[var(--primary)] transition-colors mb-8 font-medium">
+                <Link to={getLocalizedPath(backLinkPath)} className="inline-flex items-center min-h-11 text-gray-800 hover:text-[var(--primary)] transition-colors mb-4 md:mb-6 font-medium">
                     <ArrowLeft size={16} aria-hidden="true" className="mr-2" /> {content.backLink}
                 </Link>
 
                 {/* Hero Section */}
                 <Reveal>
-                    <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-8 sm:mb-12 md:mb-20">
+                    <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-8 md:mb-14">
                         <div className="md:w-1/2">
-                            <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-2">{content.sectionLabel}</h1>
-                            <p className="text-lg font-semibold text-gray-600 mb-6">{content.title}</p>
-                            <p className="text-gray-800 text-lg leading-relaxed mb-8">
+                            <h1 className="text-[2rem] md:text-5xl font-extrabold text-gray-900 mb-2 leading-tight">{content.sectionLabel}</h1>
+                            <p className="text-lg font-semibold text-gray-600 mb-4">{content.title}</p>
+                            <p className="text-gray-800 text-base md:text-lg leading-relaxed mb-6">
                                 {content.description}
                             </p>
                             {/* Libellé long (ex. en allemand) : passe à la ligne au lieu de déborder sur mobile */}
@@ -65,7 +65,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                             </Button>
                         </div>
                         <div className="md:w-1/2 hidden md:block">
-                            <div className="rounded-lg overflow-hidden shadow-2xl border border-gray-100 h-64 md:h-96 relative">
+                            <div className="rounded-lg overflow-hidden border border-gray-100 h-64 md:h-96 relative">
                                 <picture>
                                     <source media="(max-width: 767px)" srcSet={EMPTY_IMAGE} />
                                     <img
@@ -85,7 +85,7 @@ export const ClientTypePageTemplate = ({ content }: ClientTypePageTemplateProps)
                 </Reveal>
 
                 {/* Services Grid */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                     {content.services.map((service, index) => (
                         <Reveal key={index} delay={0.1 * (index + 1)}>
                             <ClientTypeServiceCard service={service} t={t} priority={index === 0} />

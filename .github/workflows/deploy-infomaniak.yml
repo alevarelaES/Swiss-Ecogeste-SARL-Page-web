@@ -94,7 +94,10 @@ jobs:
           set net:timeout 30
           set net:max-retries 3
           set cmd:fail-exit true
-          mirror --reverse --delete --no-perms --parallel=4 --verbose=1 \
+          # --overwrite : un fichier modifié est réécrit en place, sans être supprimé avant l'envoi.
+          # Sinon lftp efface l'ancien fichier d'abord : le fichier manque le temps du transfert, et
+          # cette suppression échoue parfois (550) sur le FTP Infomaniak, ce qui arrête le déploiement.
+          mirror --reverse --delete --overwrite --no-perms --parallel=4 --verbose=1 \
             --exclude '^\.contact-rate-limit/' \
             --exclude '^\.well-known/' \
             --exclude '^\.user\.ini$' \
