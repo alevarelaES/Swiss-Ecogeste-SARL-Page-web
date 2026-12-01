@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 // Règles de correction uniquement : la mise en forme relève de Prettier.
 export default tseslint.config(
-    { ignores: ['dist', 'dist-ssr', 'studio', 'node_modules', 'test-results', 'playwright-report'] },
+    { ignores: ['dist', 'dist-infomaniak', 'dist-ssr', 'studio', 'node_modules', 'test-results', 'playwright-report'] },
     {
         files: ['**/*.{ts,tsx}'],
         extends: [js.configs.recommended, ...tseslint.configs.recommended],
