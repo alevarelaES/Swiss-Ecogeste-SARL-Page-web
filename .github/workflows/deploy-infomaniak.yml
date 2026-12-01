@@ -1,0 +1,111 @@
+name: Déploiement Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Publication dans Sanity : webhook vers l'API GitHub (voir docs/MISE-EN-LIGNE.md)
+  repository_dispatch:
+    types: [sanity-publish]
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois ; le suivant attend au lieu d'interrompre un envoi en cours.
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    name: Compiler et envoyer sur Infomaniak
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+      SSH_USER: ${{ secrets.INFOMANIAK_SSH_USER }}
+      SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.INFOMANIAK_SSH_KNOWN_HOSTS }}
+      TARGET_DIR: ${{ secrets.INFOMANIAK_TARGET_DIR }}
+      SITE_URL: ${{ vars.INFOMANIAK_SITE_URL }}
+    steps:
+      - name: Vérifier la configuration
+        id: config
+        run: |
+          missing=""
+          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS TARGET_DIR; do
+            [ -n "${!name}" ] || missing="$missing INFOMANIAK_$name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice title=Déploiement ignoré::Secrets manquants dans l'environnement production :$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer les dépendances
+        if: steps.config.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Compiler et pré-rendre le site
+        if: steps.config.outputs.ready == 'true'
+        run: npm run build
+
+      - name: Préparer la connexion SSH
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      # --delete-after et --delay-updates : les anciens fichiers restent servis jusqu'à la fin
+      # de l'envoi. Les règles P protègent ce qu'Infomaniak peut placer dans la racine du site.
+      # Le dossier de limitation du débit du formulaire est hors de cette racine (api/contact.php).
+      - name: Envoyer dist/ par rsync
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          rsync --recursive --links --times --compress --checksum \
+            --delete-after --delay-updates \
+            --chmod=D755,F644 \
+            --filter='P /.well-known/' \
+            --filter='P /.user.ini' \
+            -e "ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o IdentitiesOnly=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:${TARGET_DIR%/}/"
+
+      - name: Supprimer la clé
+        if: always() && steps.config.outputs.ready == 'true'
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Contrôler le site en ligne
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::warning title=Contrôle ignoré::Variable INFOMANIAK_SITE_URL absente de l'environnement production"
+            exit 0
+          fi
+          failed=0
+          for path in /fr /fr/contact /de /sitemap.xml; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --retry 3 --retry-delay 5 --retry-all-errors --max-time 20 "${SITE_URL%/}$path" || true)
+            echo "$path → $status"
+            [ "$status" = "200" ] || failed=1
+          done
+          # Le script PHP répond 405 en GET : preuve que la réécriture vers contact.php fonctionne.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "${SITE_URL%/}/api/contact" || true)
+          echo "/api/contact (GET) → $status"
+          [ "$status" = "405" ] || failed=1
+          exit "$failed"
