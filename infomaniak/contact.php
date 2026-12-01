@@ -11,11 +11,35 @@ ini_set('display_errors', '0');
 const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
+const ACK_FROM_NAME = 'Swiss Ecogestes';
+const SITE_URL = 'https://swissecogestes.ch';
 // Logo joint à l'e-mail (image intégrée, cid:) et non chargé depuis le site : les messageries
 // bloquent par défaut les images distantes, et le domaine peut ne pas encore servir le site.
 const LOGO_FILE = __DIR__ . '/../Logo/Logo_EcoGeste_Sans_Fond.png';
 const LOGO_CID = 'logo@swissecogestes.ch';
 const LANGUAGE_NAMES = ['fr' => 'Français', 'en' => 'English', 'de' => 'Deutsch'];
+
+// Accusé de réception au visiteur, texte validé par le client. Seul le nom du visiteur y est
+// repris : aucun autre texte saisi, pour que le formulaire ne serve pas à envoyer du contenu
+// arbitraire à une adresse tierce.
+const ACK_TEXTS = [
+    'fr' => [
+        'subject' => 'Nous avons bien reçu votre demande – Swiss Ecogestes',
+        'greeting' => 'Bonjour %s,',
+        'lines' => ['Merci, nous avons bien reçu votre demande.', 'Elle sera traitée dans les meilleurs délais.'],
+    ],
+    'en' => [
+        'subject' => 'We have received your request – Swiss Ecogestes',
+        'greeting' => 'Hello %s,',
+        'lines' => ['Thank you, we have received your request.', 'It will be handled as soon as possible.'],
+    ],
+    'de' => [
+        'subject' => 'Wir haben Ihre Anfrage erhalten – Swiss Ecogestes',
+        'greeting' => 'Guten Tag %s,',
+        'lines' => ['Vielen Dank, wir haben Ihre Anfrage erhalten.', 'Sie wird so rasch wie möglich bearbeitet.'],
+    ],
+];
+const ACK_SIGNATURE = 'Swiss Ecogestes Sàrl';
 
 // Identifiants SMTP, hors dépôt : déposé par le propriétaire à la racine du site, interdit en HTTP
 // par .htaccess et exclu du « mirror --delete » du déploiement. Il retourne un tableau :
@@ -250,7 +274,7 @@ function smtpCommand($socket, string $command, array $codes, string $step): void
 }
 
 // Client SMTP minimal : TLS implicite (port 465) avec certificat vérifié, AUTH LOGIN, un destinataire.
-function smtpSend(array $config, string $to, string $subject, array $headers, string $body): void
+function smtpSend(array $config, string $fromName, string $to, string $subject, array $headers, string $body): void
 {
     $context = stream_context_create(['ssl' => array_filter([
         'verify_peer' => true,
@@ -284,7 +308,7 @@ function smtpSend(array $config, string $to, string $subject, array $headers, st
         $lines = [
             'Date: ' . date(DATE_RFC2822),
             'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . substr(strrchr($config['user'], '@') ?: '@localhost', 1) . '>',
-            'From: ' . encodeHeader(CONTACT_FROM_NAME) . ' <' . $config['user'] . '>',
+            'From: ' . encodeHeader($fromName) . ' <' . $config['user'] . '>',
             'To: <' . $to . '>',
             'Subject: ' . $subject,
         ];
@@ -315,9 +339,60 @@ function mailtoUrl(string $email, string $subject): string
     return 'mailto:' . rawurlencode($local) . '@' . rawurlencode($domain) . '?subject=' . rawurlencode($subject);
 }
 
-// Un message à envoyer : destinataire (null = celui de la configuration), Reply-To, objet en
-// clair, versions texte et HTML. Un accusé de réception au visiteur serait un second message
-// de cette forme, adressé au visiteur et passé lui aussi à deliver().
+const FONT = 'font-family:Arial,Helvetica,sans-serif;';
+
+// Logo joint (cid:) : la cellule HTML de l'en-tête et l'image à joindre. Sans fichier de logo
+// (build incomplet), l'en-tête garde seulement le nom.
+function logoParts(): array
+{
+    $png = is_file(LOGO_FILE) ? (string) file_get_contents(LOGO_FILE) : '';
+    if ($png === '') {
+        return ['', []];
+    }
+    return [
+        '<td valign="middle" style="padding-right:12px;"><img src="cid:' . LOGO_CID . '" width="56" height="56" alt="SEG" style="display:block;border:0;outline:none;"></td>',
+        [LOGO_CID => ['image/png', $png]],
+    ];
+}
+
+// Gabarit commun des e-mails : tableaux, styles en ligne, 600 px au plus, couleurs du site.
+// $content et $footer sont du HTML déjà échappé.
+function emailLayout(string $lang, string $title, string $logo, string $content, string $footer): string
+{
+    $font = FONT;
+    $titleHtml = h($title);
+    return <<<HTML
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>$titleHtml</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f0f4f2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f2;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #dfe7e2;border-radius:8px;">
+<tr><td style="height:5px;line-height:5px;font-size:0;background-color:#f59e0b;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
+<tr><td style="padding:20px 24px;border-bottom:1px solid #e6ece8;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+$logo
+<td valign="middle" style="{$font}font-size:18px;font-weight:bold;color:#1b5e39;">Swiss Ecogestes</td>
+</tr></table>
+</td></tr>
+$content
+<tr><td style="padding:14px 24px;background-color:#f6f9f7;border-top:1px solid #e6ece8;border-radius:0 0 8px 8px;{$font}font-size:12px;color:#7a8a82;">$footer</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+HTML;
+}
+
+// Un message à envoyer : expéditeur affiché, destinataire (null = celui de la configuration),
+// Reply-To, objet en clair, versions texte et HTML, images intégrées.
 function notificationMessage(array $fields, string $requestType, string $language): array
 {
     $name = $fields['fullName'];
@@ -336,7 +411,7 @@ function notificationMessage(array $fields, string $requestType, string $languag
         $fields['message'],
     ]);
 
-    $font = "font-family:Arial,Helvetica,sans-serif;";
+    $font = FONT;
     $label = "padding:10px 12px 10px 0;width:120px;vertical-align:top;{$font}font-size:14px;color:#5b6b63;border-bottom:1px solid #e6ece8;";
     $cell = "padding:10px 0;vertical-align:top;{$font}font-size:15px;color:#0f1f1a;border-bottom:1px solid #e6ece8;word-break:break-word;";
     $link = 'color:#1b5e39;text-decoration:underline;';
@@ -354,35 +429,13 @@ function notificationMessage(array $fields, string $requestType, string $languag
     $message = nl2br(h($fields['message']), false);
     $reply = h(mailtoUrl($fields['email'], "Re: $subject"));
     $replyLabel = h("Répondre à $name");
-    // Sans fichier de logo (build incomplet), l'en-tête garde seulement le nom.
-    $logoPng = is_file(LOGO_FILE) ? (string) file_get_contents(LOGO_FILE) : '';
-    $logo = $logoPng !== ''
-        ? '<td valign="middle" style="padding-right:12px;"><img src="cid:' . LOGO_CID . '" width="56" height="56" alt="SEG" style="display:block;border:0;outline:none;"></td>'
-        : '';
+    $type = h($requestType);
+    [$logo, $images] = logoParts();
 
-    $html = <<<HTML
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Nouvelle demande depuis le site</title>
-</head>
-<body style="margin:0;padding:0;background-color:#f0f4f2;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f2;">
-<tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #dfe7e2;border-radius:8px;">
-<tr><td style="height:5px;line-height:5px;font-size:0;background-color:#f59e0b;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
-<tr><td style="padding:20px 24px;border-bottom:1px solid #e6ece8;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-$logo
-<td valign="middle" style="{$font}font-size:18px;font-weight:bold;color:#1b5e39;">Swiss Ecogestes</td>
-</tr></table>
-</td></tr>
+    $content = <<<HTML
 <tr><td style="padding:24px 24px 4px;">
 <h1 style="margin:0 0 8px;{$font}font-size:22px;font-weight:bold;line-height:1.3;color:#1b5e39;">Nouvelle demande depuis le site</h1>
-<span style="display:inline-block;padding:4px 10px;border-radius:12px;background-color:#fef3c7;{$font}font-size:13px;font-weight:bold;color:#92400e;">{$rows[0][1]}</span>
+<span style="display:inline-block;padding:4px 10px;border-radius:12px;background-color:#fef3c7;{$font}font-size:13px;font-weight:bold;color:#92400e;">$type</span>
 </td></tr>
 <tr><td style="padding:12px 24px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -397,21 +450,54 @@ $rowsHtml</table>
 <td style="border-radius:6px;background-color:#1b5e39;"><a href="$reply" style="display:inline-block;padding:12px 22px;{$font}font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">$replyLabel</a></td>
 </tr></table>
 </td></tr>
-<tr><td style="padding:14px 24px;background-color:#f6f9f7;border-top:1px solid #e6ece8;border-radius:0 0 8px 8px;{$font}font-size:12px;color:#7a8a82;">Envoyé depuis le formulaire de contact de swissecogestes.ch</td></tr>
-</table>
-</td></tr>
-</table>
-</body>
-</html>
 HTML;
 
     return [
+        'fromName' => CONTACT_FROM_NAME,
         'to' => null,
         'replyTo' => [$name, $fields['email']],
         'subject' => $subject,
         'text' => $text,
-        'html' => $html,
-        'images' => $logoPng !== '' ? [LOGO_CID => ['image/png', $logoPng]] : [],
+        'html' => emailLayout('fr', 'Nouvelle demande depuis le site', $logo, $content, 'Envoyé depuis le formulaire de contact de swissecogestes.ch'),
+        'images' => $images,
+    ];
+}
+
+// Accusé de réception, dans la langue du site, adressé au visiteur ; on lui répond sur info@.
+function acknowledgementMessage(array $fields, string $language): array
+{
+    $texts = ACK_TEXTS[$language];
+    $greeting = sprintf($texts['greeting'], $fields['fullName']);
+    $text = implode("\n", [$greeting, '', ...$texts['lines'], '', ACK_SIGNATURE, SITE_URL]);
+
+    $font = FONT;
+    $paragraph = "margin:0 0 12px;{$font}font-size:16px;line-height:1.6;color:#0f1f1a;";
+    $lines = implode('', array_map(static fn (string $line): string => "<p style=\"$paragraph\">" . h($line) . '</p>', $texts['lines']));
+    $greetingHtml = h($greeting);
+    $signature = h(ACK_SIGNATURE);
+    $site = h(SITE_URL);
+    $siteLabel = h(preg_replace('#^https://#', '', SITE_URL) ?? SITE_URL);
+    [$logo, $images] = logoParts();
+
+    $content = <<<HTML
+<tr><td style="padding:28px 24px 8px;">
+<p style="margin:0 0 16px;{$font}font-size:18px;font-weight:bold;line-height:1.4;color:#1b5e39;word-break:break-word;">$greetingHtml</p>
+$lines
+</td></tr>
+<tr><td style="padding:8px 24px 28px;">
+<p style="margin:0;padding-top:16px;border-top:1px solid #e6ece8;{$font}font-size:15px;font-weight:bold;color:#1b5e39;">$signature</p>
+</td></tr>
+HTML;
+    $footer = '<a href="' . $site . '" style="color:#1b5e39;text-decoration:underline;">' . $siteLabel . '</a>';
+
+    return [
+        'fromName' => ACK_FROM_NAME,
+        'to' => $fields['email'],
+        'replyTo' => [ACK_FROM_NAME, CONTACT_TO],
+        'subject' => $texts['subject'],
+        'text' => $text,
+        'html' => emailLayout($language, $texts['subject'], $logo, $content, $footer),
+        'images' => $images,
     ];
 }
 
@@ -467,13 +553,13 @@ function deliver(array $message): void
     $subject = encodeHeader($message['subject']);
     $config = loadConfig();
     if ($config !== null) {
-        smtpSend($config, $message['to'] ?? $config['to'], $subject, $mime['headers'], $mime['body']);
+        smtpSend($config, $message['fromName'], $message['to'] ?? $config['to'], $subject, $mime['headers'], $mime['body']);
         return;
     }
     if (!function_exists('mail')) {
         throw new SmtpException('configuration SMTP absente');
     }
-    $headers = ['From' => encodeHeader(CONTACT_FROM_NAME) . ' <' . CONTACT_FROM . '>'] + $mime['headers'];
+    $headers = ['From' => encodeHeader($message['fromName']) . ' <' . CONTACT_FROM . '>'] + $mime['headers'];
     if (!mail($message['to'] ?? CONTACT_TO, $subject, $mime['body'], $headers)) {
         throw new SmtpException('mail() a refusé le message');
     }
@@ -532,6 +618,13 @@ try {
 } catch (Throwable $error) {
     error_log("[contact] échec de l'envoi : " . get_class($error));
     respond(502, ['ok' => false, 'error' => 'server_error']);
+}
+
+// La demande est arrivée : un accusé en échec ne doit pas faire croire au visiteur le contraire.
+try {
+    deliver(acknowledgementMessage($fields, $language));
+} catch (Throwable $error) {
+    error_log('[contact] accusé non envoyé : ' . ($error instanceof SmtpException ? $error->getMessage() : get_class($error)));
 }
 respond(200, ['ok' => true]);
 
