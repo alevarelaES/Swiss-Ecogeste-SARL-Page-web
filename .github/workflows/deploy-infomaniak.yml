@@ -1,0 +1,122 @@
+name: Déploiement Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Publication dans Sanity : webhook vers l'API GitHub (voir docs/MISE-EN-LIGNE.md)
+  repository_dispatch:
+    types: [sanity-publish]
+
+permissions:
+  contents: read
+
+# Un seul déploiement à la fois ; le suivant attend au lieu d'interrompre un envoi en cours.
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    name: Compiler et envoyer sur Infomaniak
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      FTP_HOST: ${{ secrets.INFOMANIAK_FTP_HOST }}
+      FTP_USER: ${{ secrets.INFOMANIAK_FTP_USER }}
+      # Lu par lftp (--env-password) : le mot de passe n'apparaît ni dans la commande ni dans le journal.
+      LFTP_PASSWORD: ${{ secrets.INFOMANIAK_FTP_PASSWORD }}
+      TARGET_DIR: ${{ secrets.INFOMANIAK_TARGET_DIR }}
+      SITE_URL: ${{ vars.INFOMANIAK_SITE_URL }}
+    steps:
+      - name: Vérifier la configuration
+        id: config
+        run: |
+          missing=""
+          [ -n "$FTP_HOST" ] || missing="$missing INFOMANIAK_FTP_HOST"
+          [ -n "$FTP_USER" ] || missing="$missing INFOMANIAK_FTP_USER"
+          [ -n "$LFTP_PASSWORD" ] || missing="$missing INFOMANIAK_FTP_PASSWORD"
+          [ -n "$TARGET_DIR" ] || missing="$missing INFOMANIAK_TARGET_DIR"
+          if [ -n "$missing" ]; then
+            echo "::notice title=Déploiement ignoré::Secrets manquants dans l'environnement production :$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - if: steps.config.outputs.ready == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer les dépendances
+        if: steps.config.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Compiler et pré-rendre le site
+        if: steps.config.outputs.ready == 'true'
+        run: npm run build
+
+      # mirror --delete viderait le site distant si dist/ était incomplet.
+      - name: Vérifier dist/ avant l'envoi
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          for file in index.html fr.html .htaccess api/contact.php sitemap.xml; do
+            [ -s "dist/$file" ] || { echo "::error::dist/$file absent : déploiement annulé"; exit 1; }
+          done
+          case "$TARGET_DIR" in
+            *[\;\"\'\`\$]* | *$'\n'*) echo "::error::INFOMANIAK_TARGET_DIR contient un caractère interdit"; exit 1 ;;
+          esac
+
+      - name: Installer lftp
+        if: steps.config.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # FTPS explicite (AUTH TLS) obligatoire, certificat du serveur vérifié.
+      # Exclus de l'envoi et de la suppression : les compteurs du formulaire (créés par
+      # api/contact.php) et ce qu'Infomaniak peut placer dans la racine du site.
+      - name: Envoyer dist/ par FTPS
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          lftp --env-password -u "$FTP_USER" "ftp://$FTP_HOST" <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          set cmd:fail-exit true
+          mirror --reverse --delete --no-perms --parallel=4 --verbose=1 \
+            --exclude '^\.contact-rate-limit/' \
+            --exclude '^\.well-known/' \
+            --exclude '^\.user\.ini$' \
+            dist/ "$TARGET_DIR"
+          bye
+          EOF
+
+      - name: Contrôler le site en ligne
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::warning title=Contrôle ignoré::Variable INFOMANIAK_SITE_URL absente de l'environnement production"
+            exit 0
+          fi
+          failed=0
+          for path in /fr /fr/contact /de /sitemap.xml; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --retry 3 --retry-delay 5 --retry-all-errors --max-time 20 "${SITE_URL%/}$path" || true)
+            echo "$path → $status"
+            [ "$status" = "200" ] || failed=1
+          done
+          # Le script PHP répond 405 en GET : preuve que la réécriture vers contact.php fonctionne.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "${SITE_URL%/}/api/contact" || true)
+          echo "/api/contact (GET) → $status"
+          [ "$status" = "405" ] || failed=1
+          exit "$failed"
