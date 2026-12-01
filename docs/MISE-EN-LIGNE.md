@@ -127,7 +127,7 @@ de passe change, remplacer simplement le fichier par le WebFTP.
      (regarder aussi les indésirables). « Répondre » doit viser l'adresse saisie dans le formulaire.
      En cas d'échec, le journal d'erreurs PHP du site (Manager) indique l'étape en cause, par exemple
      `[contact] échec de l'envoi : AUTH mot de passe : code 535` (mot de passe refusé) ou
-     `[contact] configuration SMTP absente`.
+     `[contact] échec de l'envoi : configuration SMTP absente`.
 
 Si toutes les pages répondent « 500 Internal Server Error », un module Apache utilisé par `.htaccess`
 n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
