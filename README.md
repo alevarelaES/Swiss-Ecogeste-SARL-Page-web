@@ -52,7 +52,8 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 - `vercel.json` contient aussi les redirections 301 de l'ancien site WordPress (`/home-2`, flux,
   sitemaps Yoast, `wp-admin`…) et des chemins sans préfixe de langue vers `/fr/…`.
 - `vercel.json` est l'unique source des redirections et en-têtes : `scripts/build-infomaniak.ts`
-  en tire `dist/.htaccess` à chaque build pour Apache. Ne jamais modifier ce `.htaccess` à la main.
+  en tire `dist-infomaniak/` à chaque build pour Apache (pages sous `pages/`, `.htaccess` généré). Ne jamais
+  modifier ce `.htaccess` à la main.
 
 ## Sanity
 
@@ -82,7 +83,7 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 
 ## Formulaire de contact
 
-Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `infomaniak/contact.php` (copié dans `dist/api/`)
+Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `infomaniak/contact.php` (copié dans `dist-infomaniak/api/`)
 les transmet avec `mail()` de PHP, sans mot de passe ; les deux versions ont le même contrat (champs,
 limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infomaniak, avec ces variables
 (Settings → Environment Variables) :
@@ -97,7 +98,7 @@ limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infoman
 
 ## Sécurité
 
-Les en-têtes et la CSP sont dans `vercel.json` (repris dans `dist/.htaccess` pour Apache). `script-src 'self'` : aucun script en ligne n'est permis.
+Les en-têtes et la CSP sont dans `vercel.json` (repris dans `dist-infomaniak/.htaccess` pour Apache). `script-src 'self'` : aucun script en ligne n'est permis.
 Google Analytics n'est pas configuré (`VITE_GA_MEASUREMENT_ID` absent) : pour l'activer, ajouter aussi
 `https://www.googletagmanager.com` (script, img, connect) et `https://www.google-analytics.com` (img, connect)
 à la CSP, et citer Google dans la politique de confidentialité.

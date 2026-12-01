@@ -64,12 +64,12 @@ jobs:
         if: steps.config.outputs.ready == 'true'
         run: npm run build
 
-      # mirror --delete viderait le site distant si dist/ était incomplet.
-      - name: Vérifier dist/ avant l'envoi
+      # mirror --delete viderait le site distant si dist-infomaniak/ était incomplet.
+      - name: Vérifier dist-infomaniak/ avant l'envoi
         if: steps.config.outputs.ready == 'true'
         run: |
-          for file in index.html fr.html .htaccess api/contact.php sitemap.xml; do
-            [ -s "dist/$file" ] || { echo "::error::dist/$file absent : déploiement annulé"; exit 1; }
+          for file in pages/fr.html .htaccess api/contact.php sitemap.xml 404.html; do
+            [ -s "dist-infomaniak/$file" ] || { echo "::error::dist-infomaniak/$file absent : déploiement annulé"; exit 1; }
           done
           case "$TARGET_DIR" in
             *[\;\"\'\`\$]* | *$'\n'*) echo "::error::INFOMANIAK_TARGET_DIR contient un caractère interdit"; exit 1 ;;
@@ -82,7 +82,7 @@ jobs:
       # FTPS explicite (AUTH TLS) obligatoire, certificat du serveur vérifié.
       # Exclus de l'envoi et de la suppression : les compteurs du formulaire (créés par
       # api/contact.php) et ce qu'Infomaniak peut placer dans la racine du site.
-      - name: Envoyer dist/ par FTPS
+      - name: Envoyer dist-infomaniak/ par FTPS
         if: steps.config.outputs.ready == 'true'
         run: |
           lftp --env-password -u "$FTP_USER" "ftp://$FTP_HOST" <<EOF
@@ -97,7 +97,7 @@ jobs:
             --exclude '^\.contact-rate-limit/' \
             --exclude '^\.well-known/' \
             --exclude '^\.user\.ini$' \
-            dist/ "$TARGET_DIR"
+            dist-infomaniak/ "$TARGET_DIR"
           bye
           EOF
 
@@ -109,9 +109,12 @@ jobs:
             exit 0
           fi
           failed=0
-          for path in /fr /fr/contact /de /sitemap.xml; do
+          # Une redirection au plus : au-delà (boucle avec le frontal, par exemple), le statut
+          # affiché est celui d'une redirection et le contrôle échoue.
+          for path in /fr /en /de /fr/contact /fr/actualites /sitemap.xml; do
             status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
-              --retry 3 --retry-delay 5 --retry-all-errors --max-time 20 "${SITE_URL%/}$path" || true)
+              --location --max-redirs 1 \
+              --retry 3 --retry-delay 5 --max-time 20 "${SITE_URL%/}$path" || true)
             echo "$path → $status"
             [ "$status" = "200" ] || failed=1
           done
