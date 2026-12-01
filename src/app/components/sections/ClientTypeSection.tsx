@@ -38,17 +38,17 @@ const ClientTypeSection = () => {
     ];
 
     return (
-        <section id="nos-solutions" className="py-10 md:py-12 bg-gray-100 bg-[url('/images/gray-lines.webp')]">
+        <section id="nos-solutions" className="py-12 md:py-16 bg-gray-100 bg-[url('/images/gray-lines.webp')]">
             <div className="max-w-7xl mx-auto px-6">
                 <Reveal>
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-8 border-b border-gray-200 pb-6">
+                    <div className="flex flex-col md:flex-row justify-between md:items-end mb-6 md:mb-10 gap-4 md:gap-8 border-b border-gray-200 pb-5">
                         <div className="max-w-2xl">
                             <div className="flex items-center gap-4 mb-4">
                                 <span className="h-[2px] w-12 bg-amber-500"></span>
                                 <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">{header.label}</span>
                             </div>
-                            <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
-                                {header.titlePrefix} {header.titleConnector} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-emerald-600">{header.titleHighlight}</span>
+                            <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 leading-tight">
+                                {header.titlePrefix} {header.titleConnector} <span className="text-[var(--primary)]">{header.titleHighlight}</span>
                             </h2>
                         </div>
                         <p className="text-gray-800 font-medium text-lg leading-relaxed max-w-md text-right md:text-right hidden md:block">
@@ -57,12 +57,13 @@ const ClientTypeSection = () => {
                     </div>
                 </Reveal>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {/* Téléphone : rangée qui défile au doigt (la carte suivante dépasse) au lieu de quatre cartes empilées */}
+                <ul className="-mx-6 px-6 scroll-px-6 flex md:grid md:mx-0 md:px-0 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {clientTypes.map((client, index) => (
-                        <Reveal key={client.id} delay={index * 0.1}>
+                        <li key={client.id} className="w-[82%] max-w-80 md:w-auto md:max-w-none shrink-0 snap-start">
                             <Link to={getLocalizedPath(client.link)} className="block h-full group">
-                                <div className="bg-white hover:shadow-2xl transition duration-300 h-full flex flex-col group-hover:-translate-y-2">
-                                    <div className="h-56 overflow-hidden relative">
+                                <div className="bg-white h-full flex flex-col border border-gray-200 transition-colors group-hover:border-[var(--primary)]/40">
+                                    <div className="h-36 md:h-44 overflow-hidden relative">
                                         <img
                                             src={withWidth(client.image || fallbackImages[index % fallbackImages.length], 800)}
                                             srcSet={srcSetFor(client.image || fallbackImages[index % fallbackImages.length], CARD_WIDTHS)}
@@ -72,23 +73,22 @@ const ClientTypeSection = () => {
                                             decoding="async"
                                             width={800}
                                             height={600}
-                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
-                                        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                                     </div>
 
-                                    <div className="p-8 flex flex-col flex-grow border-x border-b border-gray-100">
-                                        <h3 className="text-xl font-bold text-gray-900 mb-2">
+                                    <div className="p-5 md:p-6 flex flex-col flex-grow">
+                                        <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1">
                                             {client.title}
                                         </h3>
-                                        <span className="text-sm font-bold text-[var(--primary)] uppercase tracking-widest mb-4 block">
+                                        <span className="text-xs font-bold text-[var(--primary)] uppercase tracking-widest mb-3 block">
                                             {client.subtitle}
                                         </span>
-                                        <p className="text-gray-700 text-base leading-relaxed mb-5">
+                                        <p className="text-gray-700 text-base leading-relaxed mb-4">
                                             {client.description}
                                         </p>
                                         {client.highlights && client.highlights.length > 0 && (
-                                            <ul className="space-y-2 mb-8">
+                                            <ul className="space-y-1.5 mb-6">
                                                 {client.highlights.map((item) => (
                                                     <li key={item} className="flex items-start gap-2 text-sm text-gray-800">
                                                         <Check size={16} className="text-[var(--primary)] shrink-0 mt-0.5" aria-hidden="true" />
@@ -98,16 +98,16 @@ const ClientTypeSection = () => {
                                             </ul>
                                         )}
                                         <div className="flex-grow" />
-                                        <div className="mt-auto border text-gray-800 border-gray-200 px-6 py-3 text-sm font-bold uppercase tracking-widest flex items-center justify-between group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-white transition-colors">
+                                        <div className="mt-auto min-h-11 border text-[var(--primary)] border-[var(--primary)]/30 px-5 text-sm font-bold uppercase tracking-widest flex items-center justify-between group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-white transition-colors">
                                             {t('buttons.explore')}
                                             <ArrowRight size={14} aria-hidden="true" />
                                         </div>
                                     </div>
                                 </div>
                             </Link>
-                        </Reveal>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </div>
         </section>
     );
