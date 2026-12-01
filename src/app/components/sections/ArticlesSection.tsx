@@ -68,76 +68,73 @@ const ArticlesSection = () => {
     );
 
     return (
-        <section id="articles" className="py-8 md:py-10 lg:py-12 bg-white">
+        <section id="articles" className="py-12 md:py-16 bg-white">
             <div className="max-w-7xl mx-auto px-6">
-                <div className="flex justify-between items-end mb-8">
-                    <div className="max-w-2xl">
+                <div className="flex flex-wrap justify-between items-end gap-x-4 gap-y-1 mb-6 md:mb-8">
+                    <div className="max-w-2xl min-w-0">
                         <div className="flex items-center gap-4 mb-4">
                             <span className="h-[2px] w-12 bg-amber-500"></span>
                             <span className="text-amber-700 font-bold tracking-widest uppercase text-sm">
                                 {t('blog.label')}
                             </span>
                         </div>
-                        <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+                        <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 leading-tight">
                             {t('blog.title')}
                         </h2>
                     </div>
-                    <Link to={getLocalizedPath('/actualites')} className="hidden md:flex items-center min-h-11 text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
-                        {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
+                    <Link to={getLocalizedPath('/actualites')} className="flex shrink-0 items-center min-h-11 text-[var(--primary)] font-semibold hover:underline underline-offset-4">
+                        <span className="hidden sm:inline">{t('blog.view_all')}</span>
+                        <span className="sm:hidden">{t('blog.view_all_short')}</span>
+                        <ArrowRight size={18} aria-hidden="true" className="ml-1.5" />
                     </Link>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {/* Téléphone : rangée qui défile au doigt, comme les solutions */}
+                <ul className="-mx-6 px-6 scroll-px-6 flex md:grid md:mx-0 md:px-0 md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {articles.map((article) => (
-                        <div key={article.id}>
+                        <li key={article.id} className="w-[82%] max-w-80 md:w-auto md:max-w-none shrink-0 snap-start">
                             <Link
                                 to={getLocalizedPath(`/actualites/${article.slug}`)}
                                 state={{ from: getLocalizedPath('/#articles') }}
-                                className="bg-white rounded-none overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-500 group flex flex-col h-full border border-gray-100"
+                                className="bg-white rounded-none overflow-hidden transition-colors group flex flex-col h-full border border-gray-200 hover:border-[var(--primary)]/40"
                             >
-                                <div className="relative h-56 overflow-hidden rounded-none">
+                                <div className="relative h-40 md:h-44 overflow-hidden rounded-none">
                                     {article.imageUrl && (
                                         <img
                                             src={withWidth(article.imageUrl, 800)}
                                             srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
-                                            sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 640px) calc((100vw - 5rem) / 2), calc(100vw - 3rem)"
+                                            sizes="(min-width: 1280px) 400px, (min-width: 768px) calc((100vw - 6rem) / 3), 82vw"
                                             alt=""
                                             loading="lazy"
                                             decoding="async"
                                             width={800}
                                             height={600}
-                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
                                     )}
-                                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-none text-sm font-black uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10 shadow-sm border border-gray-100">
+                                    <div className="absolute top-3 left-3 bg-white px-3 py-1 rounded-none text-xs font-bold uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 z-10">
                                         <Tag size={12} aria-hidden="true" /> {article.category}
                                     </div>
                                 </div>
-                                <div className="p-8 flex flex-col flex-grow">
-                                    <div className="flex items-center gap-4 text-sm text-gray-800 mb-4 font-bold uppercase tracking-tighter">
+                                <div className="p-5 md:p-6 flex flex-col flex-grow">
+                                    <div className="flex items-center gap-4 text-sm text-gray-700 mb-3 font-medium">
                                         <span className="flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" className="text-[var(--primary)] opacity-50" /> {article.date}</span>
                                         {article.readTime ? <span>{article.readTime}</span> : null}
                                     </div>
-                                    <h3 className="text-xl lg:text-2xl font-black text-gray-900 mb-4 line-clamp-2 leading-[1.2] group-hover:text-[var(--primary)] transition-colors">
+                                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 line-clamp-2 leading-snug group-hover:text-[var(--primary)] transition-colors">
                                         {article.title}
                                     </h3>
-                                    <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-6 flex-grow">
+                                    <p className="text-gray-700 text-base leading-relaxed line-clamp-3 mb-5 flex-grow">
                                         {article.excerpt}
                                     </p>
-                                    <div className="text-[var(--primary)] font-black text-sm uppercase tracking-[0.2em] flex items-center mt-auto">
+                                    <div className="text-[var(--primary)] font-bold text-sm uppercase tracking-widest flex items-center mt-auto">
                                         {t('blog.read_more')} <ArrowRight size={16} aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1" />
                                     </div>
                                 </div>
                             </Link>
-                        </div>
+                        </li>
                     ))}
-                </div>
-
-                <div className="mt-12 md:hidden text-center">
-                    <Link to={getLocalizedPath('/actualites')} className="inline-flex items-center min-h-11 text-[var(--primary)] font-medium hover:text-amber-700 transition-colors">
-                        {t('blog.view_all')} <ArrowRight size={20} aria-hidden="true" className="ml-2" />
-                    </Link>
-                </div>
+                </ul>
             </div>
         </section>
     );

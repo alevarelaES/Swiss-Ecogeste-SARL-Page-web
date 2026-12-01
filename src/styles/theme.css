@@ -95,14 +95,16 @@
   --z-skip-link: 100; /* lien « Aller au contenu », au focus */
   /* Place occupée par le bandeau cookies tant qu'il est affiché (règle plus bas) */
   --cookie-banner-reserve: 0px;
-  /* Hauteur minimale du Hero : l'écran, moins le bandeau cookies (il s'allonge si son contenu ne tient pas) */
-  --hero-height: calc(100svh - var(--cookie-banner-reserve));
+  /* Hauteur minimale du Hero, moins le bandeau cookies (il s'allonge si son contenu ne tient pas).
+     Sur téléphone, 85 % de l'écran : le début de la section suivante montre qu'il y a une suite */
+  --hero-height: calc(85svh - var(--cookie-banner-reserve));
   /* Hauteur de la navigation fixe une fois la page défilée : les ancres s'arrêtent dessous */
   --nav-height: 5rem; /* py-3 + logo h-14 */
 }
 
 @media (min-width: 768px) {
   :root {
+    --hero-height: calc(100svh - var(--cookie-banner-reserve));
     --nav-height: 5.5rem; /* logo h-16 */
   }
 }
@@ -111,6 +113,12 @@
   :root {
     --nav-height: 6.5rem; /* logo h-20 */
   }
+}
+
+/* Polices : voir fonts.css. font-display sert aux titres (h1 à h3 par défaut, plus quelques chiffres) */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -200,6 +208,8 @@
   h2,
   h3 {
     overflow-wrap: break-word;
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   :lang(de) :is(h1, h2, h3) {

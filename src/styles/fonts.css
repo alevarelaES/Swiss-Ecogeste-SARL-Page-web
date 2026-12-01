@@ -1,0 +1,9 @@
+/*
+ * Polices auto-hébergées (servies par le site, aucune requête à un tiers, compatible avec la CSP).
+ * Sans elles, chaque appareil prenait sa police système : rendu différent sous Windows, macOS et
+ * Android, et lettres mal espacées sous Windows.
+ * - Archivo (titres) : grotesque robuste et un peu technique, lisible en gras, mots allemands longs compris.
+ * - Public Sans (texte) : neutre, très lisible aux petites tailles et pour un public âgé.
+ */
+@import '@fontsource-variable/archivo/wght.css';
+@import '@fontsource-variable/public-sans/wght.css';

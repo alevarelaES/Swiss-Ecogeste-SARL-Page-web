@@ -17,6 +17,8 @@
     "clean:sanity": "npx tsx scripts/clean-invalid-documents.ts"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.8",
+    "@fontsource-variable/public-sans": "^5.2.7",
     "@portabletext/react": "^6.0.2",
     "@radix-ui/react-slot": "1.1.2",
     "@sanity/client": "^7.14.1",

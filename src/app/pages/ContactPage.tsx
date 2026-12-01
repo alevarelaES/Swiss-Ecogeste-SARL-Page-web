@@ -13,14 +13,14 @@ const ContactPage = () => {
     const pageData = useSanityData<ContactPageContent | null>(`contactPage:${language}`, () => getContactPage(language)) ?? {};
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="pt-24 md:pt-32 pb-4">
             <SEO
                 title={pageData.seoTitle || t('contact_page.seo_title')}
                 description={pageData.seoDescription || t('contact_page.seo_description')}
             />
-            <div className="max-w-7xl mx-auto px-6 mb-8 text-center">
+            <div className="max-w-7xl mx-auto px-6 mb-2 md:mb-4 text-center">
                 <Reveal>
-                    <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    <h1 className="text-[2rem] md:text-5xl font-extrabold text-gray-900 mb-3">
                         {pageData.heroTitle || t('contact_page.title')}
                     </h1>
                     <p className="text-gray-800 max-w-2xl mx-auto text-lg">

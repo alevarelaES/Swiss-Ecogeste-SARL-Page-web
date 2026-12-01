@@ -84,18 +84,18 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
             </div>
-            <div className="max-w-7xl mx-auto px-6 text-center mb-16 relative z-10">
+            <div className="max-w-7xl mx-auto px-6 text-center mb-6 md:mb-8 relative z-10">
                 <div className="flex flex-col items-center gap-3">
                     <span className="h-1.5 w-12 bg-amber-500 rounded-full"></span>
-                    <h3 className="text-[#1b5e39] font-black text-xl tracking-[0.1em] uppercase">
+                    <h3 className="text-[var(--primary)] font-bold text-lg md:text-xl leading-snug text-balance">
                         {sectionTitle || t('partners.title')}
                     </h3>
                 </div>
             </div>
 
             <div className="relative">
-                <div className="absolute left-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-r from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
-                <div className="absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-gradient-to-l from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute left-0 top-0 bottom-0 w-12 md:w-48 bg-gradient-to-r from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute right-0 top-0 bottom-0 w-12 md:w-48 bg-gradient-to-l from-[#f0f4f2] via-[#f0f4f2]/80 to-transparent z-10 pointer-events-none"></div>
 
                 <div
                     className="overflow-hidden cursor-grab active:cursor-grabbing"
@@ -114,7 +114,7 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 mt-4 flex justify-end relative z-10">
+            <div className="max-w-7xl mx-auto px-6 mt-2 flex justify-end relative z-10">
                 <PauseButton
                     paused={paused}
                     onToggle={toggle}
