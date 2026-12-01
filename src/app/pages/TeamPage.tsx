@@ -66,16 +66,13 @@ const TeamPage = () => {
             />
 
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#1b5e39]/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
-                <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#4ade80]/5 rounded-full blur-[80px] translate-y-1/3 -translate-x-1/4"></div>
             </div>
 
             <div className="relative z-10 pt-20 pb-0">
 
                 {/* ── Hero ── */}
-                <div className="relative pb-16 pt-12 overflow-hidden">
+                <div className="relative pb-10 md:pb-14 pt-10 overflow-hidden">
                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-                    <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-[#1b5e39] opacity-10 blur-[100px]"></div>
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
@@ -83,12 +80,12 @@ const TeamPage = () => {
                                 <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-4 bg-[#e8f5e9] px-4 py-1.5 rounded-full">
                                     {content.heroLabel}
                                 </span>
-                                <h1 className="text-4xl md:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
+                                <h1 className="text-[2rem] md:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight mb-4">
                                     {content.heroTitle}
                                 </h1>
                                 <div className="w-20 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
                             </div>
-                            <p className="text-gray-800 text-xl md:text-2xl leading-relaxed text-justify">
+                            <p className="text-gray-800 text-lg md:text-xl leading-relaxed text-left md:text-center max-w-3xl mx-auto">
                                 {content.heroIntro}
                             </p>
                         </Reveal>
@@ -96,9 +93,9 @@ const TeamPage = () => {
                 </div>
 
                 {/* ── Mission & Présence ── */}
-                <div className="relative py-16 bg-white border-t border-gray-100">
+                <div className="relative py-12 md:py-16 bg-white border-t border-gray-100">
                     <div className="max-w-7xl mx-auto px-6">
-                        <div className="grid lg:grid-cols-2 gap-16 items-start">
+                        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
                             {/* Mission */}
                             <Reveal>
@@ -106,14 +103,14 @@ const TeamPage = () => {
                                     <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-sm mb-3 block">
                                         {content.missionLabel}
                                     </span>
-                                    <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 leading-tight">
+                                    <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 mb-5 leading-tight">
                                         {content.missionTitle}
                                     </h2>
                                     <div className="w-12 h-1 bg-amber-400 rounded-full mb-6"></div>
-                                    <p className="text-gray-800 text-lg leading-relaxed mb-4 text-justify">
+                                    <p className="text-gray-800 text-lg leading-relaxed mb-4">
                                         {content.missionText}
                                     </p>
-                                    <p className="text-gray-700 text-base leading-relaxed text-justify">
+                                    <p className="text-gray-700 text-base leading-relaxed">
                                         {content.missionText2}
                                     </p>
                                 </div>
@@ -125,13 +122,13 @@ const TeamPage = () => {
                                     <span className="text-[#1b5e39] font-bold tracking-wider uppercase text-sm mb-3 block">
                                         {content.presenceLabel}
                                     </span>
-                                    <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 leading-tight">
+                                    <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 mb-5 leading-tight">
                                         {content.presenceTitle}
                                     </h2>
                                     <div className="w-12 h-1 bg-amber-400 rounded-full mb-6"></div>
                                     <div className="flex items-start gap-3 mb-6">
                                         <MapPin size={20} className="text-[#1b5e39] mt-1 shrink-0" />
-                                        <p className="text-gray-800 text-lg leading-relaxed text-justify">
+                                        <p className="text-gray-800 text-lg leading-relaxed">
                                             {content.presenceText}
                                         </p>
                                     </div>
@@ -179,17 +176,14 @@ const TeamPage = () => {
                 </div>
 
 {/* ── Notre équipe ── */}
-                <div className="relative py-16 pb-20 bg-[#E8F2EB]">
+                <div className="relative py-12 md:py-16 bg-[#E8F2EB]">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
-                            <div className="text-center mb-12">
-                                <span className="inline-block text-[#1b5e39] font-bold tracking-wider text-sm uppercase mb-3 bg-white px-4 py-1.5 rounded-full">
-                                    {content.teamTitle}
-                                </span>
-                                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mt-4 mb-4">
+                            <div className="text-center mb-8 md:mb-10">
+                                <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
                                     {content.teamTitle}
                                 </h2>
-                                <p className="text-gray-800 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                                <p className="text-gray-800 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
                                     {content.teamSubtitle}
                                 </p>
                             </div>
@@ -201,14 +195,12 @@ const TeamPage = () => {
                 {/* ── Valeurs ── */}
                 <div className="relative py-16 md:py-20 bg-cover bg-center overflow-hidden -mb-1" style={{ backgroundImage: `url('/images/fond_values_section.webp')` }}>
                     <div className="absolute inset-0 bg-[#FBF6EA]/90"></div>
-                    <div className="absolute top-10 right-10 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl"></div>
-                    <div className="absolute bottom-10 left-10 w-24 h-24 bg-amber-500/8 rounded-full blur-xl"></div>
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <Reveal>
                             <div className="grid lg:grid-cols-12 gap-12">
                                 <div className="lg:col-span-4 lg:sticky lg:top-24 h-fit">
-                                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+                                    <h2 className="text-[1.75rem] md:text-4xl font-extrabold text-gray-900 tracking-tight mb-5">
                                         {content.valeursTitle}
                                     </h2>
                                     <div className="w-20 h-1.5 bg-amber-400 mb-8 rounded-full"></div>
@@ -223,16 +215,16 @@ const TeamPage = () => {
                                             const item = content.valeursItems[idx];
                                             if (!item) return null;
                                             return (
-                                                <div key={idx} className="group p-6 bg-white border border-amber-200/70 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300">
+                                                <div key={idx} className="group p-5 md:p-6 bg-white border border-amber-200/70 rounded-lg">
                                                     <div className="flex items-start gap-4">
                                                         <div className="w-10 h-10 bg-[#1b5e39]/5 rounded-lg flex items-center justify-center text-[#1b5e39] group-hover:bg-[#1b5e39] group-hover:text-white transition-colors duration-300 shrink-0">
                                                             <Icon size={20} strokeWidth={2} />
                                                         </div>
                                                         <div>
-                                                            <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
+                                                            <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1.5">
                                                                 {item.title}
                                                             </h3>
-                                                            <p className="text-gray-800 text-base md:text-lg leading-relaxed">
+                                                            <p className="text-gray-800 text-base leading-relaxed">
                                                                 {item.description}
                                                             </p>
                                                         </div>
