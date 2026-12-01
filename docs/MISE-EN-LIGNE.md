@@ -25,8 +25,9 @@ L'ancien WordPress n'est ni modifié ni supprimé : il reste dans son dossier, c
 1. Manager Infomaniak → Hébergement Web → l'hébergement actuel → **Ajouter un site**.
 2. Choisir un sous-domaine de test, par exemple `nouveau.swissecogestes.ch` (Infomaniak crée l'entrée
    DNS), sans installer d'application (ni WordPress ni autre CMS).
-3. Dans les réglages du site : **PHP 8.1** (ou plus récent), certificat **Let's Encrypt** activé.
-4. Noter le **dossier** du site affiché par le Manager (par exemple `sites/nouveau.swissecogestes.ch`).
+3. Dans les réglages du site : **PHP 8.4** (le formulaire fonctionne dès PHP 8.1), certificat
+   **Let's Encrypt** activé.
+4. Noter le **dossier** du site affiché par le Manager (ici `/sites/nouveau.swissecogestes.ch`).
    C'est la racine web, où le déploiement écrit. Le formulaire y crée lui-même un dossier
    `.contact-rate-limit` (compteurs anti-abus), interdit en HTTP et jamais effacé par le déploiement.
 
@@ -37,15 +38,15 @@ compris). Seul un utilisateur **FTP** peut être limité à un dossier ; le dép
 FTPS (FTP chiffré par TLS, certificat du serveur vérifié).
 
 1. Manager → Hébergement Web → **FTP / SSH** → **Ajouter un utilisateur FTP** réservé au
-   déploiement (par exemple `deploiement-site`) :
-   - accès **limité au dossier du site** noté à l'étape 1 ;
+   déploiement, **sans accès SSH** (ici `bb9o2_Swiss_Ecogeste`) :
+   - accès **limité au dossier du site** noté à l'étape 1 (`/sites/nouveau.swissecogestes.ch`) ;
    - droits en lecture et écriture ;
    - un mot de passe long et aléatoire (généré par un gestionnaire de mots de passe), utilisé
      nulle part ailleurs.
 2. Vérifier le chemin vu par cet utilisateur, avec un client FTP (FileZilla : protocole « FTP »,
    chiffrement « Connexion FTP explicite sur TLS », hôte `bb9o2.ftp.infomaniak.com`). À la connexion,
-   l'utilisateur restreint voit directement le contenu du dossier du site : le chemin cible est
-   alors `/`. Si un dossier intermédiaire apparaît, noter le chemin jusqu'au dossier du site.
+   l'utilisateur restreint voit directement le contenu de `/sites/nouveau.swissecogestes.ch` : pour
+   lui, la racine du site est `/`, et c'est la valeur de `INFOMANIAK_TARGET_DIR`.
    FileZilla doit accepter le certificat sans avertissement : s'il en affiche un, le signaler avant
    d'aller plus loin (le déploiement refuse un certificat non vérifié).
 
@@ -56,9 +57,9 @@ GitHub → dépôt → Settings → Environments → **New environment** `produc
 | Type     | Nom                        | Valeur                                                          |
 |----------|----------------------------|-----------------------------------------------------------------|
 | Secret   | `INFOMANIAK_FTP_HOST`      | `bb9o2.ftp.infomaniak.com`                                       |
-| Secret   | `INFOMANIAK_FTP_USER`      | l'utilisateur FTP créé à l'étape 2                               |
+| Secret   | `INFOMANIAK_FTP_USER`      | l'utilisateur FTP créé à l'étape 2 (`bb9o2_Swiss_Ecogeste`)      |
 | Secret   | `INFOMANIAK_FTP_PASSWORD`  | son mot de passe                                                 |
-| Secret   | `INFOMANIAK_TARGET_DIR`    | le chemin vu par cet utilisateur, en principe `/`                |
+| Secret   | `INFOMANIAK_TARGET_DIR`    | `/` (la racine du site, vue par l'utilisateur FTP restreint)     |
 | Variable | `INFOMANIAK_SITE_URL`      | `https://nouveau.swissecogestes.ch` (plus tard : `https://swissecogestes.ch`) |
 
 Le mot de passe n'apparaît jamais dans les journaux du workflow. Le déploiement efface du dossier

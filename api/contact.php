@@ -1,5 +1,5 @@
 <?php
-// Formulaire de contact pour l'Hébergement Web Infomaniak (Apache + PHP 8.1).
+// Formulaire de contact pour l'Hébergement Web Infomaniak (Apache + PHP 8.4 ; compatible dès PHP 8.1).
 // Même contrat que api/contact.ts (fonction Vercel) : mêmes champs, limites et réponses JSON.
 // Envoi par mail() de PHP, sans mot de passe : l'hébergement relaie le message.
 
