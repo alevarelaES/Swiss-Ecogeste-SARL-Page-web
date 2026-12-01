@@ -84,18 +84,21 @@ const About = () => {
 
                     <div className="relative flex justify-center w-full">
                         <Reveal delay={0.2}>
-                            <div className="relative aspect-[4/3] md:aspect-square bg-white shadow-lg border border-gray-100 w-full max-w-md mx-auto rounded-none overflow-hidden">
-                                <img src={BACKGROUND_IMAGES.aboutMain} srcSet={srcSetFor(BACKGROUND_IMAGES.aboutMain, CARD_WIDTHS)} sizes="(min-width: 768px) 448px, calc(100vw - 3rem)" alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                            </div>
-                            <div className="absolute -bottom-6 right-0 left-0 mx-auto md:left-auto md:-bottom-10 md:-right-10 bg-white p-5 md:p-7 rounded-none shadow-lg max-w-[88%] md:max-w-xs border border-gray-100 text-left">
-                                {/* Coins décoratifs jaunes */}
-                                <div className="absolute top-3 right-3 w-6 h-[1px] bg-amber-500 opacity-60"></div>
-                                <div className="absolute top-3 right-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
-                                <div className="absolute bottom-3 left-3 w-6 h-[1px] bg-amber-500 opacity-60"></div>
-                                <div className="absolute bottom-3 left-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
+                            {/* La citation se place par rapport à la photo, pas à la colonne : elle ne sort plus de la section */}
+                            <div className="relative w-full max-w-md mx-auto">
+                                <div className="relative aspect-[4/3] md:aspect-square bg-white shadow-lg border border-gray-100 w-full max-w-md mx-auto rounded-none overflow-hidden">
+                                    <img src={BACKGROUND_IMAGES.aboutMain} srcSet={srcSetFor(BACKGROUND_IMAGES.aboutMain, CARD_WIDTHS)} sizes="(min-width: 768px) 448px, calc(100vw - 3rem)" alt={t('a11y.about_image')} width={1000} height={1000} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="absolute -bottom-6 right-0 left-0 mx-auto md:left-auto md:-bottom-10 md:-right-10 lg:-right-4 bg-white p-5 md:p-7 rounded-none shadow-lg max-w-[88%] md:max-w-xs border border-gray-100 text-left">
+                                    {/* Coins décoratifs jaunes */}
+                                    <div className="absolute top-3 right-3 w-6 h-[1px] bg-amber-500 opacity-60"></div>
+                                    <div className="absolute top-3 right-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
+                                    <div className="absolute bottom-3 left-3 w-6 h-[1px] bg-amber-500 opacity-60"></div>
+                                    <div className="absolute bottom-3 left-3 w-[1px] h-6 bg-amber-500 opacity-60"></div>
 
-                                <p className="text-gray-900 font-semibold text-base italic leading-relaxed mb-3">"{aboutContent.quote}"</p>
-                                <p className="text-gray-700 text-sm font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
+                                    <p className="text-gray-900 font-semibold text-base italic leading-relaxed mb-3">"{aboutContent.quote}"</p>
+                                    <p className="text-gray-700 text-sm font-bold tracking-wide">{aboutContent.quoteAuthor}</p>
+                                </div>
                             </div>
                         </Reveal>
                     </div>
