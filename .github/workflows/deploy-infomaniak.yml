@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 20
     environment: production
     env:
-      SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
-      SSH_USER: ${{ secrets.INFOMANIAK_SSH_USER }}
-      SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
-      SSH_KNOWN_HOSTS: ${{ secrets.INFOMANIAK_SSH_KNOWN_HOSTS }}
+      FTP_HOST: ${{ secrets.INFOMANIAK_FTP_HOST }}
+      FTP_USER: ${{ secrets.INFOMANIAK_FTP_USER }}
+      # Lu par lftp (--env-password) : le mot de passe n'apparaît ni dans la commande ni dans le journal.
+      LFTP_PASSWORD: ${{ secrets.INFOMANIAK_FTP_PASSWORD }}
       TARGET_DIR: ${{ secrets.INFOMANIAK_TARGET_DIR }}
       SITE_URL: ${{ vars.INFOMANIAK_SITE_URL }}
     steps:
@@ -34,9 +34,10 @@ jobs:
         id: config
         run: |
           missing=""
-          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS TARGET_DIR; do
-            [ -n "${!name}" ] || missing="$missing INFOMANIAK_$name"
-          done
+          [ -n "$FTP_HOST" ] || missing="$missing INFOMANIAK_FTP_HOST"
+          [ -n "$FTP_USER" ] || missing="$missing INFOMANIAK_FTP_USER"
+          [ -n "$LFTP_PASSWORD" ] || missing="$missing INFOMANIAK_FTP_PASSWORD"
+          [ -n "$TARGET_DIR" ] || missing="$missing INFOMANIAK_TARGET_DIR"
           if [ -n "$missing" ]; then
             echo "::notice title=Déploiement ignoré::Secrets manquants dans l'environnement production :$missing"
             echo "ready=false" >> "$GITHUB_OUTPUT"
@@ -63,32 +64,42 @@ jobs:
         if: steps.config.outputs.ready == 'true'
         run: npm run build
 
-      - name: Préparer la connexion SSH
+      # mirror --delete viderait le site distant si dist/ était incomplet.
+      - name: Vérifier dist/ avant l'envoi
         if: steps.config.outputs.ready == 'true'
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 644 ~/.ssh/known_hosts
+          for file in index.html fr.html .htaccess api/contact.php sitemap.xml; do
+            [ -s "dist/$file" ] || { echo "::error::dist/$file absent : déploiement annulé"; exit 1; }
+          done
+          case "$TARGET_DIR" in
+            *[\;\"\'\`\$]* | *$'\n'*) echo "::error::INFOMANIAK_TARGET_DIR contient un caractère interdit"; exit 1 ;;
+          esac
 
-      # --delete-after et --delay-updates : les anciens fichiers restent servis jusqu'à la fin
-      # de l'envoi. Les règles P protègent ce qu'Infomaniak peut placer dans la racine du site.
-      # Le dossier de limitation du débit du formulaire est hors de cette racine (api/contact.php).
-      - name: Envoyer dist/ par rsync
+      - name: Installer lftp
+        if: steps.config.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # FTPS explicite (AUTH TLS) obligatoire, certificat du serveur vérifié.
+      # Exclus de l'envoi et de la suppression : les compteurs du formulaire (créés par
+      # api/contact.php) et ce qu'Infomaniak peut placer dans la racine du site.
+      - name: Envoyer dist/ par FTPS
         if: steps.config.outputs.ready == 'true'
         run: |
-          rsync --recursive --links --times --compress --checksum \
-            --delete-after --delay-updates \
-            --chmod=D755,F644 \
-            --filter='P /.well-known/' \
-            --filter='P /.user.ini' \
-            -e "ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o IdentitiesOnly=yes" \
-            dist/ "$SSH_USER@$SSH_HOST:${TARGET_DIR%/}/"
-
-      - name: Supprimer la clé
-        if: always() && steps.config.outputs.ready == 'true'
-        run: rm -f ~/.ssh/deploy_key
+          lftp --env-password -u "$FTP_USER" "ftp://$FTP_HOST" <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          set cmd:fail-exit true
+          mirror --reverse --delete --no-perms --parallel=4 --verbose=1 \
+            --exclude '^\.contact-rate-limit/' \
+            --exclude '^\.well-known/' \
+            --exclude '^\.user\.ini$' \
+            dist/ "$TARGET_DIR"
+          bye
+          EOF
 
       - name: Contrôler le site en ligne
         if: steps.config.outputs.ready == 'true'

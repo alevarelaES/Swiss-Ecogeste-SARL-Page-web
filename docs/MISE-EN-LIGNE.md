@@ -14,7 +14,7 @@ Le site est entièrement statique : `npm run build` produit `dist/`, servi tel q
 build y ajoute `dist/.htaccess` (généré depuis `vercel.json` : redirections, en-têtes de sécurité,
 cache, adresses sans `.html`, HTTPS, `www` → domaine nu, `noindex` hors production) et
 `dist/api/contact.php` (le formulaire, envoyé avec la fonction `mail()` de PHP, sans mot de passe).
-Le workflow GitHub `Déploiement Infomaniak` compile le site et l'envoie par SSH à chaque push sur
+Le workflow GitHub `Déploiement Infomaniak` compile le site et l'envoie par FTPS à chaque push sur
 `main`, à chaque publication dans Sanity, ou à la demande. Tant que ses secrets ne sont pas
 renseignés, il se termine en vert sans rien envoyer.
 
@@ -27,51 +27,43 @@ L'ancien WordPress n'est ni modifié ni supprimé : il reste dans son dossier, c
    DNS), sans installer d'application (ni WordPress ni autre CMS).
 3. Dans les réglages du site : **PHP 8.1** (ou plus récent), certificat **Let's Encrypt** activé.
 4. Noter le **dossier** du site affiché par le Manager (par exemple `sites/nouveau.swissecogestes.ch`).
-   C'est la racine web, où le déploiement écrit ; le formulaire range ses compteurs anti-abus dans le
-   dossier parent (`.contact-rate-limit`), jamais servi ni effacé par le déploiement.
+   C'est la racine web, où le déploiement écrit. Le formulaire y crée lui-même un dossier
+   `.contact-rate-limit` (compteurs anti-abus), interdit en HTTP et jamais effacé par le déploiement.
 
-### 2. Accès SSH pour le déploiement
+### 2. Utilisateur FTP pour le déploiement
 
-1. Manager → Hébergement Web → **FTP / SSH** → créer un utilisateur réservé au déploiement, avec
-   l'accès SSH activé et limité au dossier du site noté plus haut.
-2. Sur votre PC, générer une paire de clés dédiée (sans phrase de passe, elle sera utilisée par GitHub) :
+Pas de SSH : chez Infomaniak, un utilisateur SSH accède à tout l'hébergement (ancien WordPress
+compris). Seul un utilisateur **FTP** peut être limité à un dossier ; le déploiement passe donc par
+FTPS (FTP chiffré par TLS, certificat du serveur vérifié).
 
-   ```
-   ssh-keygen -t ed25519 -C "deploiement-github" -f deploiement_infomaniak -N ""
-   ```
-
-   Cela crée `deploiement_infomaniak` (clé **privée**) et `deploiement_infomaniak.pub` (clé publique).
-3. Ajouter le contenu de `deploiement_infomaniak.pub` à cet utilisateur SSH dans le Manager (clés SSH).
-   À défaut, se connecter une fois avec son mot de passe et l'ajouter à la fin de
-   `~/.ssh/authorized_keys`.
-4. Récupérer l'empreinte du serveur :
-
-   ```
-   ssh-keyscan bb9o2.ftp.infomaniak.com
-   ```
-
-   Garder toutes les lignes affichées. Pour s'assurer qu'elles viennent bien d'Infomaniak, se connecter
-   une fois à la main (`ssh utilisateur@bb9o2.ftp.infomaniak.com`) et vérifier que l'empreinte
-   annoncée correspond (`ssh-keygen -lf` sur les lignes copiées).
-5. Vérifier le chemin de destination : une fois connecté, `pwd` puis `ls` indiquent où se trouve le
-   dossier du site par rapport au dossier de connexion. Le chemin peut être relatif à ce dossier
-   (par exemple `sites/nouveau.swissecogestes.ch`) ou absolu.
+1. Manager → Hébergement Web → **FTP / SSH** → **Ajouter un utilisateur FTP** réservé au
+   déploiement (par exemple `deploiement-site`) :
+   - accès **limité au dossier du site** noté à l'étape 1 ;
+   - droits en lecture et écriture ;
+   - un mot de passe long et aléatoire (généré par un gestionnaire de mots de passe), utilisé
+     nulle part ailleurs.
+2. Vérifier le chemin vu par cet utilisateur, avec un client FTP (FileZilla : protocole « FTP »,
+   chiffrement « Connexion FTP explicite sur TLS », hôte `bb9o2.ftp.infomaniak.com`). À la connexion,
+   l'utilisateur restreint voit directement le contenu du dossier du site : le chemin cible est
+   alors `/`. Si un dossier intermédiaire apparaît, noter le chemin jusqu'au dossier du site.
+   FileZilla doit accepter le certificat sans avertissement : s'il en affiche un, le signaler avant
+   d'aller plus loin (le déploiement refuse un certificat non vérifié).
 
 ### 3. Secrets GitHub
 
 GitHub → dépôt → Settings → Environments → **New environment** `production` (s'il n'existe pas), puis :
 
-| Type     | Nom                          | Valeur                                                      |
-|----------|------------------------------|-------------------------------------------------------------|
-| Secret   | `INFOMANIAK_SSH_HOST`        | `bb9o2.ftp.infomaniak.com`                                   |
-| Secret   | `INFOMANIAK_SSH_USER`        | l'utilisateur SSH créé à l'étape 2                           |
-| Secret   | `INFOMANIAK_SSH_KEY`         | tout le contenu du fichier `deploiement_infomaniak` (privé)  |
-| Secret   | `INFOMANIAK_SSH_KNOWN_HOSTS` | les lignes affichées par `ssh-keyscan`                       |
-| Secret   | `INFOMANIAK_TARGET_DIR`      | le dossier du site, ex. `sites/nouveau.swissecogestes.ch`    |
-| Variable | `INFOMANIAK_SITE_URL`        | `https://nouveau.swissecogestes.ch` (plus tard : `https://swissecogestes.ch`) |
+| Type     | Nom                        | Valeur                                                          |
+|----------|----------------------------|-----------------------------------------------------------------|
+| Secret   | `INFOMANIAK_FTP_HOST`      | `bb9o2.ftp.infomaniak.com`                                       |
+| Secret   | `INFOMANIAK_FTP_USER`      | l'utilisateur FTP créé à l'étape 2                               |
+| Secret   | `INFOMANIAK_FTP_PASSWORD`  | son mot de passe                                                 |
+| Secret   | `INFOMANIAK_TARGET_DIR`    | le chemin vu par cet utilisateur, en principe `/`                |
+| Variable | `INFOMANIAK_SITE_URL`      | `https://nouveau.swissecogestes.ch` (plus tard : `https://swissecogestes.ch`) |
 
-Supprimer ensuite la clé privée de votre PC, ou la ranger dans un gestionnaire de mots de passe.
-Le déploiement efface de la racine du site tout fichier absent de `dist/` : ne rien y déposer à la main.
+Le mot de passe n'apparaît jamais dans les journaux du workflow. Le déploiement efface du dossier
+du site tout fichier absent de `dist/` (sauf `.contact-rate-limit`, `.well-known` et `.user.ini`) :
+ne rien y déposer à la main. Il refuse de partir si le build est incomplet, pour ne jamais vider le site.
 
 ### 4. Premier déploiement et tests
 
