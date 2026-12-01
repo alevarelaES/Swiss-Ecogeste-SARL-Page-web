@@ -320,3 +320,69 @@ html:not(.cookie-choice-made):has([data-cookie-banner]) {
 html:has(#menu-mobile) [data-cookie-banner] {
   visibility: hidden;
 }
+
+/*
+ * Rangée de cartes (solutions, articles de l'accueil).
+ * Par défaut, une grille qui s'enroule : tout est visible, à la souris comme au clavier.
+ * Seulement sur un petit écran tactile (doigt, moins de 768 px), elle devient une rangée qui
+ * défile au doigt, la carte suivante dépassant pour montrer qu'il y a une suite. Une fenêtre
+ * d'ordinateur étroite (ou agrandie par la mise à l'échelle de Windows) garde la grille.
+ * Le nombre de colonnes se règle dans le composant (md:grid-cols-2…).
+ * .rangee-cartes__masquee-intermediaire : carte cachée entre 640 et 1023 px, où la grille
+ * n'a que deux colonnes (évite une carte seule sur sa ligne).
+ */
+@layer components {
+  .rangee-cartes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .rangee-cartes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rangee-cartes__masquee-intermediaire {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .rangee-cartes {
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rangee-cartes__masquee-intermediaire {
+      display: block;
+    }
+  }
+
+  @media (pointer: coarse) and (max-width: 767px) {
+    .rangee-cartes {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.5rem;
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      scrollbar-width: none;
+    }
+
+    .rangee-cartes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rangee-cartes > * {
+      flex: 0 0 82%;
+      max-width: 20rem;
+      scroll-snap-align: start;
+    }
+
+    .rangee-cartes__masquee-intermediaire {
+      display: block;
+    }
+  }
+}

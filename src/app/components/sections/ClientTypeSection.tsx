@@ -57,17 +57,17 @@ const ClientTypeSection = () => {
                     </div>
                 </Reveal>
 
-                {/* Téléphone : rangée qui défile au doigt (la carte suivante dépasse) au lieu de quatre cartes empilées */}
-                <ul className="-mx-6 px-6 scroll-px-6 flex md:grid md:mx-0 md:px-0 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {/* Grille (2 colonnes, 4 dès 1280 px) ; rangée qui défile au doigt sur petit écran tactile (theme.css) */}
+                <ul className="rangee-cartes xl:grid-cols-4">
                     {clientTypes.map((client, index) => (
-                        <li key={client.id} className="w-[82%] max-w-80 md:w-auto md:max-w-none shrink-0 snap-start">
+                        <li key={client.id}>
                             <Link to={getLocalizedPath(client.link)} className="block h-full group">
                                 <div className="bg-white h-full flex flex-col border border-gray-200 transition-colors group-hover:border-[var(--primary)]/40">
                                     <div className="h-36 md:h-44 overflow-hidden relative">
                                         <img
                                             src={withWidth(client.image || fallbackImages[index % fallbackImages.length], 800)}
                                             srcSet={srcSetFor(client.image || fallbackImages[index % fallbackImages.length], CARD_WIDTHS)}
-                                            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                                            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
                                             alt=""
                                             loading="lazy"
                                             decoding="async"
