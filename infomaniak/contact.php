@@ -12,7 +12,11 @@ const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
 // Adresse absolue : l'image est chargée par la messagerie du destinataire, pas par le site.
-const LOGO_URL = 'https://swissecogestes.ch/Logo/Logo_EcoGeste_Sans_Fond.png';
+// Logo servi par le site qui a reçu la demande, pour qu'il s'affiche aussi avant la bascule du
+// domaine. Seuls les hôtes connus sont acceptés (l'en-tête Host vient du client).
+const LOGO_PATH = '/Logo/Logo_EcoGeste_Sans_Fond.png';
+const SITE_HOSTS = ['swissecogestes.ch', 'www.swissecogestes.ch', 'nouveau.swissecogestes.ch'];
+const DEFAULT_SITE_HOST = 'swissecogestes.ch';
 const LANGUAGE_NAMES = ['fr' => 'Français', 'en' => 'English', 'de' => 'Deutsch'];
 
 // Identifiants SMTP, hors dépôt : déposé par le propriétaire à la racine du site, interdit en HTTP
@@ -301,6 +305,13 @@ function smtpSend(array $config, string $to, string $subject, array $headers, st
     }
 }
 
+/** URL absolue du logo, sur l'hôte de la requête s'il fait partie des hôtes du site. */
+function logoUrl(): string
+{
+    $host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+    return 'https://' . (in_array($host, SITE_HOSTS, true) ? $host : DEFAULT_SITE_HOST) . LOGO_PATH;
+}
+
 function h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
@@ -352,7 +363,7 @@ function notificationMessage(array $fields, string $requestType, string $languag
     $message = nl2br(h($fields['message']), false);
     $reply = h(mailtoUrl($fields['email'], "Re: $subject"));
     $replyLabel = h("Répondre à $name");
-    $logo = h(LOGO_URL);
+    $logo = h(logoUrl());
 
     $html = <<<HTML
 <!DOCTYPE html>
@@ -503,3 +514,4 @@ try {
     respond(502, ['ok' => false, 'error' => 'server_error']);
 }
 respond(200, ['ok' => true]);
+
