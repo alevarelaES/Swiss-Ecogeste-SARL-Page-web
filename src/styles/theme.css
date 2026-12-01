@@ -113,6 +113,12 @@
   }
 }
 
+/* Polices : voir fonts.css. font-display sert aux titres (h1 à h3 par défaut, plus quelques chiffres) */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -200,6 +206,8 @@
   h2,
   h3 {
     overflow-wrap: break-word;
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   :lang(de) :is(h1, h2, h3) {
