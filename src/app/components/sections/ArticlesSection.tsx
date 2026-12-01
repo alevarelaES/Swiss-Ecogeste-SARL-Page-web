@@ -89,10 +89,11 @@ const ArticlesSection = () => {
                     </Link>
                 </div>
 
-                {/* Téléphone : rangée qui défile au doigt, comme les solutions */}
-                <ul className="-mx-6 px-6 scroll-px-6 flex md:grid md:mx-0 md:px-0 md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {articles.map((article) => (
-                        <li key={article.id} className="w-[82%] max-w-80 md:w-auto md:max-w-none shrink-0 snap-start">
+                {/* Grille (2 colonnes, 3 dès 1024 px) ; rangée qui défile au doigt sur petit écran tactile (theme.css).
+                    En deux colonnes, le troisième article est caché : « Tout voir » mène à la liste complète. */}
+                <ul className="rangee-cartes lg:grid-cols-3">
+                    {articles.map((article, index) => (
+                        <li key={article.id} className={index >= 2 ? 'rangee-cartes__masquee-intermediaire' : undefined}>
                             <Link
                                 to={getLocalizedPath(`/actualites/${article.slug}`)}
                                 state={{ from: getLocalizedPath('/#articles') }}
@@ -103,7 +104,7 @@ const ArticlesSection = () => {
                                         <img
                                             src={withWidth(article.imageUrl, 800)}
                                             srcSet={srcSetFor(article.imageUrl, CARD_WIDTHS)}
-                                            sizes="(min-width: 1280px) 400px, (min-width: 768px) calc((100vw - 6rem) / 3), 82vw"
+                                            sizes="(min-width: 1280px) 400px, (min-width: 1024px) calc((100vw - 6rem) / 3), (min-width: 640px) calc((100vw - 4.5rem) / 2), calc(100vw - 3rem)"
                                             alt=""
                                             loading="lazy"
                                             decoding="async"

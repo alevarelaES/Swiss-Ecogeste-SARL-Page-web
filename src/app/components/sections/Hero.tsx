@@ -144,7 +144,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                                 <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/65 to-transparent" />
                             </div>
 
-                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-16 lg:pb-28 select-none">
+                            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 sm:pt-28 md:pt-32 pb-14 md:pb-16 lg:pb-28 select-none">
                                 <div className="max-w-2xl text-left select-none">
                                     <SlideHeading
                                         first={index === 0}
@@ -211,6 +211,33 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                     ))}
                 </CarouselContent>
             </Carousel>
+
+            {/* Sous 1024 px, la barre des solutions est masquée : des points permettent de voir et choisir chaque diapo */}
+            {heroSlides.length > 1 && (
+                <div className="lg:hidden absolute bottom-1 inset-x-0 z-30 flex justify-center">
+                    {heroSlides.map((slide, idx) => {
+                        const isActive = currentSlide === idx;
+                        const position = t('a11y.slide', { current: idx + 1, total: heroSlides.length });
+                        return (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={() => goToSlide(idx)}
+                                aria-label={slide.label ? `${slide.label}, ${position}` : position}
+                                aria-current={isActive ? 'true' : undefined}
+                                className="group flex items-center justify-center w-11 h-11 rounded-full"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`block h-2.5 rounded-full transition-[width,background-color] duration-200 ${
+                                        isActive ? 'w-6 bg-white' : 'w-2.5 bg-white/50 group-hover:bg-white/80'
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
 
             {/* Barre des solutions, dès 1024 px : en dessous, les libellés longs ne tiennent pas sur une ligne */}
             <div className="hidden lg:block absolute bottom-0 left-0 right-0 z-30 bg-black/50 backdrop-blur-md border-t border-white/10">
