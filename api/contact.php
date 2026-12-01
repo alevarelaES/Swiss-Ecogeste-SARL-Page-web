@@ -11,9 +11,10 @@ const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
 
-// Dossier des compteurs par IP : hors de la racine web (le dossier parent du site), pour qu'il
-// ne soit ni servi ni effacé par le déploiement (rsync --delete n'agit que dans la racine).
-const RATE_LIMIT_DIR = __DIR__ . '/../../.contact-rate-limit';
+// Dossier des compteurs par IP. L'utilisateur FTP du déploiement est cantonné à la racine web,
+// le dossier y est donc placé : interdit en HTTP (voir rateLimitDirReady) et exclu du
+// « mirror --delete » du workflow de déploiement, qui ne l'efface pas.
+const RATE_LIMIT_DIR = __DIR__ . '/../.contact-rate-limit';
 
 const REQUEST_TYPES = ['Villa', 'Entreprise', 'Gérance/Régie', 'Propriétaire', 'Collectivité', 'Autre'];
 const LANGUAGES = ['fr', 'en', 'de'];
@@ -124,12 +125,23 @@ function toNumber(mixed $value): float
     return is_string($value) && is_numeric(trim($value)) ? (float) trim($value) : 0.0;
 }
 
+// Crée le dossier au besoin, avec un .htaccess qui en interdit l'accès en HTTP même si la règle
+// générale de .htaccess sur les fichiers cachés venait à changer.
+function rateLimitDirReady(): bool
+{
+    if (!is_dir(RATE_LIMIT_DIR) && !@mkdir(RATE_LIMIT_DIR, 0700, true) && !is_dir(RATE_LIMIT_DIR)) {
+        return false;
+    }
+    $guard = RATE_LIMIT_DIR . '/.htaccess';
+    return is_file($guard) || @file_put_contents($guard, "Require all denied\n") !== false;
+}
+
 // Fenêtre glissante par IP, dans un fichier par IP (empreinte, jamais l'adresse en clair).
 // Si le dossier est inutilisable, le formulaire reste ouvert : mieux vaut un message de trop
 // qu'un client qui ne peut plus écrire.
 function rateLimited(string $ip): bool
 {
-    if (!is_dir(RATE_LIMIT_DIR) && !@mkdir(RATE_LIMIT_DIR, 0700, true) && !is_dir(RATE_LIMIT_DIR)) {
+    if (!rateLimitDirReady()) {
         error_log('[contact] dossier de limitation du débit inutilisable');
         return false;
     }
