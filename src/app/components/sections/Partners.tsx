@@ -3,7 +3,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { useTranslation } from 'react-i18next';
 import { usePartners, type Partner } from '../../hooks/usePartners';
-import { useCarouselPause } from '../ui/useCarouselPause';
 
 // Les copies servent seulement à la boucle visuelle : masquées aux lecteurs d'écran et hors tabulation
 const PartnerLogo = ({ partner, isCopy }: { partner: Partner; isCopy: boolean }) => {
@@ -63,22 +62,18 @@ const Partners = ({ sectionTitle }: { sectionTitle?: string }) => {
     const { t } = useTranslation('common');
     const partners = usePartners();
 
-    const [emblaRef, emblaApi] = useEmblaCarousel(
+    const [emblaRef] = useEmblaCarousel(
         { loop: true, dragFree: true },
         [
             AutoScroll({
-                playOnInit: false,
+                // Défilement continu, sans arrêt au survol, au clic ni au focus
                 stopOnInteraction: false,
-                // Sans bouton pause : le défilement s'arrête au survol et au focus clavier, et ne démarre
-                // pas si l'utilisateur a demandé à réduire les animations (voir useCarouselPause).
-                stopOnMouseEnter: true,
-                stopOnFocusIn: true,
+                stopOnFocusIn: false,
                 speed: 1,
                 startDelay: 0
             })
         ]
     );
-    useCarouselPause(emblaApi, 'autoScroll');
 
 
     return (

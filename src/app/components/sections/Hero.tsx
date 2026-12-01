@@ -11,8 +11,6 @@ import {
     type CarouselApi,
 } from "../ui/carousel";
 import { useTranslation } from 'react-i18next';
-import { PauseButton } from '../ui/PauseButton';
-import { useCarouselPause } from '../ui/useCarouselPause';
 import { FULL_WIDTHS, croppedSrcSetFor, srcSetFor, withWidth } from '../ui/responsiveImage';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { getHeroSlides as getHardcodedHeroSlides } from '../../data/homePageContent';
@@ -54,7 +52,6 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
     const { getLocalizedPath } = useLocalizedPath();
     const [api, setApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
-    const { paused, toggle } = useCarouselPause(api, 'autoplay');
     // Les photos des diapos suivantes attendent la fin du chargement de la page
     const [loadAllSlides, setLoadAllSlides] = useState(false);
 
@@ -109,7 +106,7 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
             )}
             <Carousel
                 opts={{ loop: true }}
-                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false, playOnInit: false })]}
+                plugins={[Autoplay({ delay: 7000, stopOnInteraction: false })]}
                 setApi={setApi}
                 aria-label={t('a11y.hero_carousel')}
                 className="w-full h-full select-none"
@@ -214,12 +211,6 @@ const Hero = ({ slides: heroSlides }: { slides: ReturnType<typeof useHeroSlides>
                     ))}
                 </CarouselContent>
             </Carousel>
-
-            <PauseButton
-                paused={paused}
-                onToggle={toggle}
-                className="absolute z-30 right-4 bottom-4 lg:bottom-[4.5rem] bg-black/40 text-white backdrop-blur-md hover:bg-black/60"
-            />
 
             {/* Barre des solutions, dès 1024 px : en dessous, les libellés longs ne tiennent pas sur une ligne */}
             <div className="hidden lg:block absolute bottom-0 left-0 right-0 z-30 bg-black/50 backdrop-blur-md border-t border-white/10">
