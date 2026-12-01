@@ -1,7 +1,8 @@
 <?php
 // Formulaire de contact pour l'Hébergement Web Infomaniak (Apache + PHP 8.4 ; compatible dès PHP 8.1).
 // Même contrat que api/contact.ts (fonction Vercel) : mêmes champs, limites et réponses JSON.
-// Envoi par mail() de PHP, sans mot de passe : l'hébergement relaie le message.
+// Envoi par le SMTP Infomaniak (TLS implicite, AUTH LOGIN), avec les identifiants de
+// contact-config.php ; à défaut de ce fichier, par mail() si l'hébergement le permet.
 
 declare(strict_types=1);
 
@@ -10,6 +11,12 @@ ini_set('display_errors', '0');
 const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
+
+// Identifiants SMTP, hors dépôt : déposé par le propriétaire à la racine du site, interdit en HTTP
+// par .htaccess et exclu du « mirror --delete » du déploiement. Il retourne un tableau :
+// smtp_user, smtp_pass, et en option smtp_host, smtp_port, to, smtp_cafile.
+const CONFIG_FILE = __DIR__ . '/../contact-config.php';
+const SMTP_TIMEOUT_S = 15;
 
 // Dossier des compteurs par IP. L'utilisateur FTP du déploiement est cantonné à la racine web,
 // le dossier y est donc placé : interdit en HTTP (voir rateLimitDirReady) et exclu du
@@ -28,6 +35,21 @@ const PHONE_RE = '/^\+?[0-9]{7,15}$/';
 
 // « singleLine » : le champ peut finir dans un en-tête d'e-mail (nom, sujet, Reply-To),
 // donc tout retour à la ligne et tout caractère de contrôle en est retiré avant validation.
+final class SmtpException extends RuntimeException
+{
+}
+
+// Une erreur fatale imprévue ne doit pas laisser un 500 au corps vide : le front attend du JSON.
+register_shutdown_function(static function (): void {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true) && !headers_sent()) {
+        http_response_code(502);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo json_encode(['ok' => false, 'error' => 'server_error']);
+    }
+});
+
 const SCHEMA = [
     'fullName' => ['min' => 2, 'max' => 100, 'singleLine' => true, 'pattern' => null],
     'email' => ['min' => 3, 'max' => 254, 'singleLine' => true, 'pattern' => EMAIL_RE],
@@ -175,6 +197,107 @@ function rateLimited(string $ip): bool
     return count($recent) > RATE_LIMIT_MAX;
 }
 
+// Lit contact-config.php. Absent : null. Présent mais incomplet : exception, pour ne pas
+// basculer en silence sur mail().
+function loadConfig(): ?array
+{
+    if (!is_file(CONFIG_FILE)) {
+        return null;
+    }
+    $config = require CONFIG_FILE;
+    if (!is_array($config)
+        || !is_string($config['smtp_user'] ?? null) || $config['smtp_user'] === ''
+        || !is_string($config['smtp_pass'] ?? null) || $config['smtp_pass'] === '') {
+        throw new SmtpException('contact-config.php invalide');
+    }
+    return [
+        'user' => $config['smtp_user'],
+        'pass' => $config['smtp_pass'],
+        'host' => is_string($config['smtp_host'] ?? null) ? $config['smtp_host'] : 'mail.infomaniak.com',
+        'port' => is_int($config['smtp_port'] ?? null) ? $config['smtp_port'] : 465,
+        'to' => is_string($config['to'] ?? null) ? $config['to'] : CONTACT_TO,
+        'cafile' => is_string($config['smtp_cafile'] ?? null) ? $config['smtp_cafile'] : null,
+    ];
+}
+
+// Lit une réponse SMTP (éventuellement sur plusieurs lignes) et vérifie son code.
+function smtpExpect($socket, array $codes, string $step): void
+{
+    do {
+        $line = fgets($socket, 1024);
+        if ($line === false) {
+            $timedOut = stream_get_meta_data($socket)['timed_out'] ?? false;
+            throw new SmtpException($step . ($timedOut ? ' : délai dépassé' : ' : connexion fermée'));
+        }
+    } while (strlen($line) > 3 && $line[3] === '-');
+    $code = (int) substr($line, 0, 3);
+    if (!in_array($code, $codes, true)) {
+        throw new SmtpException("$step : code $code");
+    }
+}
+
+function smtpCommand($socket, string $command, array $codes, string $step): void
+{
+    if (fwrite($socket, $command . "\r\n") === false) {
+        throw new SmtpException("$step : écriture impossible");
+    }
+    smtpExpect($socket, $codes, $step);
+}
+
+// Client SMTP minimal : TLS implicite (port 465) avec certificat vérifié, AUTH LOGIN, un destinataire.
+function smtpSend(array $config, string $subject, array $headers, string $body): void
+{
+    $context = stream_context_create(['ssl' => array_filter([
+        'verify_peer' => true,
+        'verify_peer_name' => true,
+        'peer_name' => $config['host'],
+        'cafile' => $config['cafile'],
+    ], static fn ($value) => $value !== null)]);
+    $socket = @stream_socket_client(
+        "ssl://{$config['host']}:{$config['port']}",
+        $errno,
+        $errstr,
+        SMTP_TIMEOUT_S,
+        STREAM_CLIENT_CONNECT,
+        $context,
+    );
+    if ($socket === false) {
+        throw new SmtpException("connexion impossible (code $errno)");
+    }
+    stream_set_timeout($socket, SMTP_TIMEOUT_S);
+    try {
+        $helo = preg_replace('/[^A-Za-z0-9.-]/', '', (string) ($_SERVER['SERVER_NAME'] ?? '')) ?: 'localhost';
+        smtpExpect($socket, [220], 'accueil');
+        smtpCommand($socket, "EHLO $helo", [250], 'EHLO');
+        smtpCommand($socket, 'AUTH LOGIN', [334], 'AUTH');
+        smtpCommand($socket, base64_encode($config['user']), [334], 'AUTH utilisateur');
+        smtpCommand($socket, base64_encode($config['pass']), [235], 'AUTH mot de passe');
+        smtpCommand($socket, "MAIL FROM:<{$config['user']}>", [250], 'MAIL FROM');
+        smtpCommand($socket, "RCPT TO:<{$config['to']}>", [250, 251], 'RCPT TO');
+        smtpCommand($socket, 'DATA', [354], 'DATA');
+
+        $lines = [
+            'Date: ' . date(DATE_RFC2822),
+            'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . substr(strrchr($config['user'], '@') ?: '@localhost', 1) . '>',
+            'From: ' . encodeHeader(CONTACT_FROM_NAME) . ' <' . $config['user'] . '>',
+            'To: <' . $config['to'] . '>',
+            'Subject: ' . $subject,
+        ];
+        foreach ($headers as $name => $value) {
+            if ($name !== 'From') {
+                $lines[] = "$name: $value";
+            }
+        }
+        $message = implode("\r\n", $lines) . "\r\n\r\n" . preg_replace('/\r\n?|\n/', "\r\n", $body);
+        // Transparence SMTP (RFC 5321) : un point en début de ligne est doublé.
+        $message = preg_replace('/^\./m', '..', $message);
+        smtpCommand($socket, rtrim($message, "\r\n") . "\r\n.", [250], 'fin du message');
+        @fwrite($socket, "QUIT\r\n");
+    } finally {
+        fclose($socket);
+    }
+}
+
 // En-tête encodé selon la RFC 2047, découpé entre caractères pour rester sous 75 octets par mot.
 function encodeHeader(string $value): string
 {
@@ -243,9 +366,24 @@ $headers = [
 ];
 $subject = encodeHeader("[Site] $requestType – {$fields['fullName']}");
 
-if (!mail(CONTACT_TO, $subject, quoted_printable_encode($text), $headers)) {
-    // Aucune donnée du formulaire dans le journal.
-    error_log("[contact] échec de l'envoi");
+// Aucune donnée du formulaire ni aucun secret dans le journal : seulement l'étape en échec.
+try {
+    $config = loadConfig();
+    if ($config !== null) {
+        smtpSend($config, $subject, $headers, quoted_printable_encode($text));
+    } elseif (function_exists('mail')) {
+        if (!mail(CONTACT_TO, $subject, quoted_printable_encode($text), $headers)) {
+            throw new SmtpException('mail() a refusé le message');
+        }
+    } else {
+        error_log('[contact] configuration SMTP absente');
+        respond(502, ['ok' => false, 'error' => 'server_error']);
+    }
+} catch (SmtpException $error) {
+    error_log("[contact] échec de l'envoi : " . $error->getMessage());
+    respond(502, ['ok' => false, 'error' => 'server_error']);
+} catch (Throwable $error) {
+    error_log("[contact] échec de l'envoi : " . get_class($error));
     respond(502, ['ok' => false, 'error' => 'server_error']);
 }
 respond(200, ['ok' => true]);
