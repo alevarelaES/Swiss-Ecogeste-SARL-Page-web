@@ -16,8 +16,8 @@ Le site est entièrement statique : `npm run build` produit `dist/` (servi par V
 toute adresse qui correspond à un dossier, ce qui ferait boucler `/fr` si `fr.html` côtoyait un dossier
 `fr/`. Elle contient aussi `.htaccess` (généré depuis `vercel.json` : redirections, en-têtes de
 sécurité, cache, adresses sans `.html` servies depuis `pages/`, HTTPS, `www` → domaine nu, `noindex`
-hors production) et `api/contact.php` (le formulaire, envoyé avec la fonction `mail()` de PHP, sans
-mot de passe).
+hors production) et `api/contact.php` (le formulaire, envoyé par le SMTP Infomaniak avec les
+identifiants de `contact-config.php`, voir l'étape 4).
 Le workflow GitHub `Déploiement Infomaniak` compile le site et l'envoie par FTPS à chaque push sur
 `main`, à chaque publication dans Sanity, ou à la demande. Tant que ses secrets ne sont pas
 renseignés, il se termine en vert sans rien envoyer.
@@ -67,10 +67,52 @@ GitHub → dépôt → Settings → Environments → **New environment** `produc
 | Variable | `INFOMANIAK_SITE_URL`      | `https://nouveau.swissecogestes.ch` (plus tard : `https://swissecogestes.ch`) |
 
 Le mot de passe n'apparaît jamais dans les journaux du workflow. Le déploiement efface du dossier
-du site tout fichier absent de `dist-infomaniak/` (sauf `.contact-rate-limit`, `.well-known` et `.user.ini`) :
+du site tout fichier absent de `dist-infomaniak/` (sauf `contact-config.php`, `.contact-rate-limit`,
+`.well-known` et `.user.ini`) :
 ne rien y déposer à la main. Il refuse de partir si le build est incomplet, pour ne jamais vider le site.
 
-### 4. Premier déploiement et tests
+### 4. Identifiants du formulaire de contact
+
+Le formulaire envoie les messages par le serveur d'envoi d'Infomaniak (`mail.infomaniak.com`, port
+465, TLS), en s'identifiant avec la boîte `info@swissecogestes.ch`. Son mot de passe ne doit jamais
+entrer dans le dépôt GitHub : il est lu dans un fichier `contact-config.php` que vous déposez
+vous-même sur le site. Ce fichier n'est jamais servi aux visiteurs (bloqué par `.htaccess`) et le
+déploiement ne l'efface pas.
+
+1. Sur votre PC, créer un fichier texte nommé exactement `contact-config.php`, **en dehors** du
+   dossier du projet (par exemple sur le Bureau), avec ce contenu, en remplaçant uniquement le mot
+   de passe :
+
+   ```php
+   <?php
+   return [
+       'smtp_user' => 'info@swissecogestes.ch',
+       'smtp_pass' => 'LE_MOT_DE_PASSE_DE_LA_BOITE',
+   ];
+   ```
+
+   Options possibles, à ajouter dans le tableau seulement si besoin :
+   `'to' => 'autre@swissecogestes.ch'` (destinataire des demandes, par défaut
+   `info@swissecogestes.ch`), `'smtp_host'` (par défaut `mail.infomaniak.com`) et `'smtp_port'`
+   (par défaut `465`).
+
+   Si le compte Infomaniak a la **double authentification**, le mot de passe habituel ne fonctionne
+   pas pour l'envoi : créer un **mot de passe d'application** pour la boîte `info@swissecogestes.ch`
+   (dans le Manager, rubrique sécurité du compte ; l'aide Infomaniak « mot de passe d'application »
+   indique le chemin exact) et le mettre à la place.
+2. Manager → Hébergement Web → **WebFTP** (ou FileZilla avec l'utilisateur FTP de l'étape 2) :
+   ouvrir le dossier `/sites/nouveau.swissecogestes.ch` et y envoyer `contact-config.php`, à la
+   racine du site (à côté de `404.html` et du dossier `pages`).
+3. Vérifier qu'il n'est pas lisible depuis Internet : `https://nouveau.swissecogestes.ch/contact-config.php`
+   doit afficher une erreur (403).
+4. Supprimer le fichier de votre PC (ou le ranger dans un gestionnaire de mots de passe). Ne jamais le
+   placer dans le dossier du projet ni le committer : il figure dans `.gitignore` par sécurité.
+
+Sans ce fichier, le formulaire essaie la fonction `mail()` de PHP ; si l'hébergement l'a désactivée,
+chaque envoi échoue et le site affiche le message d'erreur avec l'adresse e-mail à contacter. Si le mot
+de passe change, remplacer simplement le fichier par le WebFTP.
+
+### 5. Premier déploiement et tests
 
 1. GitHub → Actions → **Déploiement Infomaniak** → Run workflow (branche `main`).
 2. Le job se termine par un contrôle de `/fr`, `/fr/contact`, `/de`, `/sitemap.xml` (200 attendu) et
@@ -83,11 +125,14 @@ ne rien y déposer à la main. Il refuse de partir si le build est incomplet, po
      (le site de test n'est pas indexé) et les en-têtes de sécurité (`Content-Security-Policy`…) ;
    - envoyer un message depuis la page Contact et vérifier sa réception dans `info@swissecogestes.ch`
      (regarder aussi les indésirables). « Répondre » doit viser l'adresse saisie dans le formulaire.
+     En cas d'échec, le journal d'erreurs PHP du site (Manager) indique l'étape en cause, par exemple
+     `[contact] échec de l'envoi : AUTH mot de passe : code 535` (mot de passe refusé) ou
+     `[contact] configuration SMTP absente`.
 
 Si toutes les pages répondent « 500 Internal Server Error », un module Apache utilisé par `.htaccess`
 n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 
-### 5. Reconstruire à chaque publication Sanity
+### 6. Reconstruire à chaque publication Sanity
 
 1. GitHub → Settings (de votre compte) → Developer settings → Personal access tokens →
    **Fine-grained tokens** → Generate new token :
@@ -104,7 +149,7 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 4. L'ancien webhook vers Vercel (deploy hook) : le supprimer si Vercel ne sert plus que les aperçus,
    le garder si la production y reste.
 
-### 6. Bascule de swissecogestes.ch
+### 7. Bascule de swissecogestes.ch
 
 1. Manager → Hébergement Web → le nouveau site → **Domaines** : lier `swissecogestes.ch` et
    `www.swissecogestes.ch` au nouveau site (en les retirant de l'ancien site WordPress, qui garde son
@@ -112,7 +157,7 @@ n'est pas disponible : consulter le journal d'erreurs du site dans le Manager.
 2. Ne toucher ni aux enregistrements MX, ni au SPF, ni à DKIM/DMARC, ni à la boîte mail.
 3. Dans GitHub, passer la variable `INFOMANIAK_SITE_URL` à `https://swissecogestes.ch`.
 
-### 7. Après la bascule
+### 8. Après la bascule
 
 1. `curl -sI https://swissecogestes.ch/fr` ne doit **pas** contenir `X-Robots-Tag` ;
    `curl -sI https://www.swissecogestes.ch/fr` doit rediriger (301) vers `https://swissecogestes.ch/fr`.

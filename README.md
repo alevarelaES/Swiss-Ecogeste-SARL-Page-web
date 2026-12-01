@@ -84,7 +84,8 @@ sans exécuter de JavaScript. Dans le navigateur, React reprend la main sur ce H
 ## Formulaire de contact
 
 Le formulaire envoie les demandes à `/api/contact`. En production (Infomaniak), `infomaniak/contact.php` (copié dans `dist-infomaniak/api/`)
-les transmet avec `mail()` de PHP, sans mot de passe ; les deux versions ont le même contrat (champs,
+les transmet par le SMTP Infomaniak avec les identifiants de `contact-config.php`, déposé à la main
+sur le site et jamais versionné (voir `docs/MISE-EN-LIGNE.md`) ; les deux versions ont le même contrat (champs,
 limites, réponses JSON). Sur Vercel, `api/contact.ts` passe par le SMTP Infomaniak, avec ces variables
 (Settings → Environment Variables) :
 
