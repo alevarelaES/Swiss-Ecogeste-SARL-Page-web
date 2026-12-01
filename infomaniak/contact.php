@@ -11,12 +11,10 @@ ini_set('display_errors', '0');
 const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
-// Adresse absolue : l'image est chargée par la messagerie du destinataire, pas par le site.
-// Logo servi par le site qui a reçu la demande, pour qu'il s'affiche aussi avant la bascule du
-// domaine. Seuls les hôtes connus sont acceptés (l'en-tête Host vient du client).
-const LOGO_PATH = '/Logo/Logo_EcoGeste_Sans_Fond.png';
-const SITE_HOSTS = ['swissecogestes.ch', 'www.swissecogestes.ch', 'nouveau.swissecogestes.ch'];
-const DEFAULT_SITE_HOST = 'swissecogestes.ch';
+// Logo joint à l'e-mail (image intégrée, cid:) et non chargé depuis le site : les messageries
+// bloquent par défaut les images distantes, et le domaine peut ne pas encore servir le site.
+const LOGO_FILE = __DIR__ . '/../Logo/Logo_EcoGeste_Sans_Fond.png';
+const LOGO_CID = 'logo@swissecogestes.ch';
 const LANGUAGE_NAMES = ['fr' => 'Français', 'en' => 'English', 'de' => 'Deutsch'];
 
 // Identifiants SMTP, hors dépôt : déposé par le propriétaire à la racine du site, interdit en HTTP
@@ -305,13 +303,6 @@ function smtpSend(array $config, string $to, string $subject, array $headers, st
     }
 }
 
-/** URL absolue du logo, sur l'hôte de la requête s'il fait partie des hôtes du site. */
-function logoUrl(): string
-{
-    $host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
-    return 'https://' . (in_array($host, SITE_HOSTS, true) ? $host : DEFAULT_SITE_HOST) . LOGO_PATH;
-}
-
 function h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
@@ -363,7 +354,11 @@ function notificationMessage(array $fields, string $requestType, string $languag
     $message = nl2br(h($fields['message']), false);
     $reply = h(mailtoUrl($fields['email'], "Re: $subject"));
     $replyLabel = h("Répondre à $name");
-    $logo = h(logoUrl());
+    // Sans fichier de logo (build incomplet), l'en-tête garde seulement le nom.
+    $logoPng = is_file(LOGO_FILE) ? (string) file_get_contents(LOGO_FILE) : '';
+    $logo = $logoPng !== ''
+        ? '<td valign="middle" style="padding-right:12px;"><img src="cid:' . LOGO_CID . '" width="56" height="56" alt="SEG" style="display:block;border:0;outline:none;"></td>'
+        : '';
 
     $html = <<<HTML
 <!DOCTYPE html>
@@ -381,12 +376,12 @@ function notificationMessage(array $fields, string $requestType, string $languag
 <tr><td style="height:5px;line-height:5px;font-size:0;background-color:#f59e0b;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
 <tr><td style="padding:20px 24px;border-bottom:1px solid #e6ece8;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td valign="middle" style="padding-right:12px;"><img src="$logo" width="56" height="56" alt="Logo Swiss Ecogestes" style="display:block;border:0;outline:none;"></td>
+$logo
 <td valign="middle" style="{$font}font-size:18px;font-weight:bold;color:#1b5e39;">Swiss Ecogestes</td>
 </tr></table>
 </td></tr>
 <tr><td style="padding:24px 24px 4px;">
-<h1 style="margin:0 0 8px;{$font}font-size:22px;line-height:1.3;color:#1b5e39;">Nouvelle demande depuis le site</h1>
+<h1 style="margin:0 0 8px;{$font}font-size:22px;font-weight:bold;line-height:1.3;color:#1b5e39;">Nouvelle demande depuis le site</h1>
 <span style="display:inline-block;padding:4px 10px;border-radius:12px;background-color:#fef3c7;{$font}font-size:13px;font-weight:bold;color:#92400e;">{$rows[0][1]}</span>
 </td></tr>
 <tr><td style="padding:12px 24px 0;">
@@ -416,27 +411,52 @@ HTML;
         'subject' => $subject,
         'text' => $text,
         'html' => $html,
+        'images' => $logoPng !== '' ? [LOGO_CID => ['image/png', $logoPng]] : [],
     ];
 }
 
-// En-têtes et corps multipart/alternative (texte puis HTML), en quoted-printable. La frontière
-// commence par « =_ », suite qui ne peut pas apparaître dans du quoted-printable.
+// En-têtes et corps multipart/alternative : le texte, puis le HTML (dans un multipart/related
+// avec ses images intégrées, s'il en a). Texte en quoted-printable, images en base64. Les
+// frontières commencent par « =_ », suite qui ne peut apparaître ni en quoted-printable ni en base64.
 function mimeMessage(array $message): array
 {
-    $boundary = '=_' . bin2hex(random_bytes(12));
     $crlf = static fn (string $value): string => preg_replace('/\r\n?|\n/', "\r\n", $value) ?? '';
-    $part = static fn (string $type, string $content): string => "--$boundary\r\n"
-        . "Content-Type: $type; charset=UTF-8\r\n"
+    $textPart = static fn (string $type, string $content): string => "Content-Type: $type; charset=UTF-8\r\n"
         . "Content-Transfer-Encoding: quoted-printable\r\n\r\n"
         . quoted_printable_encode($crlf($content)) . "\r\n";
+    // Renvoie la frontière et le corps d'un multipart.
+    $multipart = static function (array $parts): array {
+        $boundary = '=_' . bin2hex(random_bytes(12));
+        $body = '';
+        foreach ($parts as $part) {
+            $body .= "--$boundary\r\n$part";
+        }
+        return [$boundary, $body . "--$boundary--\r\n"];
+    };
+
+    $html = $textPart('text/html', $message['html']);
+    if ($message['images'] !== []) {
+        $parts = [$html];
+        foreach ($message['images'] as $cid => [$type, $data]) {
+            $parts[] = "Content-Type: $type\r\n"
+                . "Content-Transfer-Encoding: base64\r\n"
+                . "Content-ID: <$cid>\r\n"
+                . "Content-Disposition: inline\r\n\r\n"
+                . chunk_split(base64_encode($data), 76, "\r\n");
+        }
+        [$related, $relatedBody] = $multipart($parts);
+        $html = "Content-Type: multipart/related; type=\"text/html\"; boundary=\"$related\"\r\n\r\n$relatedBody";
+    }
+    [$alternative, $body] = $multipart([$textPart('text/plain', $message['text']), $html]);
+
     [$replyName, $replyEmail] = $message['replyTo'];
     return [
         'headers' => [
             'Reply-To' => encodeHeader($replyName) . ' <' . $replyEmail . '>',
             'MIME-Version' => '1.0',
-            'Content-Type' => "multipart/alternative; boundary=\"$boundary\"",
+            'Content-Type' => "multipart/alternative; boundary=\"$alternative\"",
         ],
-        'body' => $part('text/plain', $message['text']) . $part('text/html', $message['html']) . "--$boundary--\r\n",
+        'body' => $body,
     ];
 }
 
