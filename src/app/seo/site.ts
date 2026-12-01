@@ -33,7 +33,7 @@ export const STATIC_PAGES: { path: string; priority: number; changefreq: string 
 ];
 
 /** Image de partage par défaut (Open Graph, X), au format 1200 × 630 recommandé. */
-export const DEFAULT_OG_IMAGE = { url: '/og/swiss-ecogestes.jpg', width: 1200, height: 630 };
+export const DEFAULT_OG_IMAGE = { url: '/og/partage-swiss-ecogestes.jpg', width: 1200, height: 630 };
 
 const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
 
