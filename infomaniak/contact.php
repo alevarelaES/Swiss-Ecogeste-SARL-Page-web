@@ -11,6 +11,9 @@ ini_set('display_errors', '0');
 const CONTACT_TO = 'info@swissecogestes.ch';
 const CONTACT_FROM = 'info@swissecogestes.ch';
 const CONTACT_FROM_NAME = 'Site Swiss Ecogestes';
+// Adresse absolue : l'image est chargée par la messagerie du destinataire, pas par le site.
+const LOGO_URL = 'https://swissecogestes.ch/Logo/Logo_EcoGeste_Sans_Fond.png';
+const LANGUAGE_NAMES = ['fr' => 'Français', 'en' => 'English', 'de' => 'Deutsch'];
 
 // Identifiants SMTP, hors dépôt : déposé par le propriétaire à la racine du site, interdit en HTTP
 // par .htaccess et exclu du « mirror --delete » du déploiement. Il retourne un tableau :
@@ -33,8 +36,6 @@ const MAX_BODY_BYTES = 16 * 1024;
 const EMAIL_RE = "/^[a-zA-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/";
 const PHONE_RE = '/^\+?[0-9]{7,15}$/';
 
-// « singleLine » : le champ peut finir dans un en-tête d'e-mail (nom, sujet, Reply-To),
-// donc tout retour à la ligne et tout caractère de contrôle en est retiré avant validation.
 final class SmtpException extends RuntimeException
 {
 }
@@ -50,6 +51,8 @@ register_shutdown_function(static function (): void {
     }
 });
 
+// « singleLine » : le champ peut finir dans un en-tête d'e-mail (nom, sujet, Reply-To),
+// donc tout retour à la ligne et tout caractère de contrôle en est retiré avant validation.
 const SCHEMA = [
     'fullName' => ['min' => 2, 'max' => 100, 'singleLine' => true, 'pattern' => null],
     'email' => ['min' => 3, 'max' => 254, 'singleLine' => true, 'pattern' => EMAIL_RE],
@@ -245,7 +248,7 @@ function smtpCommand($socket, string $command, array $codes, string $step): void
 }
 
 // Client SMTP minimal : TLS implicite (port 465) avec certificat vérifié, AUTH LOGIN, un destinataire.
-function smtpSend(array $config, string $subject, array $headers, string $body): void
+function smtpSend(array $config, string $to, string $subject, array $headers, string $body): void
 {
     $context = stream_context_create(['ssl' => array_filter([
         'verify_peer' => true,
@@ -273,14 +276,14 @@ function smtpSend(array $config, string $subject, array $headers, string $body):
         smtpCommand($socket, base64_encode($config['user']), [334], 'AUTH utilisateur');
         smtpCommand($socket, base64_encode($config['pass']), [235], 'AUTH mot de passe');
         smtpCommand($socket, "MAIL FROM:<{$config['user']}>", [250], 'MAIL FROM');
-        smtpCommand($socket, "RCPT TO:<{$config['to']}>", [250, 251], 'RCPT TO');
+        smtpCommand($socket, "RCPT TO:<$to>", [250, 251], 'RCPT TO');
         smtpCommand($socket, 'DATA', [354], 'DATA');
 
         $lines = [
             'Date: ' . date(DATE_RFC2822),
             'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . substr(strrchr($config['user'], '@') ?: '@localhost', 1) . '>',
             'From: ' . encodeHeader(CONTACT_FROM_NAME) . ' <' . $config['user'] . '>',
-            'To: <' . $config['to'] . '>',
+            'To: <' . $to . '>',
             'Subject: ' . $subject,
         ];
         foreach ($headers as $name => $value) {
@@ -295,6 +298,153 @@ function smtpSend(array $config, string $subject, array $headers, string $body):
         @fwrite($socket, "QUIT\r\n");
     } finally {
         fclose($socket);
+    }
+}
+
+function h(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+}
+
+// mailto: selon la RFC 6068 : partie locale et domaine encodés séparément, objet en paramètre.
+function mailtoUrl(string $email, string $subject): string
+{
+    [$local, $domain] = explode('@', $email, 2);
+    return 'mailto:' . rawurlencode($local) . '@' . rawurlencode($domain) . '?subject=' . rawurlencode($subject);
+}
+
+// Un message à envoyer : destinataire (null = celui de la configuration), Reply-To, objet en
+// clair, versions texte et HTML. Un accusé de réception au visiteur serait un second message
+// de cette forme, adressé au visiteur et passé lui aussi à deliver().
+function notificationMessage(array $fields, string $requestType, string $language): array
+{
+    $name = $fields['fullName'];
+    $subject = "Nouvelle demande – $requestType – $name";
+    $phone = $fields['phone'];
+    $languageName = LANGUAGE_NAMES[$language] . ' (' . strtoupper($language) . ')';
+
+    $text = implode("\n", [
+        'Type de demande : ' . $requestType,
+        'Nom : ' . $name,
+        'Email : ' . $fields['email'],
+        'Téléphone : ' . ($phone !== '' ? $phone : '—'),
+        'Langue du site : ' . strtoupper($language),
+        '',
+        'Message :',
+        $fields['message'],
+    ]);
+
+    $font = "font-family:Arial,Helvetica,sans-serif;";
+    $label = "padding:10px 12px 10px 0;width:120px;vertical-align:top;{$font}font-size:14px;color:#5b6b63;border-bottom:1px solid #e6ece8;";
+    $cell = "padding:10px 0;vertical-align:top;{$font}font-size:15px;color:#0f1f1a;border-bottom:1px solid #e6ece8;word-break:break-word;";
+    $link = 'color:#1b5e39;text-decoration:underline;';
+    $rows = [
+        ['Type de demande', h($requestType)],
+        ['Nom', h($name)],
+        ['E-mail', '<a href="' . h(mailtoUrl($fields['email'], "Re: $subject")) . '" style="' . $link . '">' . h($fields['email']) . '</a>'],
+        ['Téléphone', $phone !== '' ? '<a href="' . h("tel:$phone") . '" style="' . $link . '">' . h($phone) . '</a>' : '<span style="color:#8a9891;">Non renseigné</span>'],
+        ['Langue', h($languageName)],
+    ];
+    $rowsHtml = '';
+    foreach ($rows as [$title, $value]) {
+        $rowsHtml .= "<tr><td style=\"$label\">$title</td><td style=\"$cell\">$value</td></tr>\n";
+    }
+    $message = nl2br(h($fields['message']), false);
+    $reply = h(mailtoUrl($fields['email'], "Re: $subject"));
+    $replyLabel = h("Répondre à $name");
+    $logo = h(LOGO_URL);
+
+    $html = <<<HTML
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nouvelle demande depuis le site</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f0f4f2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f2;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #dfe7e2;border-radius:8px;">
+<tr><td style="height:5px;line-height:5px;font-size:0;background-color:#f59e0b;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
+<tr><td style="padding:20px 24px;border-bottom:1px solid #e6ece8;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" style="padding-right:12px;"><img src="$logo" width="56" height="56" alt="Logo Swiss Ecogestes" style="display:block;border:0;outline:none;"></td>
+<td valign="middle" style="{$font}font-size:18px;font-weight:bold;color:#1b5e39;">Swiss Ecogestes</td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:24px 24px 4px;">
+<h1 style="margin:0 0 8px;{$font}font-size:22px;line-height:1.3;color:#1b5e39;">Nouvelle demande depuis le site</h1>
+<span style="display:inline-block;padding:4px 10px;border-radius:12px;background-color:#fef3c7;{$font}font-size:13px;font-weight:bold;color:#92400e;">{$rows[0][1]}</span>
+</td></tr>
+<tr><td style="padding:12px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+$rowsHtml</table>
+</td></tr>
+<tr><td style="padding:20px 24px 0;">
+<p style="margin:0 0 8px;{$font}font-size:14px;font-weight:bold;color:#5b6b63;">Message</p>
+<div style="padding:16px;background-color:#f6f9f7;border-left:4px solid #1b5e39;{$font}font-size:15px;line-height:1.6;color:#0f1f1a;word-break:break-word;">$message</div>
+</td></tr>
+<tr><td style="padding:24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="border-radius:6px;background-color:#1b5e39;"><a href="$reply" style="display:inline-block;padding:12px 22px;{$font}font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">$replyLabel</a></td>
+</tr></table>
+</td></tr>
+<tr><td style="padding:14px 24px;background-color:#f6f9f7;border-top:1px solid #e6ece8;border-radius:0 0 8px 8px;{$font}font-size:12px;color:#7a8a82;">Envoyé depuis le formulaire de contact de swissecogestes.ch</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
+HTML;
+
+    return [
+        'to' => null,
+        'replyTo' => [$name, $fields['email']],
+        'subject' => $subject,
+        'text' => $text,
+        'html' => $html,
+    ];
+}
+
+// En-têtes et corps multipart/alternative (texte puis HTML), en quoted-printable. La frontière
+// commence par « =_ », suite qui ne peut pas apparaître dans du quoted-printable.
+function mimeMessage(array $message): array
+{
+    $boundary = '=_' . bin2hex(random_bytes(12));
+    $crlf = static fn (string $value): string => preg_replace('/\r\n?|\n/', "\r\n", $value) ?? '';
+    $part = static fn (string $type, string $content): string => "--$boundary\r\n"
+        . "Content-Type: $type; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: quoted-printable\r\n\r\n"
+        . quoted_printable_encode($crlf($content)) . "\r\n";
+    [$replyName, $replyEmail] = $message['replyTo'];
+    return [
+        'headers' => [
+            'Reply-To' => encodeHeader($replyName) . ' <' . $replyEmail . '>',
+            'MIME-Version' => '1.0',
+            'Content-Type' => "multipart/alternative; boundary=\"$boundary\"",
+        ],
+        'body' => $part('text/plain', $message['text']) . $part('text/html', $message['html']) . "--$boundary--\r\n",
+    ];
+}
+
+// Envoie un message par SMTP (contact-config.php), sinon par mail() si l'hébergement le permet.
+function deliver(array $message): void
+{
+    $mime = mimeMessage($message);
+    $subject = encodeHeader($message['subject']);
+    $config = loadConfig();
+    if ($config !== null) {
+        smtpSend($config, $message['to'] ?? $config['to'], $subject, $mime['headers'], $mime['body']);
+        return;
+    }
+    if (!function_exists('mail')) {
+        throw new SmtpException('configuration SMTP absente');
+    }
+    $headers = ['From' => encodeHeader(CONTACT_FROM_NAME) . ' <' . CONTACT_FROM . '>'] + $mime['headers'];
+    if (!mail($message['to'] ?? CONTACT_TO, $subject, $mime['body'], $headers)) {
+        throw new SmtpException('mail() a refusé le message');
     }
 }
 
@@ -342,43 +492,9 @@ if ($fields === null) {
 $requestType = pick($body['requestType'] ?? null, REQUEST_TYPES, 'Autre');
 $language = pick($body['language'] ?? null, LANGUAGES, 'fr');
 
-$rows = [
-    'Type de demande' => $requestType,
-    'Nom' => $fields['fullName'],
-    'Email' => $fields['email'],
-    'Téléphone' => $fields['phone'] !== '' ? $fields['phone'] : '—',
-    'Langue du site' => strtoupper($language),
-];
-$lines = [];
-foreach ($rows as $label => $value) {
-    $lines[] = "$label : $value";
-}
-array_push($lines, '', 'Message :', $fields['message']);
-// Corps en text/plain : rien n'y est interprété comme du HTML, il est donc transmis tel quel.
-$text = preg_replace('/\r\n?|\n/', "\r\n", implode("\n", $lines)) ?? '';
-
-$headers = [
-    'From' => encodeHeader(CONTACT_FROM_NAME) . ' <' . CONTACT_FROM . '>',
-    'Reply-To' => encodeHeader($fields['fullName']) . ' <' . $fields['email'] . '>',
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => 'quoted-printable',
-];
-$subject = encodeHeader("[Site] $requestType – {$fields['fullName']}");
-
 // Aucune donnée du formulaire ni aucun secret dans le journal : seulement l'étape en échec.
 try {
-    $config = loadConfig();
-    if ($config !== null) {
-        smtpSend($config, $subject, $headers, quoted_printable_encode($text));
-    } elseif (function_exists('mail')) {
-        if (!mail(CONTACT_TO, $subject, quoted_printable_encode($text), $headers)) {
-            throw new SmtpException('mail() a refusé le message');
-        }
-    } else {
-        error_log('[contact] configuration SMTP absente');
-        respond(502, ['ok' => false, 'error' => 'server_error']);
-    }
+    deliver(notificationMessage($fields, $requestType, $language));
 } catch (SmtpException $error) {
     error_log("[contact] échec de l'envoi : " . $error->getMessage());
     respond(502, ['ok' => false, 'error' => 'server_error']);
