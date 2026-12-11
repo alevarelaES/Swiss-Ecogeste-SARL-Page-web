@@ -37,7 +37,7 @@ const PrivacyPolicyPage = () => {
 
     return (
         <div className="pt-32 pb-24">
-            <SEO title={seoTitle} description={seoDesc} />
+            <SEO title={seoTitle} description={seoDesc} noindex />
             <div className="max-w-4xl mx-auto px-6">
                 <Reveal><BackButton /></Reveal>
                 <Reveal>
