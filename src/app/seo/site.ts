@@ -18,6 +18,12 @@ export function splitLanguage(pathname: string): { lang: Language; path: string 
 }
 
 /** Pages statiques à pré-rendre et à lister dans le sitemap (chemins sans préfixe de langue). */
+/**
+ * Pages légales : accessibles depuis le pied de page mais exclues de Google (noindex, hors sitemap),
+ * pour qu'elles ne remontent pas dans les résultats ni dans les sous-liens sous le résultat principal.
+ */
+export const NOINDEX_PAGES = ['/mentions-legales', '/confidentialite', '/cookies'];
+
 export const STATIC_PAGES: { path: string; priority: number; changefreq: string }[] = [
     { path: '/', priority: 1.0, changefreq: 'weekly' },
     { path: '/services/gerance', priority: 0.9, changefreq: 'monthly' },

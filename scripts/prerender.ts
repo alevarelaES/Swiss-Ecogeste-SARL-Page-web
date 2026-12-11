@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { HelmetServerState } from 'react-helmet-async';
-import { STATIC_PAGES, SUPPORTED_LANGUAGES, SITE_URL, type Language } from '../src/app/seo/site';
+import { NOINDEX_PAGES, STATIC_PAGES, SUPPORTED_LANGUAGES, SITE_URL, type Language } from '../src/app/seo/site';
 import { articlesFr, articlesEn, articlesDe } from '../src/app/data/articles';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -187,7 +187,11 @@ async function main() {
             .replace(/<title>[\s\S]*?<\/title>/, '<title>Page introuvable | Swiss Ecogestes</title>\n    <meta name="robots" content="noindex">')
     );
 
-    fs.writeFileSync(path.join(dist, 'sitemap.xml'), buildSitemap(pagesFor));
+    // Les pages exclues de Google (noindex) ne figurent pas dans le sitemap
+    fs.writeFileSync(
+        path.join(dist, 'sitemap.xml'),
+        buildSitemap((lang) => pagesFor(lang).filter((page) => !NOINDEX_PAGES.includes(page.path)))
+    );
     fs.writeFileSync(
         path.join(dist, 'robots.txt'),
         `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`

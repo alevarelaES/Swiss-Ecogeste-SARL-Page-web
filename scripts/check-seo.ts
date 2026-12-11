@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NOINDEX_PAGES } from '../src/app/seo/site';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(root, process.argv[2] ?? 'dist');
@@ -211,8 +212,12 @@ function main() {
     // index.html est le gabarit de l'application ; 404.html est contrôlée à part
     const files = htmlFiles(dist).filter((f) => !['index.html', '404.html'].includes(path.relative(dist, f)));
     const pages = files.map(checkPage);
-    for (const page of pages.filter((p) => p.noindex)) {
-        errors.push(`${path.relative(dist, page.file)} : page en noindex`);
+    // Seules les pages légales sont volontairement exclues de Google ; elles doivent l'être
+    const isLegal = (file: string) => NOINDEX_PAGES.some((p) => path.relative(dist, file).endsWith(`${p}.html`));
+    for (const page of pages) {
+        const where = path.relative(dist, page.file);
+        if (page.noindex && !isLegal(page.file)) errors.push(`${where} : page en noindex`);
+        if (!page.noindex && isLegal(page.file)) errors.push(`${where} : page légale sans noindex`);
     }
 
     checkReciprocity(pages);
